@@ -1,0 +1,372 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | TechVault — Precision Hardware & Custom PC Engineering</title>
+  <meta name="description" content="Discover TechVault's brand philosophy, our 24-hour thermal burn-in standards, store milestones, and nationwide experience centers in Islamabad, Lahore, and Karachi.">
+  
+  <link rel="icon" type="image/png" href="../assets/images/logo.png">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body>
+
+  <!-- ================= ANNOUNCEMENT BAR ================= -->
+  <aside class="announcement-bar" role="region" aria-label="Announcement">
+    <div class="container">
+      <div class="announcement-text">
+        <span class="announcement-badge">CAMPUS HUB</span>
+        <span id="announcement-dynamic-text">Free express shipping on PC builds over PKR 25,000 • 2-Year Official Brand Warranty</span>
+      </div>
+      <div class="announcement-contact">
+        <span>Helpline: <a href="tel:+924235789911" class="dynamic-phone-link">+92 (0) 42 3578 9911</a></span>
+        <span>•</span>
+        <a href="contact.html">Store Locator</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ================= STICKY NAVBAR ================= -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar" aria-label="Main Navigation">
+        
+        <a href="../index.html" class="brand-logo-link" aria-label="TechVault Home">
+          <img src="../assets/images/logo.png" alt="TechVault Logo" class="brand-logo-image" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';">
+          <div class="brand-text-fallback">
+            <span class="brand-title"><span>Tech</span>Vault</span>
+            <span class="brand-sub">Gaming Gear & PC Parts</span>
+          </div>
+        </a>
+
+        <ul class="nav-menu">
+          <li class="nav-item">
+            <a href="../index.html" class="nav-link">Home</a>
+          </li>
+          <li class="nav-item has-dropdown">
+            <a href="gpus.html" class="nav-link">
+              Shop Hardware
+              <svg class="dropdown-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+            </a>
+            <div class="dropdown-menu">
+              <a href="gpus.html" class="dropdown-item">Graphics Cards (GPUs)</a>
+              <a href="processors.html" class="dropdown-item">Processors (CPUs)</a>
+              <a href="peripherals.html" class="dropdown-item">Keyboards & Mice</a>
+              <a href="monitors.html" class="dropdown-item">Gaming Monitors</a>
+              <a href="pc-builder.html" class="dropdown-item" style="color: var(--primary-color); font-weight: 600;">Custom PC Builder</a>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a href="about.html" class="nav-link active">About Us</a>
+          </li>
+          <li class="nav-item">
+            <a href="contact.html" class="nav-link">Contact & Support</a>
+          </li>
+        </ul>
+
+        <div class="nav-actions">
+          <button type="button" class="nav-action-btn search-trigger-btn" aria-label="Search">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </button>
+          <a href="contact.html" class="nav-action-btn" aria-label="Account">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </a>
+          <button type="button" class="nav-action-btn cart-btn cart-trigger-btn" aria-label="Cart">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+            <span class="cart-count-badge" style="display: none;">0</span>
+          </button>
+          <button type="button" class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+          </button>
+        </div>
+
+      </nav>
+    </div>
+  </header>
+
+  <!-- ================= SLIDE-OVER CART DRAWER ================= -->
+  <div class="cart-drawer-overlay" id="cart-drawer-overlay">
+    <div class="cart-drawer">
+      <div class="cart-drawer-header">
+        <h3 class="cart-drawer-title">Your Hardware Cart</h3>
+        <button type="button" class="cart-drawer-close" id="cart-drawer-close">✕</button>
+      </div>
+      <div class="cart-shipping-meter">
+        <div class="shipping-meter-text" id="shipping-meter-status">Add PKR 25,000 for Free Express Delivery!</div>
+        <div class="shipping-progress-bg">
+          <div class="shipping-progress-fill" id="shipping-meter-bar"></div>
+        </div>
+      </div>
+      <div class="cart-drawer-body">
+        <div class="cart-empty-state" id="cart-drawer-empty">
+          <h4>Your cart is empty</h4>
+          <p>Explore our catalog to add gaming components.</p>
+          <a href="../index.html#featured-products" class="btn btn-primary btn-sm">Explore Gear</a>
+        </div>
+        <div id="cart-drawer-items"></div>
+      </div>
+      <div class="cart-drawer-footer" id="cart-drawer-footer" style="display: none;">
+        <div class="cart-subtotal-row">
+          <span>Subtotal</span>
+          <span class="cart-subtotal-amount" id="cart-drawer-subtotal">PKR 0</span>
+        </div>
+        <button type="button" class="btn btn-primary btn-block btn-lg" id="cart-drawer-checkout">Checkout</button>
+        <button type="button" class="btn btn-outline btn-block btn-sm" id="cart-drawer-clear" style="margin-top: 0.5rem;">Clear</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MOBILE DRAWER ================= -->
+  <div class="mobile-drawer-overlay" id="mobile-drawer-overlay">
+    <div class="mobile-drawer">
+      <div class="mobile-drawer-header">
+        <span class="brand-title"><span>Tech</span>Vault</span>
+        <button type="button" class="btn-icon" id="mobile-drawer-close">✕</button>
+      </div>
+      <div class="mobile-drawer-nav">
+        <a href="../index.html" class="mobile-nav-link">Home</a>
+        <a href="gpus.html" class="mobile-nav-link">Graphics Cards</a>
+        <a href="processors.html" class="mobile-nav-link">Processors</a>
+        <a href="peripherals.html" class="mobile-nav-link">Peripherals</a>
+        <a href="monitors.html" class="mobile-nav-link">Monitors</a>
+        <a href="pc-builder.html" class="mobile-nav-link" style="color: var(--primary-color);">PC Builder</a>
+        <a href="about.html" class="mobile-nav-link active">About Us</a>
+        <a href="contact.html" class="mobile-nav-link">Contact & Support</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SEARCH MODAL ================= -->
+  <div class="search-modal-overlay" id="search-modal-overlay">
+    <div class="search-modal">
+      <div class="search-input-wrapper">
+        <input type="text" id="global-search-input" placeholder="Search hardware catalog...">
+        <button type="button" class="btn-icon" id="search-modal-close">✕</button>
+      </div>
+      <div class="search-results-container" id="search-modal-results"></div>
+    </div>
+  </div>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main>
+    
+    <!-- SECTION 1: CLEAN EDITORIAL HERO -->
+    <section class="editorial-hero">
+      <div class="container">
+        <div class="editorial-hero-grid">
+          <div>
+            <span class="section-tag">Brand Manifesto & Craft</span>
+            <h1 class="hero-title" style="margin-bottom: 1.25rem;">
+              Precision PC Hardware, Handcrafted in Pakistan.
+            </h1>
+            <p style="font-size: 1.1rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: 1.5rem;">
+              TechVault was founded on an unapologetic philosophy: Pakistani esports competitors, artificial intelligence researchers, and digital creators deserve <strong>100% factory-sealed distributor stock</strong>, transparent local pricing without grey-market extortion, and bespoke workstation engineering with zero thermal compromise.
+            </p>
+            <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+              <a href="pc-builder.html" class="btn btn-primary">
+                Design Custom Rig
+              </a>
+              <a href="#experience-centers" class="btn btn-outline">
+                Explore Experience Centers
+              </a>
+            </div>
+          </div>
+
+          <div class="editorial-quote-box">
+            <div style="display: flex; gap: 0.5rem; color: var(--primary-color); margin-bottom: 0.75rem;">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+            </div>
+            <p class="editorial-quote-text">
+              "We rejected the prevailing grey-market mindset. When you unbox a TechVault system, you hold certified hardware backed by authorized regional distributor channels, a 24-hour thermal stability certificate, and lifetime local technical support."
+            </p>
+            <div class="editorial-quote-author">
+              <strong>Hamza Tariq</strong> — Lead Systems Architect, TechVault Pakistan
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: ANIMATED STORE MILESTONES -->
+    <section class="section section-alt" id="milestones-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Empirical Excellence</span>
+          <h2 class="section-title">Verified Performance at Scale</h2>
+          <p class="section-subtitle">
+            Every metric below represents verifiable hardware deployed, stress-tested, and supported across our nationwide university, creator, and gaming network.
+          </p>
+        </div>
+
+        <div class="milestones-grid" id="milestones-grid">
+          
+          <div class="milestone-card">
+            <div class="milestone-icon-wrap">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"/><path d="M12 9v4M10 11h4"/></svg>
+            </div>
+            <div class="milestone-number milestone-counter" data-target="12500" data-suffix="+">0</div>
+            <div class="milestone-label">Custom Rigs Built</div>
+            <div class="milestone-sub">Custom watercooled & air-cooled systems dispatched across Pakistan</div>
+          </div>
+
+          <div class="milestone-card">
+            <div class="milestone-icon-wrap">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+            </div>
+            <div class="milestone-number milestone-counter" data-target="99.4" data-suffix="%">0</div>
+            <div class="milestone-label">Benchmark Pass Rate</div>
+            <div class="milestone-sub">Zero-throttling verification across consecutive 3DMark & AIDA64 burn-ins</div>
+          </div>
+
+          <div class="milestone-card">
+            <div class="milestone-icon-wrap">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </div>
+            <div class="milestone-number milestone-counter" data-target="3" data-suffix="">0</div>
+            <div class="milestone-label">Experience Centers</div>
+            <div class="milestone-sub">Dedicated PC build labs in Islamabad, Lahore, and Karachi</div>
+          </div>
+
+          <div class="milestone-card">
+            <div class="milestone-icon-wrap">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div class="milestone-number milestone-counter" data-target="24" data-suffix="-Hour">0</div>
+            <div class="milestone-label">Thermal Stress Testing</div>
+            <div class="milestone-sub">Continuous CPU+GPU load burn-in logged before packaging</div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: INTERACTIVE EXPERIENCE CENTER / BRANCH SELECTOR -->
+    <section class="section" id="experience-centers">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Interactive Campus Locator</span>
+          <h2 class="section-title">Visit Our Experience Centers & Build Labs</h2>
+          <p class="section-subtitle">
+            Walk into any of our flagship centers to test competitive 540Hz displays, audition silent mechanical switches, or drop off hardware for immediate RMA triage.
+          </p>
+        </div>
+
+        <!-- Rendered & Controlled by initBranchSelector() via js/data.js STORE_BRANCHES -->
+        <div class="branch-selector-wrapper" id="branch-selector-wrapper"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: CORE VALUES & QUALITY GUARANTEE GRID -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Engineering Standard</span>
+          <h2 class="section-title">The TechVault Quality Guarantee</h2>
+          <p class="section-subtitle">
+            We hold ourselves to rigorous assembly standards so your hardware performs flawlessly through grueling render marathons and tournament competition.
+          </p>
+        </div>
+
+        <div class="values-grid">
+          
+          <div class="value-card">
+            <div class="value-icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>100% Component Authenticity</h3>
+            <p>
+              We source strictly from official authorized Pakistani distributor channels for ASUS, MSI, AMD, Intel, Corsair, and Samsung. Every product ships with untouched manufacturer seals, verified barcodes, and official distributor warranty registration cards.
+            </p>
+          </div>
+
+          <div class="value-card">
+            <div class="value-icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>
+            </div>
+            <h3>Thermal & Acoustic Validation</h3>
+            <p>
+              Zero compromises on thermals. Our technicians use high-conductivity thermal compounds, perform custom zip/velcro cable routing for unobstructed airflow, flash optimal BIOS profiles, and conduct 24-hour dual-loop thermal burn-ins under 32 dBA noise thresholds.
+            </p>
+          </div>
+
+          <div class="value-card">
+            <div class="value-icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+            </div>
+            <h3>Hassle-Free Returns & Local RMA</h3>
+            <p>
+              No agonizing weeks waiting for overseas service centers. Our direct distributor relationships and RMA hubs in Islamabad, Lahore, and Karachi enable instant on-the-spot hardware diagnosis and swift local replacement under official warranty.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: UNIVERSITY DEVELOPMENT TEAM ROSTER -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Collaborative Architecture</span>
+          <h2 class="section-title">5-Member Development Team Breakdown</h2>
+          <p class="section-subtitle">
+            This e-commerce platform is engineered as a university web development showcase, dividing specialized system modules across 5 students.
+          </p>
+        </div>
+
+        <div class="team-grid" id="team-container">
+          <!-- Dynamically populated from js/data.js PROJECT_TEAM -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= SHARED FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="../index.html" class="footer-brand-logo" aria-label="TechVault Home">
+            <img src="../assets/images/logo-light.png" alt="TechVault Logo" class="footer-logo-image" onerror="this.src='../assets/images/logo.png'; this.style.filter='brightness(0) invert(1)';">
+            <span class="brand-title footer-brand-fallback" style="color: #FFFFFF;"><span>Tech</span>Vault</span>
+          </a>
+          <p>Verified gaming hardware, custom rigs, and tournament peripherals with nationwide official warranty.</p>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Shop Hardware</h4>
+          <ul class="footer-links">
+            <li><a href="gpus.html" class="footer-link">Graphics Cards (GPUs)</a></li>
+            <li><a href="processors.html" class="footer-link">Processors (CPUs)</a></li>
+            <li><a href="peripherals.html" class="footer-link">Keyboards & Mice</a></li>
+            <li><a href="pc-builder.html" class="footer-link">Custom PC Builder</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Customer Support</h4>
+          <ul class="footer-links">
+            <li><a href="contact.html" class="footer-link">Warranty Lookup Tool</a></li>
+            <li><a href="contact.html" class="footer-link">Support & RMA Desk</a></li>
+            <li><a href="contact.html#faqs" class="footer-link">Hardware FAQs</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Academic Showcase</h4>
+          <p style="font-size: 0.85rem; color: #94A3B8;">Built by Member 1 for University Web Development Coursework.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="container" style="padding: 0;">
+          <div class="footer-credit">© 2026 TechVault Pakistan. Academic Showcase.</div>
+          <div class="footer-disclosure">* Product visuals curated for university coursework purposes.</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toast-container"></div>
+  <script src="../js/data.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>
