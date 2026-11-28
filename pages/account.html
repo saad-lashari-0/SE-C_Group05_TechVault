@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account, Wishlist & Order History | TechVault — Gaming Gear & PC Parts</title>
+  <meta name="description" content="Sign in or register your TechVault account, manage saved hardware wishlist items, and track past PC parts orders.">
+  
+  <link rel="icon" type="image/png" href="../assets/images/logo.png">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <style>
+    .account-hero {
+      background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+      border-bottom: 1px solid var(--border-light);
+      padding: 2.5rem 0 2rem 0;
+      text-align: center;
+    }
+
+    .auth-wrapper {
+      max-width: 480px;
+      margin: 0 auto 3rem auto;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      background-color: var(--bg-tertiary);
+      padding: 0.35rem;
+      border-radius: var(--radius-md);
+      margin-bottom: 1.5rem;
+      border: 1px solid var(--border-light);
+    }
+
+    .auth-tab-btn {
+      padding: 0.65rem 1rem;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.925rem;
+      color: var(--text-muted);
+      transition: all var(--transition-fast);
+    }
+
+    .auth-tab-btn.active {
+      background-color: var(--bg-surface);
+      color: var(--primary-color);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .auth-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-xl);
+      padding: 2rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .auth-alert-error {
+      display: none;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.85rem 1rem;
+      background-color: var(--color-danger-bg);
+      border: 1px solid var(--color-danger-border);
+      color: var(--color-danger);
+      border-radius: var(--radius-md);
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 1.15rem;
+    }
+
+    .auth-alert-error.visible {
+      display: flex;
+    }
+
+    .password-field-wrap {
+      position: relative;
+    }
+
+    .password-toggle-btn {
+      position: absolute;
+      right: 0.75rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--primary-color);
+      padding: 0.25rem 0.45rem;
+    }
+
+    .strength-meter {
+      margin-top: 0.5rem;
+    }
+
+    .strength-track {
+      height: 6px;
+      background-color: var(--bg-tertiary);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+      margin-bottom: 0.3rem;
+    }
+
+    .strength-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: var(--radius-full);
+      transition: width var(--transition-fast), background-color var(--transition-fast);
+    }
+
+    .strength-text {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .demo-creds-box {
+      margin-top: 1.25rem;
+      padding: 0.85rem 1rem;
+      background-color: var(--primary-subtle);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius-md);
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .dashboard-header-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-xl);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .welcome-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: var(--radius-full);
+      background-color: var(--color-success-bg);
+      color: var(--color-success);
+      border: 1px solid var(--color-success-border);
+      font-weight: 700;
+      font-size: 0.85rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .account-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .account-stat-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem 1.5rem;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .account-stat-val {
+      font-family: var(--font-heading);
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--primary-color);
+      margin-top: 0.25rem;
+    }
+
+    .orders-section-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-xl);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 2.25rem;
+    }
+
+    .orders-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .orders-filter-pills {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .order-filter-btn {
+      padding: 0.4rem 0.85rem;
+      border-radius: var(--radius-full);
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid var(--border-light);
+      background-color: var(--bg-secondary);
+      color: var(--text-secondary);
+      transition: all var(--transition-fast);
+    }
+
+    .order-filter-btn.active {
+      background-color: var(--primary-color);
+      color: var(--text-white);
+      border-color: var(--primary-color);
+    }
+
+    .orders-table-wrap {
+      overflow-x: auto;
+    }
+
+    .orders-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    .orders-table th,
+    .orders-table td {
+      padding: 0.9rem 0.85rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .orders-table th {
+      font-family: var(--font-heading);
+      font-size: 0.775rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      background-color: var(--bg-secondary);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.25rem 0.7rem;
+      border-radius: var(--radius-full);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .status-delivered {
+      background-color: var(--color-success-bg);
+      color: var(--color-success);
+      border: 1px solid var(--color-success-border);
+    }
+
+    .status-transit {
+      background-color: var(--primary-subtle);
+      color: var(--primary-color);
+      border: 1px solid var(--primary-border);
+    }
+
+    .status-processing {
+      background-color: var(--color-warning-bg);
+      color: var(--color-warning);
+      border: 1px solid var(--border-medium);
+    }
+
+    .order-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 300;
+    }
+
+    .order-modal-overlay.open {
+      display: flex;
+    }
+
+    .order-modal-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-xl);
+      max-width: 560px;
+      width: 100%;
+      padding: 1.75rem;
+      box-shadow: var(--shadow-xl);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .btn:focus-visible,
+    .form-control:focus-visible,
+    .auth-tab-btn:focus-visible,
+    .order-filter-btn:focus-visible {
+      outline: 2px solid var(--primary-color);
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 768px) {
+      .account-stats-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .auth-card,
+      .orders-section-card,
+      .dashboard-header-card {
+        padding: 1.25rem;
+      }
+
+      .orders-table thead {
+        display: none;
+      }
+
+      .orders-table tr {
+        display: block;
+        border: 1px solid var(--border-light);
+        border-radius: var(--radius-md);
+        margin-bottom: 0.85rem;
+        padding: 0.65rem 0.85rem;
+        background-color: var(--bg-secondary);
+      }
+
+      .orders-table td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px dashed var(--border-light);
+        padding: 0.45rem 0;
+      }
+
+      .orders-table td:last-child {
+        border-bottom: none;
+      }
+
+      .orders-table td::before {
+        content: attr(data-label);
+        font-size: 0.775rem;
+        font-weight: 700;
+        color: var(--text-muted);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= ANNOUNCEMENT BAR ================= -->
+  <aside class="announcement-bar" role="region" aria-label="Announcement">
+    <div class="container">
+      <div class="announcement-text">
+        <span class="announcement-badge">CAMPUS HUB</span>
+        <span id="announcement-dynamic-text">Free express shipping on PC builds over PKR 25,000 • 2-Year Official Brand Warranty</span>
+      </div>
+      <div class="announcement-contact">
+        <span>Helpline: <a href="tel:+924235789911" class="dynamic-phone-link">+92 (0) 42 3578 9911</a></span>
+        <span>•</span>
+        <a href="contact.html">Store Locator</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ================= STICKY NAVBAR ================= -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar" aria-label="Main Navigation">
+        
+        <a href="../index.html" class="brand-logo-link" aria-label="TechVault Home">
+          <img src="../assets/images/logo.png" alt="TechVault Logo" class="brand-logo-image" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';">
+          <div class="brand-text-fallback">
+            <span class="brand-title"><span>Tech</span>Vault</span>
+            <span class="brand-sub">Gaming Gear & PC Parts</span>
+          </div>
+        </a>
+
+        <ul class="nav-menu">
+          <li class="nav-item">
+            <a href="../index.html" class="nav-link">Home</a>
+          </li>
+          <li class="nav-item has-dropdown">
+            <a href="gpus.html" class="nav-link">
+              Shop Hardware
+              <svg class="dropdown-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+            </a>
+            <div class="dropdown-menu">
+              <a href="gpus.html" class="dropdown-item">Graphics Cards (GPUs)</a>
+              <a href="processors.html" class="dropdown-item">Processors (CPUs)</a>
+              <a href="peripherals.html" class="dropdown-item">Keyboards & Mice</a>
+              <a href="monitors.html" class="dropdown-item">Gaming Monitors</a>
+              <a href="pc-builder.html" class="dropdown-item" style="color: var(--primary-color); font-weight: 600;">Custom PC Builder</a>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a href="about.html" class="nav-link">About Us</a>
+          </li>
+          <li class="nav-item">
+            <a href="contact.html" class="nav-link">Contact & Support</a>
+          </li>
+        </ul>
+
+        <div class="nav-actions">
+          <button type="button" class="nav-action-btn search-trigger-btn" aria-label="Search">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </button>
+          <a href="contact.html" class="nav-action-btn" aria-label="Account">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </a>
+          <button type="button" class="nav-action-btn cart-btn cart-trigger-btn" aria-label="Cart">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+            <span class="cart-count-badge" style="display: none;">0</span>
+          </button>
+          <button type="button" class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+          </button>
+        </div>
+
+      </nav>
+    </div>
+  </header>
+
+  <!-- ================= SLIDE-OVER CART DRAWER ================= -->
+  <div class="cart-drawer-overlay" id="cart-drawer-overlay">
+    <div class="cart-drawer">
+      <div class="cart-drawer-header">
+        <h3 class="cart-drawer-title">Your Hardware Cart</h3>
+        <button type="button" class="cart-drawer-close" id="cart-drawer-close">✕</button>
+      </div>
+      <div class="cart-shipping-meter">
+        <div class="shipping-meter-text" id="shipping-meter-status">Add PKR 25,000 for Free Express Delivery!</div>
+        <div class="shipping-progress-bg">
+          <div class="shipping-progress-fill" id="shipping-meter-bar"></div>
+        </div>
+      </div>
+      <div class="cart-drawer-body">
+        <div class="cart-empty-state" id="cart-drawer-empty">
+          <h4>Your cart is empty</h4>
+          <p>Explore our catalog to add gaming components.</p>
+          <a href="../index.html#featured-products" class="btn btn-primary btn-sm">Explore Gear</a>
+        </div>
+        <div id="cart-drawer-items"></div>
+      </div>
+      <div class="cart-drawer-footer" id="cart-drawer-footer" style="display: none;">
+        <div class="cart-subtotal-row">
+          <span>Subtotal</span>
+          <span class="cart-subtotal-amount" id="cart-drawer-subtotal">PKR 0</span>
+        </div>
+        <button type="button" class="btn btn-primary btn-block btn-lg" id="cart-drawer-checkout">Checkout</button>
+        <button type="button" class="btn btn-outline btn-block btn-sm" id="cart-drawer-clear" style="margin-top: 0.5rem;">Clear</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MOBILE DRAWER ================= -->
+  <div class="mobile-drawer-overlay" id="mobile-drawer-overlay">
+    <div class="mobile-drawer">
+      <div class="mobile-drawer-header">
+        <span class="brand-title"><span>Tech</span>Vault</span>
+        <button type="button" class="btn-icon" id="mobile-drawer-close">✕</button>
+      </div>
+      <div class="mobile-drawer-nav">
+        <a href="../index.html" class="mobile-nav-link">Home</a>
+        <a href="gpus.html" class="mobile-nav-link">Graphics Cards</a>
+        <a href="processors.html" class="mobile-nav-link">Processors</a>
+        <a href="peripherals.html" class="mobile-nav-link">Peripherals</a>
+        <a href="monitors.html" class="mobile-nav-link">Monitors</a>
+        <a href="pc-builder.html" class="mobile-nav-link" style="color: var(--primary-color);">PC Builder</a>
+        <a href="about.html" class="mobile-nav-link">About Us</a>
+        <a href="contact.html" class="mobile-nav-link">Contact & Support</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SEARCH MODAL ================= -->
+  <div class="search-modal-overlay" id="search-modal-overlay">
+    <div class="search-modal">
+      <div class="search-input-wrapper">
+        <input type="text" id="global-search-input" placeholder="Search hardware catalog...">
+        <button type="button" class="btn-icon" id="search-modal-close">✕</button>
+      </div>
+      <div class="search-results-container" id="search-modal-results"></div>
+    </div>
+  </div>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main id="page-content">
+
+    <section class="account-hero">
+      <div class="container">
+        <span class="section-tag">Customer Portal</span>
+        <h1 style="font-size: 2.3rem; margin-bottom: 0.5rem;">Account & Orders</h1>
+        <p class="text-muted" style="max-width: 580px; margin: 0 auto;">
+          Sign in or register to manage your saved hardware wishlist, track courier shipments, and inspect past invoices.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 2.5rem;">
+      <div class="container">
+
+        <!-- LOGGED OUT VIEW: Tabbed Login / Sign Up + Guest Order Tracking -->
+        <div id="auth-view-container">
+          <div class="auth-wrapper">
+            <div class="auth-tabs" role="tablist" aria-label="Account Access Tabs">
+              <button type="button" class="auth-tab-btn active" id="tab-btn-login" role="tab" aria-selected="true" aria-controls="panel-login">Login</button>
+              <button type="button" class="auth-tab-btn" id="tab-btn-signup" role="tab" aria-selected="false" aria-controls="panel-signup">Sign Up</button>
+            </div>
+
+            <!-- Login Panel -->
+            <div class="auth-card" id="panel-login" role="tabpanel">
+              <h2 style="text-align: center; font-size: 1.5rem; margin-bottom: 0.35rem;">Sign In</h2>
+              <p class="text-muted" style="text-align: center; font-size: 0.875rem; margin-bottom: 1.35rem;">
+                Access your TechVault profile, wishlist, and order history.
+              </p>
+
+              <div id="login-alert-banner" class="auth-alert-error" role="alert">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <span id="login-alert-text">Invalid Email or Password - Try Again</span>
+              </div>
+
+              <form id="login-form" novalidate>
+                <div class="form-group">
+                  <label for="login-email" class="form-label">Email</label>
+                  <input type="email" id="login-email" class="form-control" placeholder="ali@techvault.pk" autocomplete="email" required>
+                  <div id="login-email-error" class="form-error-msg"></div>
+                </div>
+
+                <div class="form-group">
+                  <label for="login-password" class="form-label">Password</label>
+                  <div class="password-field-wrap">
+                    <input type="password" id="login-password" class="form-control" placeholder="Enter your password" autocomplete="current-password" required style="padding-right: 4rem;">
+                    <button type="button" class="password-toggle-btn js-toggle-pw" data-target="login-password">Show</button>
+                  </div>
+                  <div id="login-password-error" class="form-error-msg"></div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block btn-lg">Sign In</button>
+              </form>
+
+              <p style="text-align: center; margin-top: 1rem; font-size: 0.875rem; color: var(--text-muted);">
+                New user? <button type="button" id="switch-to-signup-link" class="text-accent" style="font-weight: 700; text-decoration: underline;">Sign Up</button>
+              </p>
+
+              <div class="demo-creds-box">
+                <div>
+                  <strong>Demo Account:</strong> <code>ali@techvault.pk</code> / <code>TechVault123</code>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" id="fill-demo-btn">Auto-Fill</button>
+              </div>
+            </div>
+
+            <!-- Sign Up Panel -->
+            <div class="auth-card" id="panel-signup" role="tabpanel" style="display: none;">
+              <h2 style="text-align: center; font-size: 1.5rem; margin-bottom: 0.35rem;">Create Account</h2>
+              <p class="text-muted" style="text-align: center; font-size: 0.875rem; margin-bottom: 1.35rem;">
+                Register to sync your wishlist and order tracking across sessions.
+              </p>
+
+              <form id="signup-form" novalidate>
+                <div class="form-group">
+                  <label for="signup-name" class="form-label">Full Name *</label>
+                  <input type="text" id="signup-name" class="form-control" placeholder="e.g. Afzaal Khan" required>
+                  <div id="signup-name-error" class="form-error-msg"></div>
+                </div>
+
+                <div class="form-group">
+                  <label for="signup-email" class="form-label">Email Address *</label>
+                  <input type="email" id="signup-email" class="form-control" placeholder="name@domain.com" required>
+                  <div id="signup-email-error" class="form-error-msg"></div>
+                </div>
+
+                <div class="form-group">
+                  <label for="signup-phone" class="form-label">Phone Number</label>
+                  <input type="tel" id="signup-phone" class="form-control" placeholder="03XX-XXXXXXX">
+                  <div id="signup-phone-error" class="form-error-msg"></div>
+                </div>
+
+                <div class="form-group">
+                  <label for="signup-password" class="form-label">Password *</label>
+                  <div class="password-field-wrap">
+                    <input type="password" id="signup-password" class="form-control" placeholder="Minimum 6 characters" required style="padding-right: 4rem;">
+                    <button type="button" class="password-toggle-btn js-toggle-pw" data-target="signup-password">Show</button>
+                  </div>
+                  <div class="strength-meter">
+                    <div class="strength-track"><div class="strength-fill" id="pw-strength-fill"></div></div>
+                    <div class="strength-text" id="pw-strength-text">Password strength: Enter a password</div>
+                  </div>
+                  <div id="signup-password-error" class="form-error-msg"></div>
+                </div>
+
+                <div class="form-group">
+                  <label for="signup-confirm" class="form-label">Confirm Password *</label>
+                  <input type="password" id="signup-confirm" class="form-control" placeholder="Re-enter password" required>
+                  <div id="signup-confirm-error" class="form-error-msg"></div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block btn-lg">Create TechVault Account</button>
+              </form>
+
+              <p style="text-align: center; margin-top: 1rem; font-size: 0.875rem; color: var(--text-muted);">
+                Already registered? <button type="button" id="switch-to-login-link" class="text-accent" style="font-weight: 700; text-decoration: underline;">Sign In</button>
+              </p>
+            </div>
+          </div>
+
+          <!-- Public Quick Order History Preview (matches horizontal & mobile prototype) -->
+          <div class="orders-section-card" style="max-width: 860px; margin: 0 auto;">
+            <div class="orders-toolbar">
+              <div>
+                <h2 style="font-size: 1.35rem;">Order History</h2>
+                <p class="text-muted" style="font-size: 0.85rem;">Recent TechVault orders (sign in above to manage wishlist & full history).</p>
+              </div>
+              <a href="cart.html" class="btn btn-outline btn-sm">Go to Cart</a>
+            </div>
+            <div class="orders-table-wrap">
+              <table class="orders-table">
+                <thead>
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Date</th>
+                    <th>Total PKR</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="guest-orders-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- LOGGED IN DASHBOARD VIEW (State 4) -->
+        <div id="dashboard-view-container" style="display: none;">
+
+          <div class="dashboard-header-card">
+            <div>
+              <div class="welcome-pill" id="dash-welcome-pill">Welcome, Ali!</div>
+              <h2 style="font-size: 1.55rem; margin-bottom: 0.2rem;" id="dash-user-fullname">Customer Dashboard</h2>
+              <p class="text-muted" style="font-size: 0.9rem;" id="dash-user-meta"></p>
+            </div>
+            <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+              <a href="cart.html" class="btn btn-outline btn-sm">View Cart</a>
+              <button type="button" class="btn btn-secondary btn-sm" id="logout-btn">Logout</button>
+            </div>
+          </div>
+
+          <div class="account-stats-grid">
+            <div class="account-stat-card">
+              <div class="text-muted" style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase;">Total Orders</div>
+              <div class="account-stat-val" id="stat-total-orders">0</div>
+            </div>
+            <div class="account-stat-card">
+              <div class="text-muted" style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase;">Saved Wishlist</div>
+              <div class="account-stat-val" id="stat-wishlist-count">0</div>
+            </div>
+            <div class="account-stat-card">
+              <div class="text-muted" style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase;">Lifetime Spend</div>
+              <div class="account-stat-val" id="stat-total-spend">PKR 0</div>
+            </div>
+          </div>
+
+          <!-- Order History Section -->
+          <div class="orders-section-card" id="orders">
+            <div class="orders-toolbar">
+              <div>
+                <h2 style="font-size: 1.35rem;">Order History</h2>
+                <p class="text-muted" style="font-size: 0.85rem;">Track shipments, view order items, or reorder components.</p>
+              </div>
+              <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center;">
+                <input type="text" id="order-search-input" class="form-control" placeholder="Search Order ID (e.g. TV-8492)" style="width: 220px; padding: 0.45rem 0.8rem; font-size: 0.85rem;">
+                <div class="orders-filter-pills" role="group" aria-label="Filter Orders by Status">
+                  <button type="button" class="order-filter-btn active" data-status="all">All</button>
+                  <button type="button" class="order-filter-btn" data-status="Processing">Processing</button>
+                  <button type="button" class="order-filter-btn" data-status="In Transit">In Transit</button>
+                  <button type="button" class="order-filter-btn" data-status="Delivered">Delivered</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="orders-table-wrap">
+              <table class="orders-table">
+                <thead>
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Date</th>
+                    <th>Total PKR</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="dash-orders-tbody"></tbody>
+              </table>
+            </div>
+            <div id="dash-orders-empty" style="display: none; text-align: center; padding: 2rem; color: var(--text-muted);">
+              No orders match your filter.
+            </div>
+          </div>
+
+          <!-- Saved Wishlist Section -->
+          <div class="orders-section-card">
+            <div class="orders-toolbar">
+              <div>
+                <span class="section-tag" style="margin-bottom: 0.35rem;">Synced via localStorage</span>
+                <h2 style="font-size: 1.35rem;">Saved Wishlist Items</h2>
+                <p class="text-muted" style="font-size: 0.85rem;">Save GPUs, processors, or peripherals for your next build.</p>
+              </div>
+              <a href="gpus.html" class="btn btn-outline btn-sm">Explore Catalog</a>
+            </div>
+            <div class="products-grid" id="dash-wishlist-grid"></div>
+            <div id="dash-wishlist-empty" style="display: none; text-align: center; padding: 2.5rem 1rem; border: 1px dashed var(--border-medium); border-radius: var(--radius-lg);">
+              <h3 style="margin-bottom: 0.35rem;">Your wishlist is empty</h3>
+              <p class="text-muted" style="margin-bottom: 1rem;">Click the heart icon on any product below to save it here.</p>
+            </div>
+
+            <div style="margin-top: 2.5rem; padding-top: 1.75rem; border-top: 1px solid var(--border-light);">
+              <h3 style="font-size: 1.15rem; margin-bottom: 1rem;">Discover & Save Hardware</h3>
+              <div class="products-grid" id="dash-catalog-wishlist-grid"></div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Order Details Modal -->
+    <div class="order-modal-overlay" id="order-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="order-modal-title">
+      <div class="order-modal-card">
+        <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 0.85rem; border-bottom: 1px solid var(--border-light); margin-bottom: 1rem;">
+          <h3 id="order-modal-title" style="font-size: 1.25rem;">Order Details</h3>
+          <button type="button" class="btn-icon" id="close-order-modal-btn" aria-label="Close modal">✕</button>
+        </div>
+        <div id="order-modal-body"></div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ================= SHARED FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="../index.html" class="footer-brand-logo" aria-label="TechVault Home">
+            <img src="../assets/images/logo-light.png" alt="TechVault Logo" class="footer-logo-image" onerror="this.src='../assets/images/logo.png'; this.style.filter='brightness(0) invert(1)';">
+            <span class="brand-title footer-brand-fallback" style="color: #FFFFFF;"><span>Tech</span>Vault</span>
+          </a>
+          <p>Verified gaming hardware, custom rigs, and tournament peripherals with nationwide official warranty.</p>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Shop Hardware</h4>
+          <ul class="footer-links">
+            <li><a href="gpus.html" class="footer-link">Graphics Cards (GPUs)</a></li>
+            <li><a href="processors.html" class="footer-link">Processors (CPUs)</a></li>
+            <li><a href="peripherals.html" class="footer-link">Keyboards & Mice</a></li>
+            <li><a href="pc-builder.html" class="footer-link">Custom PC Builder</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Customer Support</h4>
+          <ul class="footer-links">
+            <li><a href="contact.html" class="footer-link">Warranty Lookup Tool</a></li>
+            <li><a href="contact.html" class="footer-link">Support & RMA Desk</a></li>
+            <li><a href="contact.html#faqs" class="footer-link">Hardware FAQs</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Academic Showcase</h4>
+          <p style="font-size: 0.85rem; color: #94A3B8;">Built by TechVault Team for University Web Development Coursework.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="container" style="padding: 0;">
+          <div class="footer-credit">© 2026 TechVault Pakistan. Academic Showcase.</div>
+          <div class="footer-disclosure">* Product visuals curated for university coursework purposes.</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toast-container"></div>
+  <script src="../js/data.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const USERS_KEY = 'techvault_users_v1';
+      const CURRENT_USER_KEY = 'techvault_current_user_v1';
+      const ORDERS_KEY = 'techvault_orders_v1';
+      const WISHLIST_KEY = 'techvault_wishlist_v1';
+
+      const fmt = (n) => typeof window.formatCurrency === 'function' ? window.formatCurrency(n) : `PKR ${Number(n).toLocaleString('en-US')}`;
+      const esc = (s) => typeof window.escapeHtml === 'function' ? window.escapeHtml(s) : String(s || '');
+
+      let activeOrderStatus = 'all';
+      let orderSearchQuery = '';
+
+      function seedDefaults() {
+        try {
+          if (!localStorage.getItem(USERS_KEY)) {
+            const defaultUsers = [
+              { name: 'Ali Khan', email: 'ali@techvault.pk', phone: '0300-1234567', password: 'TechVault123' }
+            ];
+            localStorage.setItem(USERS_KEY, JSON.stringify(defaultUsers));
+          }
+
+          if (!localStorage.getItem(ORDERS_KEY)) {
+            const p1 = (typeof PRODUCTS !== 'undefined' && PRODUCTS[0]) ? PRODUCTS[0] : { id: 1, name: 'NVIDIA GeForce RTX 4080 Super 16GB OC Edition', price: 289999 };
+            const p3 = (typeof PRODUCTS !== 'undefined' && PRODUCTS[2]) ? PRODUCTS[2] : { id: 3, name: 'Apex Pro TKL Wireless Mechanical Gaming Keyboard', price: 68500 };
+            const p2 = (typeof PRODUCTS !== 'undefined' && PRODUCTS[1]) ? PRODUCTS[1] : { id: 2, name: 'AMD Ryzen 7 7800X3D Desktop Gaming Processor', price: 114500 };
+
+            const defaultOrders = [
+              {
+                orderId: 'TV-8492',
+                dateDisplay: '15 May 2026',
+                status: 'Delivered',
+                customer: { name: 'Ali Khan', phone: '0300-1234567', email: 'ali@techvault.pk' },
+                shipping: { city: 'Islamabad', address: 'House 14, Street 9, F-10/3' },
+                paymentLabel: 'Cash on Delivery (COD)',
+                items: [
+                  { id: p1.id, name: p1.name, price: 315000, qty: 1 },
+                  { id: p3.id, name: p3.name, price: 45000, qty: 1 }
+                ],
+                subtotal: 360000,
+                discount: 0,
+                shippingFee: 0,
+                tax: 0,
+                total: 360000
+              },
+              {
+                orderId: 'TV-8211',
+                dateDisplay: '12 Mar 2026',
+                status: 'In Transit',
+                customer: { name: 'Ali Khan', phone: '0300-1234567', email: 'ali@techvault.pk' },
+                shipping: { city: 'Lahore', address: 'Block C, Gulberg III' },
+                paymentLabel: 'Credit/Debit Card (•••• 4411)',
+                items: [
+                  { id: p2.id, name: p2.name, price: 115000, qty: 1 }
+                ],
+                subtotal: 115000,
+                discount: 0,
+                shippingFee: 0,
+                tax: 0,
+                total: 115000
+              }
+            ];
+            localStorage.setItem(ORDERS_KEY, JSON.stringify(defaultOrders));
+          }
+
+          if (localStorage.getItem(WISHLIST_KEY) === null) {
+            localStorage.setItem(WISHLIST_KEY, JSON.stringify([1, 3]));
+          }
+        } catch (e) {}
+      }
+
+      function getUsers() {
+        try { return JSON.parse(localStorage.getItem(USERS_KEY) || '[]'); } catch (e) { return []; }
+      }
+
+      function getCurrentUser() {
+        try {
+          const raw = localStorage.getItem(CURRENT_USER_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch (e) { return null; }
+      }
+
+      function setCurrentUser(user) {
+        try {
+          if (user) localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(user));
+          else localStorage.removeItem(CURRENT_USER_KEY);
+        } catch (e) {}
+      }
+
+      function getOrders() {
+        try { return JSON.parse(localStorage.getItem(ORDERS_KEY) || '[]'); } catch (e) { return []; }
+      }
+
+      function getWishlist() {
+        try { return JSON.parse(localStorage.getItem(WISHLIST_KEY) || '[]').map(Number); } catch (e) { return []; }
+      }
+
+      function toggleWishlistItem(id) {
+        const numId = Number(id);
+        let list = getWishlist();
+        const exists = list.includes(numId);
+        if (exists) {
+          list = list.filter(x => x !== numId);
+          if (typeof window.showToast === 'function') window.showToast('Removed from wishlist.', 'info');
+        } else {
+          list.push(numId);
+          if (typeof window.showToast === 'function') window.showToast('Added to saved wishlist!', 'success');
+        }
+        try { localStorage.setItem(WISHLIST_KEY, JSON.stringify(list)); } catch (e) {}
+        renderWishlist();
+        renderStats();
+      }
+
+      function statusBadgeClass(status) {
+        if (status === 'Delivered') return 'status-delivered';
+        if (status === 'In Transit') return 'status-transit';
+        return 'status-processing';
+      }
+
+      function setFieldState(el, valid, msg = '') {
+        const err = document.getElementById(`${el.id}-error`);
+        if (valid) {
+          el.classList.remove('is-invalid');
+          el.classList.add('is-valid');
+          if (err) { err.textContent = ''; err.style.display = 'none'; }
+        } else {
+          el.classList.remove('is-valid');
+          el.classList.add('is-invalid');
+          if (err) { err.textContent = msg; err.style.display = 'block'; }
+        }
+        return valid;
+      }
+
+      function switchAuthTab(tab) {
+        const loginTabBtn = document.getElementById('tab-btn-login');
+        const signupTabBtn = document.getElementById('tab-btn-signup');
+        const loginPanel = document.getElementById('panel-login');
+        const signupPanel = document.getElementById('panel-signup');
+
+        if (tab === 'login') {
+          loginTabBtn.classList.add('active');
+          loginTabBtn.setAttribute('aria-selected', 'true');
+          signupTabBtn.classList.remove('active');
+          signupTabBtn.setAttribute('aria-selected', 'false');
+          loginPanel.style.display = 'block';
+          signupPanel.style.display = 'none';
+        } else {
+          signupTabBtn.classList.add('active');
+          signupTabBtn.setAttribute('aria-selected', 'true');
+          loginTabBtn.classList.remove('active');
+          loginTabBtn.setAttribute('aria-selected', 'false');
+          signupPanel.style.display = 'block';
+          loginPanel.style.display = 'none';
+        }
+      }
+
+      function renderGuestOrders() {
+        const tbody = document.getElementById('guest-orders-tbody');
+        if (!tbody) return;
+        const orders = getOrders().slice(0, 4);
+        tbody.innerHTML = orders.map(o => `
+          <tr>
+            <td data-label="Order ID"><strong>#${esc(o.orderId)}</strong></td>
+            <td data-label="Date">${esc(o.dateDisplay)}</td>
+            <td data-label="Total PKR"><strong>${fmt(o.total)}</strong></td>
+            <td data-label="Status"><span class="status-pill ${statusBadgeClass(o.status)}">${esc(o.status)}</span></td>
+          </tr>
+        `).join('');
+      }
+
+      function renderStats() {
+        const orders = getOrders();
+        const wishlist = getWishlist();
+        const spend = orders.reduce((sum, o) => sum + Number(o.total || 0), 0);
+        document.getElementById('stat-total-orders').textContent = orders.length;
+        document.getElementById('stat-wishlist-count').textContent = wishlist.length;
+        document.getElementById('stat-total-spend').textContent = fmt(spend);
+      }
+
+      function renderDashboardOrders() {
+        const tbody = document.getElementById('dash-orders-tbody');
+        const emptyEl = document.getElementById('dash-orders-empty');
+        let orders = getOrders();
+
+        if (activeOrderStatus !== 'all') {
+          orders = orders.filter(o => o.status === activeOrderStatus);
+        }
+        if (orderSearchQuery) {
+          const q = orderSearchQuery.toLowerCase();
+          orders = orders.filter(o =>
+            o.orderId.toLowerCase().includes(q) ||
+            (o.items && o.items.some(i => i.name.toLowerCase().includes(q)))
+          );
+        }
+
+        if (orders.length === 0) {
+          tbody.innerHTML = '';
+          emptyEl.style.display = 'block';
+          return;
+        }
+
+        emptyEl.style.display = 'none';
+        tbody.innerHTML = orders.map(o => `
+          <tr>
+            <td data-label="Order ID"><strong>#${esc(o.orderId)}</strong></td>
+            <td data-label="Date">${esc(o.dateDisplay)}</td>
+            <td data-label="Total PKR"><strong>${fmt(o.total)}</strong></td>
+            <td data-label="Status"><span class="status-pill ${statusBadgeClass(o.status)}">${esc(o.status)}</span></td>
+            <td data-label="Actions">
+              <div style="display: flex; gap: 0.4rem; flex-wrap: wrap;">
+                <button type="button" class="btn btn-outline btn-sm js-view-order" data-id="${esc(o.orderId)}">Details</button>
+                <button type="button" class="btn btn-primary btn-sm js-reorder" data-id="${esc(o.orderId)}">Reorder</button>
+              </div>
+            </td>
+          </tr>
+        `).join('');
+
+        tbody.querySelectorAll('.js-view-order').forEach(btn => {
+          btn.addEventListener('click', () => openOrderModal(btn.getAttribute('data-id')));
+        });
+
+        tbody.querySelectorAll('.js-reorder').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const ord = getOrders().find(x => x.orderId === btn.getAttribute('data-id'));
+            if (!ord || !ord.items) return;
+            let added = 0;
+            ord.items.forEach(item => {
+              if (typeof window.addToCart === 'function' && typeof PRODUCTS !== 'undefined' && PRODUCTS.some(p => p.id === Number(item.id))) {
+                window.addToCart(item.id, item.qty || 1, { silent: true });
+                added++;
+              }
+            });
+            if (added > 0 && typeof window.showToast === 'function') {
+              window.showToast(`Added items from #${ord.orderId} to your cart!`, 'success');
+            }
+          });
+        });
+      }
+
+      function openOrderModal(orderId) {
+        const order = getOrders().find(o => o.orderId === orderId);
+        if (!order) return;
+        const overlay = document.getElementById('order-modal-overlay');
+        const body = document.getElementById('order-modal-body');
+        document.getElementById('order-modal-title').textContent = `Order #${order.orderId}`;
+
+        body.innerHTML = `
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+            <span class="text-muted" style="font-size: 0.875rem;">Placed on ${esc(order.dateDisplay)}</span>
+            <span class="status-pill ${statusBadgeClass(order.status)}">${esc(order.status)}</span>
+          </div>
+          <div style="background: var(--bg-secondary); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 0.9rem; margin-bottom: 1rem; font-size: 0.85rem;">
+            <div><strong>Shipping:</strong> ${esc(order.shipping ? `${order.shipping.address}, ${order.shipping.city}` : 'Islamabad')}</div>
+            <div><strong>Payment:</strong> ${esc(order.paymentLabel || 'Cash on Delivery')}</div>
+          </div>
+          <div style="margin-bottom: 1rem;">
+            <strong style="display: block; margin-bottom: 0.5rem;">Items</strong>
+            ${(order.items || []).map(i => `
+              <div style="display: flex; justify-content: space-between; padding: 0.45rem 0; border-bottom: 1px solid var(--border-light); font-size: 0.875rem;">
+                <span>${esc(i.name)} × ${i.qty}</span>
+                <strong>${fmt(i.price * i.qty)}</strong>
+              </div>
+            `).join('')}
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 1.05rem; font-weight: 800; color: var(--primary-color);">
+            <span>Total</span>
+            <span>${fmt(order.total)}</span>
+          </div>
+        `;
+        overlay.classList.add('open');
+      }
+
+      function renderWishlist() {
+        if (typeof PRODUCTS === 'undefined') return;
+        const wishIds = getWishlist();
+        const wishGrid = document.getElementById('dash-wishlist-grid');
+        const wishEmpty = document.getElementById('dash-wishlist-empty');
+        const discoverGrid = document.getElementById('dash-catalog-wishlist-grid');
+
+        const savedProducts = PRODUCTS.filter(p => wishIds.includes(p.id));
+        if (savedProducts.length === 0) {
+          wishGrid.innerHTML = '';
+          wishEmpty.style.display = 'block';
+        } else {
+          wishEmpty.style.display = 'none';
+          wishGrid.innerHTML = savedProducts.map(p => renderProductCardHtml(p, true)).join('');
+        }
+
+        const otherProducts = PRODUCTS.filter(p => !wishIds.includes(p.id)).slice(0, 4);
+        discoverGrid.innerHTML = otherProducts.map(p => renderProductCardHtml(p, false)).join('');
+
+        document.querySelectorAll('.js-acc-add-cart').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (typeof window.addToCart === 'function') {
+              window.addToCart(btn.getAttribute('data-id'), 1);
+            }
+          });
+        });
+
+        document.querySelectorAll('.js-acc-wish-toggle').forEach(btn => {
+          btn.addEventListener('click', () => toggleWishlistItem(btn.getAttribute('data-id')));
+        });
+      }
+
+      function renderProductCardHtml(product, inWishlist) {
+        return `
+          <article class="product-card card-hover">
+            <div class="product-thumb-wrapper">
+              ${product.badge ? `<span class="badge badge-${product.badgeType || 'sale'} product-badge-tag">${esc(product.badge)}</span>` : ''}
+              <img src="${esc(product.image)}" alt="${esc(product.name)}" class="product-img" loading="lazy">
+            </div>
+            <div class="product-body">
+              <span class="product-brand">${esc(product.brand)}</span>
+              <h3 class="product-title" title="${esc(product.name)}">${esc(product.name)}</h3>
+              <div class="product-card-footer">
+                <div class="product-price-box">
+                  <span class="product-price-current">${fmt(product.price)}</span>
+                </div>
+                <div style="display: flex; gap: 0.4rem;">
+                  <button type="button" class="btn btn-outline btn-sm js-acc-wish-toggle" data-id="${product.id}">
+                    ${inWishlist ? 'Remove ♥' : 'Save ♡'}
+                  </button>
+                  <button type="button" class="btn btn-primary btn-sm js-acc-add-cart" data-id="${product.id}">Add</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      function updateView() {
+        const user = getCurrentUser();
+        const authContainer = document.getElementById('auth-view-container');
+        const dashContainer = document.getElementById('dashboard-view-container');
+
+        if (!user) {
+          authContainer.style.display = 'block';
+          dashContainer.style.display = 'none';
+          renderGuestOrders();
+          return;
+        }
+
+        authContainer.style.display = 'none';
+        dashContainer.style.display = 'block';
+
+        const firstName = (user.name || 'Customer').split(' ')[0];
+        document.getElementById('dash-welcome-pill').textContent = `Welcome, ${firstName}!`;
+        document.getElementById('dash-user-fullname').textContent = `${user.name} — Member Dashboard`;
+        document.getElementById('dash-user-meta').textContent = `${user.email}${user.phone ? ' • ' + user.phone : ''}`;
+
+        renderStats();
+        renderDashboardOrders();
+        renderWishlist();
+      }
+
+      function updatePasswordStrength(pw) {
+        const fill = document.getElementById('pw-strength-fill');
+        const text = document.getElementById('pw-strength-text');
+        if (!fill || !text) return;
+
+        if (!pw) {
+          fill.style.width = '0%';
+          text.textContent = 'Password strength: Enter a password';
+          return;
+        }
+
+        let score = 0;
+        if (pw.length >= 6) score++;
+        if (pw.length >= 10) score++;
+        if (/[A-Z]/.test(pw) && /[0-9]/.test(pw)) score++;
+        if (/[^A-Za-z0-9]/.test(pw)) score++;
+
+        if (score <= 1) {
+          fill.style.width = '30%';
+          fill.style.backgroundColor = 'var(--color-danger)';
+          text.textContent = 'Password strength: Weak';
+        } else if (score === 2) {
+          fill.style.width = '65%';
+          fill.style.backgroundColor = 'var(--color-warning)';
+          text.textContent = 'Password strength: Fair';
+        } else {
+          fill.style.width = '100%';
+          fill.style.backgroundColor = 'var(--color-success)';
+          text.textContent = 'Password strength: Strong';
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        seedDefaults();
+
+        document.getElementById('tab-btn-login').addEventListener('click', () => switchAuthTab('login'));
+        document.getElementById('tab-btn-signup').addEventListener('click', () => switchAuthTab('signup'));
+        document.getElementById('switch-to-signup-link').addEventListener('click', () => switchAuthTab('signup'));
+        document.getElementById('switch-to-login-link').addEventListener('click', () => switchAuthTab('login'));
+
+        document.querySelectorAll('.js-toggle-pw').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const target = document.getElementById(btn.getAttribute('data-target'));
+            if (!target) return;
+            const isPw = target.type === 'password';
+            target.type = isPw ? 'text' : 'password';
+            btn.textContent = isPw ? 'Hide' : 'Show';
+          });
+        });
+
+        document.getElementById('fill-demo-btn').addEventListener('click', () => {
+          document.getElementById('login-email').value = 'ali@techvault.pk';
+          document.getElementById('login-password').value = 'TechVault123';
+          document.getElementById('login-alert-banner').classList.remove('visible');
+        });
+
+        // Login form validation (Vertical Prototype States 1 -> 2 -> 3 -> 4)
+        const loginForm = document.getElementById('login-form');
+        loginForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const emailEl = document.getElementById('login-email');
+          const pwEl = document.getElementById('login-password');
+          const alertBanner = document.getElementById('login-alert-banner');
+
+          alertBanner.classList.remove('visible');
+          const emailVal = emailEl.value.trim();
+          const pwVal = pwEl.value;
+
+          const emailValid = !emailVal
+            ? setFieldState(emailEl, false, 'Please enter email & password')
+            : (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)
+              ? setFieldState(emailEl, false, 'Enter a valid email address.')
+              : setFieldState(emailEl, true));
+
+          const pwValid = !pwVal
+            ? setFieldState(pwEl, false, 'Please enter email & password')
+            : setFieldState(pwEl, true);
+
+          if (!emailValid || !pwValid) return;
+
+          const matched = getUsers().find(u => u.email.toLowerCase() === emailVal.toLowerCase() && u.password === pwVal);
+          if (!matched) {
+            alertBanner.classList.add('visible');
+            if (typeof window.showToast === 'function') window.showToast('Invalid Email or Password - Try Again', 'danger');
+            return;
+          }
+
+          setCurrentUser({ name: matched.name, email: matched.email, phone: matched.phone || '' });
+          if (typeof window.showToast === 'function') window.showToast(`Welcome back, ${matched.name}!`, 'success');
+          updateView();
+        });
+
+        // Sign Up form validation
+        const signupForm = document.getElementById('signup-form');
+        const signupPw = document.getElementById('signup-password');
+        signupPw.addEventListener('input', () => updatePasswordStrength(signupPw.value));
+
+        signupForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const nameEl = document.getElementById('signup-name');
+          const emailEl = document.getElementById('signup-email');
+          const phoneEl = document.getElementById('signup-phone');
+          const pwEl = document.getElementById('signup-password');
+          const confEl = document.getElementById('signup-confirm');
+
+          const nameOk = nameEl.value.trim().length >= 3
+            ? setFieldState(nameEl, true)
+            : setFieldState(nameEl, false, 'Full name must be at least 3 characters.');
+
+          const emailVal = emailEl.value.trim();
+          const users = getUsers();
+          const emailOk = (() => {
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) return setFieldState(emailEl, false, 'Please enter a valid email.');
+            if (users.some(u => u.email.toLowerCase() === emailVal.toLowerCase())) return setFieldState(emailEl, false, 'An account with this email already exists.');
+            return setFieldState(emailEl, true);
+          })();
+
+          const phoneVal = phoneEl.value.trim();
+          const phoneOk = !phoneVal || phoneVal.replace(/\D/g, '').length >= 10
+            ? setFieldState(phoneEl, true)
+            : setFieldState(phoneEl, false, 'Enter a valid phone number or leave blank.');
+
+          const pwOk = pwEl.value.length >= 6
+            ? setFieldState(pwEl, true)
+            : setFieldState(pwEl, false, 'Password must be at least 6 characters.');
+
+          const confOk = confEl.value && confEl.value === pwEl.value
+            ? setFieldState(confEl, true)
+            : setFieldState(confEl, false, 'Passwords do not match.');
+
+          if (!nameOk || !emailOk || !phoneOk || !pwOk || !confOk) return;
+
+          const newUser = {
+            name: nameEl.value.trim(),
+            email: emailVal,
+            phone: phoneVal,
+            password: pwEl.value
+          };
+          users.push(newUser);
+          try { localStorage.setItem(USERS_KEY, JSON.stringify(users)); } catch (err) {}
+          setCurrentUser({ name: newUser.name, email: newUser.email, phone: newUser.phone });
+          if (typeof window.showToast === 'function') window.showToast('Account created and signed in!', 'success');
+          updateView();
+        });
+
+        document.getElementById('logout-btn').addEventListener('click', () => {
+          setCurrentUser(null);
+          if (typeof window.showToast === 'function') window.showToast('Logged out successfully.', 'info');
+          updateView();
+        });
+
+        document.querySelectorAll('.order-filter-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('.order-filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            activeOrderStatus = btn.getAttribute('data-status');
+            renderDashboardOrders();
+          });
+        });
+
+        document.getElementById('order-search-input').addEventListener('input', (e) => {
+          orderSearchQuery = e.target.value.trim();
+          renderDashboardOrders();
+        });
+
+        const modalOverlay = document.getElementById('order-modal-overlay');
+        document.getElementById('close-order-modal-btn').addEventListener('click', () => modalOverlay.classList.remove('open'));
+        modalOverlay.addEventListener('click', (e) => {
+          if (e.target === modalOverlay) modalOverlay.classList.remove('open');
+        });
+
+        updateView();
+      });
+    })();
+  </script>
+</body>
+</html>
