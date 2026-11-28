@@ -1,0 +1,1684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PC Components Catalog | TechVault — GPUs, CPUs, Motherboards & RAM</title>
+  <meta name="description" content="Explore TechVault's gaming PC components catalog. Filter Graphics Cards, Processors, Motherboards, RAM, Storage, Cooling, and Power Supplies by price, brand, and rating.">
+  
+  <link rel="icon" type="image/png" href="../assets/images/logo.png">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <style>
+    /* Page-specific styles for PC Components Catalog */
+    .catalog-hero {
+      background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+      border-bottom: 1px solid var(--border-light);
+      padding: 2.25rem 0 2rem 0;
+    }
+
+    .breadcrumb-nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      font-size: 0.825rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .breadcrumb-nav a:hover {
+      color: var(--primary-color);
+    }
+
+    .breadcrumb-current {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .catalog-hero-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .catalog-hero-title {
+      font-size: 2.15rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .catalog-hero-sub {
+      color: var(--text-muted);
+      max-width: 640px;
+      font-size: 0.975rem;
+    }
+
+    .catalog-hero-links {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    /* Main Catalog Section */
+    .catalog-section {
+      padding: 2.5rem 0 4.5rem 0;
+      background-color: var(--bg-secondary);
+      flex: 1;
+    }
+
+    .catalog-layout {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: 1.75rem;
+      align-items: start;
+    }
+
+    /* Sidebar Filters */
+    .catalog-sidebar {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-xs);
+      position: sticky;
+      top: calc(var(--header-height) + 20px);
+    }
+
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 1rem;
+      margin-bottom: 1.15rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .sidebar-title {
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .sidebar-close-btn {
+      display: none;
+    }
+
+    .btn-link-reset {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--primary-color);
+      padding: 0.25rem 0.5rem;
+      border-radius: var(--radius-xs);
+      transition: background-color var(--transition-fast);
+    }
+
+    .btn-link-reset:hover {
+      background-color: var(--primary-subtle);
+    }
+
+    .filter-group {
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .filter-group:last-child {
+      padding-bottom: 0;
+      margin-bottom: 0;
+      border-bottom: none;
+    }
+
+    .filter-group-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.75rem;
+    }
+
+    .filter-group-title {
+      font-family: var(--font-heading);
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* Search Input in Sidebar */
+    .sidebar-search-wrap {
+      position: relative;
+    }
+
+    .sidebar-search-input {
+      width: 100%;
+      padding: 0.6rem 2rem 0.6rem 2.2rem;
+      font-size: 0.875rem;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      transition: border-color var(--transition-fast), background-color var(--transition-fast);
+    }
+
+    .sidebar-search-input:focus {
+      background-color: var(--bg-primary);
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px var(--primary-subtle);
+    }
+
+    .sidebar-search-icon {
+      position: absolute;
+      left: 0.7rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .sidebar-search-clear {
+      position: absolute;
+      right: 0.5rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      width: 22px;
+      height: 22px;
+      border-radius: var(--radius-full);
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sidebar-search-clear.visible {
+      display: inline-flex;
+    }
+
+    .sidebar-search-clear:hover {
+      background-color: var(--bg-tertiary);
+      color: var(--text-primary);
+    }
+
+    /* Category Filter List */
+    .category-filter-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .category-filter-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.55rem 0.75rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+      text-align: left;
+      transition: all var(--transition-fast);
+    }
+
+    .category-filter-btn:hover {
+      background-color: var(--bg-secondary);
+      color: var(--text-primary);
+    }
+
+    .category-filter-btn.active {
+      background-color: var(--primary-subtle);
+      color: var(--primary-color);
+      border-color: var(--primary-border);
+      font-weight: 600;
+    }
+
+    .category-count-pill {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.1rem 0.45rem;
+      border-radius: var(--radius-full);
+      background-color: var(--bg-tertiary);
+      color: var(--text-muted);
+    }
+
+    .category-filter-btn.active .category-count-pill {
+      background-color: var(--primary-color);
+      color: var(--text-white);
+    }
+
+    /* Dual Price Range Slider */
+    .price-readout-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .price-pill {
+      flex: 1;
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 0.4rem 0.55rem;
+      font-size: 0.775rem;
+      color: var(--text-muted);
+    }
+
+    .price-pill strong {
+      display: block;
+      color: var(--text-primary);
+      font-family: var(--font-heading);
+      font-size: 0.825rem;
+      margin-top: 0.1rem;
+    }
+
+    .dual-range-wrap {
+      position: relative;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      margin-bottom: 0.4rem;
+    }
+
+    .dual-range-track {
+      position: relative;
+      width: 100%;
+      height: 6px;
+      background-color: var(--border-light);
+      border-radius: var(--radius-full);
+    }
+
+    .dual-range-fill {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      background-color: var(--primary-color);
+      border-radius: var(--radius-full);
+    }
+
+    .range-slider-input {
+      position: absolute;
+      width: 100%;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      pointer-events: none;
+      margin: 0;
+      height: 28px;
+    }
+
+    .range-slider-input::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      pointer-events: auto;
+      width: 18px;
+      height: 18px;
+      border-radius: var(--radius-full);
+      background-color: var(--primary-color);
+      border: 2.5px solid var(--bg-primary);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform var(--transition-fast);
+    }
+
+    .range-slider-input::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+
+    .range-slider-input::-moz-range-thumb {
+      pointer-events: auto;
+      width: 18px;
+      height: 18px;
+      border-radius: var(--radius-full);
+      background-color: var(--primary-color);
+      border: 2.5px solid var(--bg-primary);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+    }
+
+    /* Brand Checkboxes */
+    .brand-checkbox-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .brand-checkbox-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.3rem 0.25rem;
+      border-radius: var(--radius-xs);
+      cursor: pointer;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      transition: color var(--transition-fast);
+    }
+
+    .brand-checkbox-item:hover {
+      color: var(--text-primary);
+    }
+
+    .brand-checkbox-left {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .brand-checkbox-input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary-color);
+      cursor: pointer;
+    }
+
+    .brand-count {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* Main Content Column */
+    .catalog-main {
+      min-width: 0;
+    }
+
+    .mobile-filter-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .catalog-toolbar {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 0.9rem 1.15rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .catalog-count-text {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .catalog-count-text strong {
+      color: var(--text-primary);
+      font-family: var(--font-heading);
+    }
+
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-sort-label {
+      font-size: 0.825rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* Active Filter Chips */
+    .active-filters-bar {
+      display: none;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .active-filters-bar.has-filters {
+      display: flex;
+    }
+
+    .active-filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background-color: var(--primary-subtle);
+      color: var(--primary-color);
+      border: 1px solid var(--primary-border);
+      font-size: 0.775rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--radius-full);
+    }
+
+    .active-filter-chip button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      line-height: 1;
+      color: var(--primary-color);
+    }
+
+    /* 4-Column Desktop Product Grid */
+    .catalog-products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+
+    .catalog-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .catalog-card .product-thumb-wrapper {
+      aspect-ratio: 4 / 3;
+    }
+
+    .wishlist-toggle-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 3;
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-full);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-xs);
+      transition: all var(--transition-fast);
+    }
+
+    .wishlist-toggle-btn:hover {
+      color: var(--color-danger);
+      border-color: var(--color-danger-border);
+      background-color: var(--color-danger-bg);
+    }
+
+    .wishlist-toggle-btn.is-wishlisted {
+      color: var(--color-danger);
+      border-color: var(--color-danger-border);
+      background-color: var(--color-danger-bg);
+    }
+
+    .catalog-card .product-body {
+      padding: 1rem;
+    }
+
+    .catalog-card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .catalog-card .product-brand {
+      margin-bottom: 0;
+      font-size: 0.7rem;
+    }
+
+    .catalog-cat-tag {
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--radius-full);
+      background-color: var(--bg-tertiary);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .catalog-card .product-title {
+      font-size: 0.925rem;
+      margin-bottom: 0.5rem;
+      height: auto;
+      min-height: 2.55em;
+    }
+
+    .catalog-card .product-title a:hover {
+      color: var(--primary-color);
+    }
+
+    .catalog-card .product-rating-row {
+      margin-bottom: 0.75rem;
+    }
+
+    .rating-score-num {
+      font-weight: 700;
+      color: var(--text-primary);
+      font-size: 0.78rem;
+    }
+
+    .catalog-price-section {
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border-light);
+      margin-top: auto;
+    }
+
+    .catalog-card .product-price-current {
+      font-size: 1.05rem;
+    }
+
+    .catalog-card-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.45rem;
+      margin-top: 0.75rem;
+    }
+
+    .catalog-card-actions .btn {
+      width: 100%;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.8rem;
+    }
+
+    .catalog-secondary-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.4rem;
+    }
+
+    .btn-compare-mini {
+      padding: 0.45rem 0.65rem;
+      font-size: 0.775rem;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      color: var(--text-secondary);
+      background-color: var(--bg-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all var(--transition-fast);
+    }
+
+    .btn-compare-mini:hover,
+    .btn-compare-mini.is-compared {
+      border-color: var(--primary-color);
+      color: var(--primary-color);
+      background-color: var(--primary-subtle);
+    }
+
+    /* Sidebar Mobile Backdrop */
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.45);
+      z-index: 140;
+    }
+
+    .sidebar-backdrop.is-open {
+      display: block;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1200px) {
+      .catalog-products-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .catalog-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .mobile-filter-bar {
+        display: flex;
+      }
+
+      .catalog-sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 300px;
+        max-width: 86vw;
+        z-index: 150;
+        border-radius: 0;
+        overflow-y: auto;
+        transform: translateX(-105%);
+        transition: transform var(--transition-normal);
+      }
+
+      .catalog-sidebar.is-open {
+        transform: translateX(0);
+      }
+
+      .sidebar-close-btn {
+        display: inline-flex;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .catalog-hero-title {
+        font-size: 1.75rem;
+      }
+
+      .catalog-products-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 520px) {
+      .catalog-products-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .catalog-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .toolbar-right {
+        justify-content: space-between;
+      }
+
+      .sort-select {
+        flex: 1;
+      }
+    }
+
+    /* ---- Sub-375px safety (below stated spec but prevents hard overflow) ---- */
+    @media (max-width: 374px) {
+      .container {
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+      }
+
+      .catalog-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.5rem;
+        font-size: 0.8rem;
+      }
+
+      .toolbar-right {
+        flex-wrap: wrap;
+        gap: 0.4rem;
+      }
+
+      .sort-select {
+        width: 100%;
+        min-width: 0;
+      }
+
+      .mobile-filter-btn {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .active-filter-chips {
+        flex-wrap: wrap;
+      }
+
+      .catalog-products-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar-search-input {
+        min-width: 0;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= ANNOUNCEMENT BAR ================= -->
+  <aside class="announcement-bar" role="region" aria-label="Announcement">
+    <div class="container">
+      <div class="announcement-text">
+        <span class="announcement-badge">CAMPUS HUB</span>
+        <span id="announcement-dynamic-text">Free express shipping on PC builds over PKR 25,000 • 2-Year Official Brand Warranty</span>
+      </div>
+      <div class="announcement-contact">
+        <span>Helpline: <a href="tel:+924235789911" class="dynamic-phone-link">+92 (0) 42 3578 9911</a></span>
+        <span>•</span>
+        <a href="contact.html">Store Locator</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ================= STICKY NAVBAR ================= -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar" aria-label="Main Navigation">
+        
+        <a href="../index.html" class="brand-logo-link" aria-label="TechVault Home">
+          <img src="../assets/images/logo.png" alt="TechVault Logo" class="brand-logo-image" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';">
+          <div class="brand-text-fallback">
+            <span class="brand-title"><span>Tech</span>Vault</span>
+            <span class="brand-sub">Gaming Gear & PC Parts</span>
+          </div>
+        </a>
+
+        <ul class="nav-menu">
+          <li class="nav-item">
+            <a href="../index.html" class="nav-link">Home</a>
+          </li>
+          <li class="nav-item has-dropdown">
+            <a href="gpus.html" class="nav-link active">
+              Shop Hardware
+              <svg class="dropdown-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+            </a>
+            <div class="dropdown-menu">
+              <a href="gpus.html" class="dropdown-item">Graphics Cards (GPUs)</a>
+              <a href="processors.html" class="dropdown-item">Processors (CPUs)</a>
+              <a href="peripherals.html" class="dropdown-item">Keyboards & Mice</a>
+              <a href="monitors.html" class="dropdown-item">Gaming Monitors</a>
+              <a href="pc-builder.html" class="dropdown-item" style="color: var(--primary-color); font-weight: 600;">Custom PC Builder</a>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a href="about.html" class="nav-link">About Us</a>
+          </li>
+          <li class="nav-item">
+            <a href="contact.html" class="nav-link">Contact & Support</a>
+          </li>
+        </ul>
+
+        <div class="nav-actions">
+          <button type="button" class="nav-action-btn search-trigger-btn" aria-label="Search">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </button>
+          <a href="contact.html" class="nav-action-btn" aria-label="Account">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </a>
+          <button type="button" class="nav-action-btn cart-btn cart-trigger-btn" aria-label="Cart">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+            <span class="cart-count-badge" style="display: none;">0</span>
+          </button>
+          <button type="button" class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+          </button>
+        </div>
+
+      </nav>
+    </div>
+  </header>
+
+  <!-- ================= SLIDE-OVER CART DRAWER ================= -->
+  <div class="cart-drawer-overlay" id="cart-drawer-overlay">
+    <div class="cart-drawer">
+      <div class="cart-drawer-header">
+        <h3 class="cart-drawer-title">Your Hardware Cart</h3>
+        <button type="button" class="cart-drawer-close" id="cart-drawer-close">✕</button>
+      </div>
+      <div class="cart-shipping-meter">
+        <div class="shipping-meter-text" id="shipping-meter-status">Add PKR 25,000 for Free Express Delivery!</div>
+        <div class="shipping-progress-bg">
+          <div class="shipping-progress-fill" id="shipping-meter-bar"></div>
+        </div>
+      </div>
+      <div class="cart-drawer-body">
+        <div class="cart-empty-state" id="cart-drawer-empty">
+          <h4>Your cart is empty</h4>
+          <p>Explore our catalog to add gaming components.</p>
+          <a href="../index.html#featured-products" class="btn btn-primary btn-sm">Explore Gear</a>
+        </div>
+        <div id="cart-drawer-items"></div>
+      </div>
+      <div class="cart-drawer-footer" id="cart-drawer-footer" style="display: none;">
+        <div class="cart-subtotal-row">
+          <span>Subtotal</span>
+          <span class="cart-subtotal-amount" id="cart-drawer-subtotal">PKR 0</span>
+        </div>
+        <button type="button" class="btn btn-primary btn-block btn-lg" id="cart-drawer-checkout">Checkout</button>
+        <button type="button" class="btn btn-outline btn-block btn-sm" id="cart-drawer-clear" style="margin-top: 0.5rem;">Clear</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MOBILE DRAWER ================= -->
+  <div class="mobile-drawer-overlay" id="mobile-drawer-overlay">
+    <div class="mobile-drawer">
+      <div class="mobile-drawer-header">
+        <span class="brand-title"><span>Tech</span>Vault</span>
+        <button type="button" class="btn-icon" id="mobile-drawer-close">✕</button>
+      </div>
+      <div class="mobile-drawer-nav">
+        <a href="../index.html" class="mobile-nav-link">Home</a>
+        <a href="gpus.html" class="mobile-nav-link">Graphics Cards</a>
+        <a href="processors.html" class="mobile-nav-link">Processors</a>
+        <a href="peripherals.html" class="mobile-nav-link">Peripherals</a>
+        <a href="monitors.html" class="mobile-nav-link">Monitors</a>
+        <a href="pc-builder.html" class="mobile-nav-link" style="color: var(--primary-color);">PC Builder</a>
+        <a href="about.html" class="mobile-nav-link">About Us</a>
+        <a href="contact.html" class="mobile-nav-link">Contact & Support</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SEARCH MODAL ================= -->
+  <div class="search-modal-overlay" id="search-modal-overlay">
+    <div class="search-modal">
+      <div class="search-input-wrapper">
+        <input type="text" id="global-search-input" placeholder="Search hardware catalog...">
+        <button type="button" class="btn-icon" id="search-modal-close">✕</button>
+      </div>
+      <div class="search-results-container" id="search-modal-results"></div>
+    </div>
+  </div>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main id="page-content">
+    <section class="catalog-hero">
+      <div class="container">
+        <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span class="breadcrumb-current">PC Components Catalog</span>
+        </nav>
+
+        <div class="catalog-hero-row">
+          <div>
+            <span class="section-tag">Verified Hardware Inventory</span>
+            <h1 class="catalog-hero-title">PC Components Catalog</h1>
+            <p class="catalog-hero-sub">
+              Browse gaming-grade GPUs, processors, motherboards, RAM, storage, cooling, and power supplies loaded directly from TechVault's official catalog.
+            </p>
+          </div>
+          <div class="catalog-hero-links">
+            <a href="compare.html" class="btn btn-outline btn-sm" id="hero-compare-link">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/></svg>
+              Compare Hardware <span id="hero-compare-count"></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog-section">
+      <div class="container">
+        <div class="mobile-filter-bar">
+          <button type="button" class="btn btn-outline btn-sm" id="mobile-filter-toggle" aria-expanded="false" aria-controls="catalog-sidebar">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+            Filters <span id="mobile-filter-badge"></span>
+          </button>
+          <span class="catalog-count-text" id="mobile-product-count">Loading...</span>
+        </div>
+
+        <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+        <div class="catalog-layout">
+          <!-- Sidebar Filters -->
+          <aside class="catalog-sidebar" id="catalog-sidebar" aria-label="Component Filters">
+            <div class="sidebar-header">
+              <h2 class="sidebar-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+                Filter Components
+              </h2>
+              <div style="display: flex; align-items: center; gap: 0.35rem;">
+                <button type="button" class="btn-link-reset" id="sidebar-clear-btn">Clear All</button>
+                <button type="button" class="btn-icon sidebar-close-btn" id="sidebar-close-btn" aria-label="Close filters">✕</button>
+              </div>
+            </div>
+
+            <!-- Search Filter -->
+            <div class="filter-group">
+              <div class="filter-group-header">
+                <span class="filter-group-title">Search</span>
+              </div>
+              <div class="sidebar-search-wrap">
+                <svg class="sidebar-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input type="text" id="catalog-search" class="sidebar-search-input" placeholder="Search name or brand..." aria-label="Search components by name or brand">
+                <button type="button" id="catalog-search-clear" class="sidebar-search-clear" aria-label="Clear search">✕</button>
+              </div>
+            </div>
+
+            <!-- Category Filter -->
+            <div class="filter-group">
+              <div class="filter-group-header">
+                <span class="filter-group-title">Categories</span>
+              </div>
+              <div class="category-filter-list" id="category-filter-list" role="radiogroup" aria-label="Component Categories"></div>
+            </div>
+
+            <!-- Price Range Filter -->
+            <div class="filter-group">
+              <div class="filter-group-header">
+                <span class="filter-group-title">Price Range (PKR)</span>
+                <button type="button" class="btn-link-reset" id="reset-price-btn">Reset</button>
+              </div>
+              <div class="price-readout-row">
+                <div class="price-pill">
+                  Min
+                  <strong id="price-min-display">PKR 0</strong>
+                </div>
+                <div class="price-pill">
+                  Max
+                  <strong id="price-max-display">PKR 0</strong>
+                </div>
+              </div>
+              <div class="dual-range-wrap">
+                <div class="dual-range-track">
+                  <div class="dual-range-fill" id="price-range-fill"></div>
+                </div>
+                <input type="range" id="price-min-slider" class="range-slider-input" aria-label="Minimum price">
+                <input type="range" id="price-max-slider" class="range-slider-input" aria-label="Maximum price">
+              </div>
+            </div>
+
+            <!-- Brand Checkboxes -->
+            <div class="filter-group">
+              <div class="filter-group-header">
+                <span class="filter-group-title">Brands</span>
+                <button type="button" class="btn-link-reset" id="reset-brands-btn" style="display: none;">Reset</button>
+              </div>
+              <div class="brand-checkbox-list" id="brand-checkbox-list"></div>
+            </div>
+          </aside>
+
+          <!-- Main Catalog Area -->
+          <div class="catalog-main">
+            <div class="catalog-toolbar">
+              <div class="catalog-count-text" id="catalog-count-text">Loading components...</div>
+              <div class="toolbar-right">
+                <label for="catalog-sort" class="toolbar-sort-label">Sort by:</label>
+                <div class="sort-select-wrapper">
+                  <select id="catalog-sort" class="sort-select" aria-label="Sort products">
+                    <option value="default">Default Sorting</option>
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
+                    <option value="rating-desc">Rating: Highest First</option>
+                    <option value="rating-asc">Rating: Lowest First</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="active-filters-bar" id="active-filters-bar" aria-live="polite"></div>
+
+            <div class="catalog-products-grid" id="catalog-grid"></div>
+
+            <div class="products-empty-state" id="catalog-empty" style="display: none;">
+              <div class="empty-state-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              </div>
+              <h3 id="empty-state-title">No components found</h3>
+              <p id="empty-state-desc">Try adjusting your filters or clearing your search query.</p>
+              <button type="button" class="btn btn-primary btn-sm" id="empty-clear-btn">Clear All Filters</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= SHARED FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="../index.html" class="footer-brand-logo" aria-label="TechVault Home">
+            <img src="../assets/images/logo-light.png" alt="TechVault Logo" class="footer-logo-image" onerror="this.src='../assets/images/logo.png'; this.style.filter='brightness(0) invert(1)';">
+            <span class="brand-title footer-brand-fallback" style="color: #FFFFFF;"><span>Tech</span>Vault</span>
+          </a>
+          <p>Verified gaming hardware, custom rigs, and tournament peripherals with nationwide official warranty.</p>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Shop Hardware</h4>
+          <ul class="footer-links">
+            <li><a href="gpus.html" class="footer-link">Graphics Cards (GPUs)</a></li>
+            <li><a href="processors.html" class="footer-link">Processors (CPUs)</a></li>
+            <li><a href="peripherals.html" class="footer-link">Keyboards & Mice</a></li>
+            <li><a href="pc-builder.html" class="footer-link">Custom PC Builder</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Customer Support</h4>
+          <ul class="footer-links">
+            <li><a href="contact.html" class="footer-link">Warranty Lookup Tool</a></li>
+            <li><a href="contact.html" class="footer-link">Support & RMA Desk</a></li>
+            <li><a href="contact.html#faqs" class="footer-link">Hardware FAQs</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Academic Showcase</h4>
+          <p style="font-size: 0.85rem; color: #94A3B8;">Built by TechVault Team for University Web Development Coursework.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="container" style="padding: 0;">
+          <div class="footer-credit">© 2026 TechVault Pakistan. Academic Showcase.</div>
+          <div class="footer-disclosure">* Product visuals curated for university coursework purposes.</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toast-container"></div>
+  <script src="../js/data.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const WISHLIST_KEY = 'techvault_wishlist_v1';
+      const COMPARE_KEY = 'techvault_compare_v1';
+      const LAST_PRODUCT_KEY = 'techvault_last_product_id';
+      const FALLBACK_IMG = "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22 viewBox=%220 0 400 300%22%3E%3Crect width=%22400%22 height=%22300%22 fill=%22%23F1F5F9%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 font-size=%2216%22 fill=%22%2364748B%22%3EImage Unavailable%3C/text%3E%3C/svg%3E";
+
+      const allProducts = typeof PRODUCTS !== 'undefined' && Array.isArray(PRODUCTS) ? PRODUCTS : [];
+      const componentProducts = allProducts.filter(p => p.category === 'components');
+
+      // Price bounds derived from available component products
+      const prices = componentProducts.map(p => Number(p.price) || 0);
+      const minBound = prices.length ? Math.floor(Math.min(...prices) / 1000) * 1000 : 0;
+      const maxBound = prices.length ? Math.ceil(Math.max(...prices) / 1000) * 1000 : 500000;
+
+      // Category definitions combining the 4 required categories + actual component subcategories in PRODUCTS
+      const CATEGORIES = [
+        { id: 'all', label: 'All Components', match: () => true },
+        { id: 'Graphics Cards', label: 'Graphics Cards (GPUs)', match: p => p.categoryLabel === 'Graphics Cards' },
+        { id: 'Processors', label: 'Processors (CPUs)', match: p => p.categoryLabel === 'Processors' },
+        { id: 'Motherboards', label: 'Motherboards', match: p => p.categoryLabel === 'Motherboards' },
+        { id: 'RAM', label: 'RAM', match: p => p.categoryLabel === 'RAM' }
+      ];
+
+      // Include any additional real component subcategories from PRODUCTS (e.g. Storage, Cooling, Power Supplies)
+      const coreLabels = new Set(CATEGORIES.map(c => c.id));
+      componentProducts.forEach(p => {
+        if (p.categoryLabel && !coreLabels.has(p.categoryLabel)) {
+          coreLabels.add(p.categoryLabel);
+          CATEGORIES.push({
+            id: p.categoryLabel,
+            label: p.categoryLabel,
+            match: item => item.categoryLabel === p.categoryLabel
+          });
+        }
+      });
+
+      const state = {
+        category: 'all',
+        search: '',
+        minPrice: minBound,
+        maxPrice: maxBound,
+        brands: new Set(),
+        sort: 'default'
+      };
+
+      // DOM elements
+      const gridEl = document.getElementById('catalog-grid');
+      const emptyEl = document.getElementById('catalog-empty');
+      const emptyTitleEl = document.getElementById('empty-state-title');
+      const emptyDescEl = document.getElementById('empty-state-desc');
+      const countTextEl = document.getElementById('catalog-count-text');
+      const mobileCountEl = document.getElementById('mobile-product-count');
+      const categoryListEl = document.getElementById('category-filter-list');
+      const brandListEl = document.getElementById('brand-checkbox-list');
+      const searchInput = document.getElementById('catalog-search');
+      const searchClearBtn = document.getElementById('catalog-search-clear');
+      const minSlider = document.getElementById('price-min-slider');
+      const maxSlider = document.getElementById('price-max-slider');
+      const minDisplay = document.getElementById('price-min-display');
+      const maxDisplay = document.getElementById('price-max-display');
+      const rangeFill = document.getElementById('price-range-fill');
+      const sortSelect = document.getElementById('catalog-sort');
+      const activeFiltersBar = document.getElementById('active-filters-bar');
+      const resetPriceBtn = document.getElementById('reset-price-btn');
+      const resetBrandsBtn = document.getElementById('reset-brands-btn');
+      const sidebarEl = document.getElementById('catalog-sidebar');
+      const backdropEl = document.getElementById('sidebar-backdrop');
+      const mobileFilterToggle = document.getElementById('mobile-filter-toggle');
+      const mobileFilterBadge = document.getElementById('mobile-filter-badge');
+      const sidebarCloseBtn = document.getElementById('sidebar-close-btn');
+      const heroCompareCountEl = document.getElementById('hero-compare-count');
+
+      function safeText(str) {
+        return typeof window.escapeHtml === 'function' ? window.escapeHtml(str) : String(str || '');
+      }
+
+      function formatPKR(amount) {
+        return 'PKR ' + Number(amount || 0).toLocaleString('en-US');
+      }
+
+      function notify(msg, type) {
+        if (typeof window.showToast === 'function') {
+          window.showToast(msg, type || 'info');
+        }
+      }
+
+      function getStorageList(key) {
+        try {
+          const raw = localStorage.getItem(key);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveStorageList(key, list) {
+        try {
+          localStorage.setItem(key, JSON.stringify(list));
+        } catch (e) {
+          /* ignore storage errors */
+        }
+      }
+
+      function isWishlisted(productId) {
+        return getStorageList(WISHLIST_KEY).includes(Number(productId));
+      }
+
+      function handleWishlist(productId) {
+        if (typeof window.toggleWishlist === 'function') {
+          window.toggleWishlist(productId);
+          return;
+        }
+        const id = Number(productId);
+        const list = getStorageList(WISHLIST_KEY);
+        const idx = list.indexOf(id);
+        const product = allProducts.find(p => p.id === id);
+        const name = product ? product.name : 'Component';
+
+        if (idx > -1) {
+          list.splice(idx, 1);
+          saveStorageList(WISHLIST_KEY, list);
+          notify(`Removed "${name}" from wishlist.`, 'info');
+        } else {
+          list.push(id);
+          saveStorageList(WISHLIST_KEY, list);
+          notify(`Saved "${name}" to your wishlist.`, 'success');
+        }
+        renderGrid();
+      }
+
+      function getCompareIds() {
+        return getStorageList(COMPARE_KEY).map(Number);
+      }
+
+      function handleCompareToggle(productId) {
+        const id = Number(productId);
+        let list = getCompareIds();
+        const product = allProducts.find(p => p.id === id);
+        const name = product ? product.name : 'Component';
+
+        if (list.includes(id)) {
+          list = list.filter(item => item !== id);
+          saveStorageList(COMPARE_KEY, list);
+          notify(`Removed "${name}" from comparison.`, 'info');
+        } else {
+          if (list.length >= 3) {
+            notify('Comparison supports up to 3 products. Remove one on the Compare page first.', 'warning');
+            return;
+          }
+          list.push(id);
+          saveStorageList(COMPARE_KEY, list);
+          notify(`Added "${name}" to comparison (${list.length}/3).`, 'success');
+        }
+        updateCompareBadge();
+        renderGrid();
+      }
+
+      function updateCompareBadge() {
+        const count = getCompareIds().length;
+        if (heroCompareCountEl) {
+          heroCompareCountEl.textContent = count > 0 ? `(${count})` : '';
+        }
+      }
+
+      function initFromUrl() {
+        const params = new URLSearchParams(window.location.search);
+        const catParam = params.get('category');
+        if (catParam) {
+          const match = CATEGORIES.find(c => c.id.toLowerCase() === catParam.toLowerCase());
+          if (match) state.category = match.id;
+        }
+      }
+
+      function initPriceSlider() {
+        minSlider.min = minBound;
+        minSlider.max = maxBound;
+        minSlider.step = 500;
+        minSlider.value = state.minPrice;
+
+        maxSlider.min = minBound;
+        maxSlider.max = maxBound;
+        maxSlider.step = 500;
+        maxSlider.value = state.maxPrice;
+
+        updatePriceSliderUI();
+      }
+
+      function updatePriceSliderUI() {
+        minDisplay.textContent = formatPKR(state.minPrice);
+        maxDisplay.textContent = formatPKR(state.maxPrice);
+        const span = Math.max(1, maxBound - minBound);
+        const leftPct = ((state.minPrice - minBound) / span) * 100;
+        const rightPct = ((state.maxPrice - minBound) / span) * 100;
+        rangeFill.style.left = leftPct + '%';
+        rangeFill.style.width = Math.max(0, rightPct - leftPct) + '%';
+      }
+
+      function renderCategories() {
+        categoryListEl.innerHTML = CATEGORIES.map(cat => {
+          const count = componentProducts.filter(cat.match).length;
+          const activeClass = state.category === cat.id ? 'active' : '';
+          return `
+            <button type="button" class="category-filter-btn ${activeClass}" data-cat="${safeText(cat.id)}" role="radio" aria-checked="${state.category === cat.id}">
+              <span>${safeText(cat.label)}</span>
+              <span class="category-count-pill">${count}</span>
+            </button>
+          `;
+        }).join('');
+
+        categoryListEl.querySelectorAll('.category-filter-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.category = btn.getAttribute('data-cat');
+            renderCategories();
+            applyFiltersAndRender();
+          });
+        });
+      }
+
+      function renderBrands() {
+        const brandCounts = {};
+        componentProducts.forEach(p => {
+          if (p.brand) {
+            brandCounts[p.brand] = (brandCounts[p.brand] || 0) + 1;
+          }
+        });
+        const uniqueBrands = Object.keys(brandCounts).sort();
+
+        if (!uniqueBrands.length) {
+          brandListEl.innerHTML = '<p style="font-size:0.825rem;color:var(--text-muted);">No brands available.</p>';
+          return;
+        }
+
+        brandListEl.innerHTML = uniqueBrands.map(brand => {
+          const checked = state.brands.has(brand) ? 'checked' : '';
+          return `
+            <label class="brand-checkbox-item">
+              <span class="brand-checkbox-left">
+                <input type="checkbox" class="brand-checkbox-input" value="${safeText(brand)}" ${checked}>
+                <span>${safeText(brand)}</span>
+              </span>
+              <span class="brand-count">${brandCounts[brand]}</span>
+            </label>
+          `;
+        }).join('');
+
+        brandListEl.querySelectorAll('.brand-checkbox-input').forEach(chk => {
+          chk.addEventListener('change', () => {
+            const val = chk.value;
+            if (chk.checked) {
+              state.brands.add(val);
+            } else {
+              state.brands.delete(val);
+            }
+            resetBrandsBtn.style.display = state.brands.size > 0 ? 'inline-block' : 'none';
+            applyFiltersAndRender();
+          });
+        });
+      }
+
+      function getFilteredProducts() {
+        const catDef = CATEGORIES.find(c => c.id === state.category) || CATEGORIES[0];
+        let filtered = componentProducts.filter(catDef.match);
+
+        if (state.search) {
+          const q = state.search.toLowerCase();
+          filtered = filtered.filter(p =>
+            p.name.toLowerCase().includes(q) ||
+            p.brand.toLowerCase().includes(q) ||
+            (p.categoryLabel && p.categoryLabel.toLowerCase().includes(q)) ||
+            (Array.isArray(p.specs) && p.specs.some(s => s.toLowerCase().includes(q)))
+          );
+        }
+
+        filtered = filtered.filter(p => p.price >= state.minPrice && p.price <= state.maxPrice);
+
+        if (state.brands.size > 0) {
+          filtered = filtered.filter(p => state.brands.has(p.brand));
+        }
+
+        if (state.sort === 'price-asc') {
+          filtered.sort((a, b) => a.price - b.price);
+        } else if (state.sort === 'price-desc') {
+          filtered.sort((a, b) => b.price - a.price);
+        } else if (state.sort === 'rating-desc') {
+          filtered.sort((a, b) => (b.rating || 0) - (a.rating || 0));
+        } else if (state.sort === 'rating-asc') {
+          filtered.sort((a, b) => (a.rating || 0) - (b.rating || 0));
+        }
+
+        return filtered;
+      }
+
+      function renderActiveFilterChips() {
+        const chips = [];
+        if (state.category !== 'all') {
+          const catObj = CATEGORIES.find(c => c.id === state.category);
+          chips.push({ key: 'category', label: `Category: ${catObj ? catObj.label : state.category}` });
+        }
+        if (state.search) {
+          chips.push({ key: 'search', label: `Search: "${state.search}"` });
+        }
+        if (state.minPrice > minBound || state.maxPrice < maxBound) {
+          chips.push({ key: 'price', label: `Price: ${formatPKR(state.minPrice)} – ${formatPKR(state.maxPrice)}` });
+        }
+        state.brands.forEach(brand => {
+          chips.push({ key: 'brand', value: brand, label: `Brand: ${brand}` });
+        });
+
+        if (mobileFilterBadge) {
+          mobileFilterBadge.textContent = chips.length > 0 ? `(${chips.length})` : '';
+        }
+
+        if (!chips.length) {
+          activeFiltersBar.classList.remove('has-filters');
+          activeFiltersBar.innerHTML = '';
+          return;
+        }
+
+        activeFiltersBar.classList.add('has-filters');
+        activeFiltersBar.innerHTML = chips.map(chip => `
+          <span class="active-filter-chip">
+            ${safeText(chip.label)}
+            <button type="button" data-clear-key="${safeText(chip.key)}" data-clear-val="${safeText(chip.value || '')}" aria-label="Remove filter">✕</button>
+          </span>
+        `).join('');
+
+        activeFiltersBar.querySelectorAll('button').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const key = btn.getAttribute('data-clear-key');
+            const val = btn.getAttribute('data-clear-val');
+            if (key === 'category') {
+              state.category = 'all';
+              renderCategories();
+            } else if (key === 'search') {
+              state.search = '';
+              searchInput.value = '';
+              searchClearBtn.classList.remove('visible');
+            } else if (key === 'price') {
+              resetPriceRange();
+              return;
+            } else if (key === 'brand') {
+              state.brands.delete(val);
+              renderBrands();
+              resetBrandsBtn.style.display = state.brands.size > 0 ? 'inline-block' : 'none';
+            }
+            applyFiltersAndRender();
+          });
+        });
+      }
+
+      function buildStars(rating) {
+        const rounded = Math.round(Number(rating) || 0);
+        let html = '';
+        for (let i = 1; i <= 5; i++) {
+          html += i <= rounded ? '★' : '☆';
+        }
+        return html;
+      }
+
+      function renderGrid() {
+        const filtered = getFilteredProducts();
+        const totalInCat = componentProducts.length;
+        const countLabel = `Showing <strong>${filtered.length}</strong> of <strong>${totalInCat}</strong> component${totalInCat === 1 ? '' : 's'}`;
+        countTextEl.innerHTML = countLabel;
+        if (mobileCountEl) mobileCountEl.innerHTML = `${filtered.length} result${filtered.length === 1 ? '' : 's'}`;
+
+        if (filtered.length === 0) {
+          gridEl.innerHTML = '';
+          emptyEl.style.display = 'block';
+
+          const selectedCatObj = CATEGORIES.find(c => c.id === state.category);
+          const categoryStockCount = selectedCatObj ? componentProducts.filter(selectedCatObj.match).length : 0;
+
+          if (state.category !== 'all' && categoryStockCount === 0) {
+            emptyTitleEl.textContent = `No ${selectedCatObj.label} Currently in Catalog`;
+            emptyDescEl.textContent = `The TechVault catalog (data.js) does not currently contain any ${selectedCatObj.label} entries. Select another category or clear filters to browse available hardware.`;
+          } else {
+            emptyTitleEl.textContent = 'No components match your filters';
+            emptyDescEl.textContent = 'Try widening your price range, unchecking brand filters, or clearing your search query.';
+          }
+          return;
+        }
+
+        emptyEl.style.display = 'none';
+        const compareIds = getCompareIds();
+
+        gridEl.innerHTML = filtered.map(product => {
+          const wishlisted = isWishlisted(product.id);
+          const compared = compareIds.includes(product.id);
+          const badgeHtml = product.badge
+            ? `<span class="badge badge-${safeText(product.badgeType || 'new')} product-badge-tag">${safeText(product.badge)}</span>`
+            : '';
+          const specsPreview = Array.isArray(product.specs) && product.specs.length
+            ? `<div class="product-quick-specs">${safeText(product.specs.slice(0, 2).join(' • '))}</div>`
+            : '';
+          const detailUrl = `product-detail.html?id=${encodeURIComponent(product.id)}`;
+
+          return `
+            <article class="product-card catalog-card card-hover" data-product-id="${product.id}">
+              <div class="product-thumb-wrapper">
+                ${badgeHtml}
+                <button type="button" class="wishlist-toggle-btn ${wishlisted ? 'is-wishlisted' : ''}" data-wishlist-id="${product.id}" aria-label="${wishlisted ? 'Remove from wishlist' : 'Add to wishlist'}" title="${wishlisted ? 'Wishlisted' : 'Save to Wishlist'}">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="${wishlisted ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                </button>
+                <a href="${detailUrl}" class="detail-nav-link" data-product-id="${product.id}" style="width:100%;height:100%;display:block;">
+                  <img src="${safeText(product.image)}" alt="${safeText(product.name)}" class="product-img" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMG}';">
+                </a>
+                ${specsPreview}
+              </div>
+
+              <div class="product-body">
+                <div class="catalog-card-meta">
+                  <span class="product-brand">${safeText(product.brand)}</span>
+                  <span class="catalog-cat-tag">${safeText(product.categoryLabel || product.category)}</span>
+                </div>
+
+                <h3 class="product-title" title="${safeText(product.name)}">
+                  <a href="${detailUrl}" class="detail-nav-link" data-product-id="${product.id}">${safeText(product.name)}</a>
+                </h3>
+
+                <div class="product-rating-row">
+                  <div class="stars-container" aria-label="Rated ${product.rating} out of 5">${buildStars(product.rating)}</div>
+                  <span class="rating-score-num">${Number(product.rating || 0).toFixed(1)}</span>
+                  <span class="rating-count">(${Number(product.reviewsCount || 0).toLocaleString('en-US')})</span>
+                </div>
+
+                <div class="catalog-price-section">
+                  <div class="product-price-box">
+                    <span class="product-price-current">${formatPKR(product.price)}</span>
+                    ${product.originalPrice && product.originalPrice > product.price ? `<span class="product-price-orig">${formatPKR(product.originalPrice)}</span>` : ''}
+                  </div>
+
+                  <div class="catalog-card-actions">
+                    <button type="button" class="btn btn-primary btn-sm btn-catalog-add" data-product-id="${product.id}">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                      Add to Cart
+                    </button>
+                    <div class="catalog-secondary-actions">
+                      <a href="${detailUrl}" class="btn btn-outline btn-sm detail-nav-link" data-product-id="${product.id}">View Details</a>
+                      <button type="button" class="btn-compare-mini ${compared ? 'is-compared' : ''}" data-compare-id="${product.id}" title="${compared ? 'Remove from comparison' : 'Add to comparison'}" aria-label="Compare ${safeText(product.name)}">
+                        ${compared ? '✓ Compare' : '⇄'}
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        // Bind card actions
+        gridEl.querySelectorAll('.btn-catalog-add').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const pid = btn.getAttribute('data-product-id');
+            if (typeof window.addToCart === 'function') {
+              window.addToCart(pid, 1);
+            }
+          });
+        });
+
+        gridEl.querySelectorAll('.wishlist-toggle-btn').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            handleWishlist(btn.getAttribute('data-wishlist-id'));
+          });
+        });
+
+        gridEl.querySelectorAll('.btn-compare-mini').forEach(btn => {
+          btn.addEventListener('click', () => {
+            handleCompareToggle(btn.getAttribute('data-compare-id'));
+          });
+        });
+
+        gridEl.querySelectorAll('.detail-nav-link').forEach(link => {
+          link.addEventListener('click', () => {
+            try {
+              localStorage.setItem(LAST_PRODUCT_KEY, link.getAttribute('data-product-id'));
+            } catch (e) { /* ignore */ }
+          });
+        });
+      }
+
+      function applyFiltersAndRender() {
+        renderActiveFilterChips();
+        renderGrid();
+      }
+
+      function resetPriceRange() {
+        state.minPrice = minBound;
+        state.maxPrice = maxBound;
+        minSlider.value = minBound;
+        maxSlider.value = maxBound;
+        updatePriceSliderUI();
+        applyFiltersAndRender();
+      }
+
+      function clearAllFilters() {
+        state.category = 'all';
+        state.search = '';
+        state.minPrice = minBound;
+        state.maxPrice = maxBound;
+        state.brands.clear();
+        state.sort = 'default';
+
+        searchInput.value = '';
+        searchClearBtn.classList.remove('visible');
+        sortSelect.value = 'default';
+        minSlider.value = minBound;
+        maxSlider.value = maxBound;
+        resetBrandsBtn.style.display = 'none';
+
+        updatePriceSliderUI();
+        renderCategories();
+        renderBrands();
+        applyFiltersAndRender();
+      }
+
+      function openMobileSidebar() {
+        sidebarEl.classList.add('is-open');
+        backdropEl.classList.add('is-open');
+        mobileFilterToggle.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeMobileSidebar() {
+        sidebarEl.classList.remove('is-open');
+        backdropEl.classList.remove('is-open');
+        mobileFilterToggle.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      }
+
+      // Event Listeners
+      searchInput.addEventListener('input', (e) => {
+        state.search = e.target.value.trim();
+        searchClearBtn.classList.toggle('visible', state.search.length > 0);
+        applyFiltersAndRender();
+      });
+
+      searchClearBtn.addEventListener('click', () => {
+        state.search = '';
+        searchInput.value = '';
+        searchClearBtn.classList.remove('visible');
+        applyFiltersAndRender();
+      });
+
+      minSlider.addEventListener('input', () => {
+        let val = Number(minSlider.value);
+        if (val > state.maxPrice) {
+          val = state.maxPrice;
+          minSlider.value = val;
+        }
+        state.minPrice = val;
+        updatePriceSliderUI();
+        applyFiltersAndRender();
+      });
+
+      maxSlider.addEventListener('input', () => {
+        let val = Number(maxSlider.value);
+        if (val < state.minPrice) {
+          val = state.minPrice;
+          maxSlider.value = val;
+        }
+        state.maxPrice = val;
+        updatePriceSliderUI();
+        applyFiltersAndRender();
+      });
+
+      sortSelect.addEventListener('change', (e) => {
+        state.sort = e.target.value;
+        applyFiltersAndRender();
+      });
+
+      resetPriceBtn.addEventListener('click', resetPriceRange);
+      resetBrandsBtn.addEventListener('click', () => {
+        state.brands.clear();
+        resetBrandsBtn.style.display = 'none';
+        renderBrands();
+        applyFiltersAndRender();
+      });
+
+      document.getElementById('sidebar-clear-btn').addEventListener('click', clearAllFilters);
+      document.getElementById('empty-clear-btn').addEventListener('click', clearAllFilters);
+
+      mobileFilterToggle.addEventListener('click', openMobileSidebar);
+      sidebarCloseBtn.addEventListener('click', closeMobileSidebar);
+      backdropEl.addEventListener('click', closeMobileSidebar);
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && sidebarEl.classList.contains('is-open')) {
+          closeMobileSidebar();
+        }
+      });
+
+      // Initialize page
+      initFromUrl();
+      initPriceSlider();
+      renderCategories();
+      renderBrands();
+      updateCompareBadge();
+      applyFiltersAndRender();
+    })();
+  </script>
+</body>
+</html>
