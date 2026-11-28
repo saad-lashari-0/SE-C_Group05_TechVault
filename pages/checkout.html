@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout & Order Confirmation | TechVault — Gaming Gear & PC Parts</title>
+  <meta name="description" content="Complete your TechVault hardware order with multi-step shipping validation, Cash on Delivery or Card payment simulation, and printable digital invoice.">
+  
+  <link rel="icon" type="image/png" href="../assets/images/logo.png">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <style>
+    .checkout-hero {
+      background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+      border-bottom: 1px solid var(--border-light);
+      padding: 2.25rem 0 1.75rem 0;
+    }
+
+    .checkout-stepper {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .step-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.45rem 0.95rem;
+      border-radius: var(--radius-full);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      font-size: 0.825rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .step-pill.active {
+      background-color: var(--primary-subtle);
+      border-color: var(--primary-color);
+      color: var(--primary-color);
+    }
+
+    .step-pill.done {
+      background-color: var(--color-success-bg);
+      border-color: var(--color-success-border);
+      color: var(--color-success);
+    }
+
+    .step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: var(--radius-full);
+      background-color: var(--bg-tertiary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    .step-pill.active .step-num {
+      background-color: var(--primary-color);
+      color: var(--text-white);
+    }
+
+    .step-pill.done .step-num {
+      background-color: var(--color-success);
+      color: var(--text-white);
+    }
+
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 2.25rem;
+      align-items: start;
+    }
+
+    .checkout-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-xl);
+      padding: 2rem;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 1.5rem;
+    }
+
+    .checkout-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 1rem;
+      margin-bottom: 1.35rem;
+      border-bottom: 1px solid var(--border-light);
+      gap: 1rem;
+    }
+
+    .checkout-form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .payment-option-list {
+      display: grid;
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .payment-option-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      padding: 1rem 1.15rem;
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-md);
+      background-color: var(--bg-secondary);
+      cursor: pointer;
+      transition: border-color var(--transition-fast), background-color var(--transition-fast);
+    }
+
+    .payment-option-card.selected {
+      border-color: var(--primary-color);
+      background-color: var(--primary-subtle);
+    }
+
+    .payment-option-card input[type="radio"] {
+      margin-top: 0.2rem;
+      accent-color: var(--primary-color);
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+
+    .card-fields-panel {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      margin-top: 0.75rem;
+      display: none;
+    }
+
+    .card-fields-panel.visible {
+      display: block;
+    }
+
+    .checkout-summary-card {
+      position: sticky;
+      top: calc(var(--header-height) + 24px);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-xl);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .checkout-mini-items {
+      max-height: 260px;
+      overflow-y: auto;
+      margin-bottom: 1.15rem;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 0.75rem;
+    }
+
+    .checkout-mini-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.55rem 0;
+      font-size: 0.875rem;
+    }
+
+    .checkout-mini-left {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      min-width: 0;
+    }
+
+    .checkout-mini-left img {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      object-fit: cover;
+      border: 1px solid var(--border-light);
+      flex-shrink: 0;
+    }
+
+    .checkout-mini-name {
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 190px;
+    }
+
+    .checkout-summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.65rem;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .checkout-total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-top: 0.85rem;
+      margin-top: 0.85rem;
+      border-top: 1px solid var(--border-light);
+      margin-bottom: 1.25rem;
+    }
+
+    .checkout-total-amount {
+      font-family: var(--font-heading);
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--primary-color);
+    }
+
+    .invoice-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-xl);
+      padding: 2.25rem;
+      box-shadow: var(--shadow-md);
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .invoice-banner {
+      background-color: var(--color-success-bg);
+      border: 1px solid var(--color-success-border);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+      flex-wrap: wrap;
+    }
+
+    .invoice-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+      padding: 1.25rem;
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      margin-bottom: 1.5rem;
+      font-size: 0.875rem;
+    }
+
+    .invoice-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    .invoice-table th,
+    .invoice-table td {
+      padding: 0.75rem 0.65rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .invoice-table th {
+      font-family: var(--font-heading);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      background-color: var(--bg-secondary);
+    }
+
+    .invoice-actions {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+
+    .form-control:focus-visible,
+    .btn:focus-visible {
+      outline: 2px solid var(--primary-color);
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 920px) {
+      .checkout-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .checkout-summary-card {
+        position: static;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .checkout-form-row,
+      .invoice-meta-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .checkout-card,
+      .invoice-card {
+        padding: 1.25rem;
+      }
+    }
+
+    @media print {
+      .announcement-bar,
+      .site-header,
+      .checkout-hero,
+      .site-footer,
+      .invoice-actions,
+      .toast-container {
+        display: none !important;
+      }
+
+      body {
+        background: #FFFFFF;
+      }
+
+      .invoice-card {
+        box-shadow: none;
+        border: 1px solid #CBD5E1;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= ANNOUNCEMENT BAR ================= -->
+  <aside class="announcement-bar" role="region" aria-label="Announcement">
+    <div class="container">
+      <div class="announcement-text">
+        <span class="announcement-badge">CAMPUS HUB</span>
+        <span id="announcement-dynamic-text">Free express shipping on PC builds over PKR 25,000 • 2-Year Official Brand Warranty</span>
+      </div>
+      <div class="announcement-contact">
+        <span>Helpline: <a href="tel:+924235789911" class="dynamic-phone-link">+92 (0) 42 3578 9911</a></span>
+        <span>•</span>
+        <a href="contact.html">Store Locator</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ================= STICKY NAVBAR ================= -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar" aria-label="Main Navigation">
+        
+        <a href="../index.html" class="brand-logo-link" aria-label="TechVault Home">
+          <img src="../assets/images/logo.png" alt="TechVault Logo" class="brand-logo-image" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';">
+          <div class="brand-text-fallback">
+            <span class="brand-title"><span>Tech</span>Vault</span>
+            <span class="brand-sub">Gaming Gear & PC Parts</span>
+          </div>
+        </a>
+
+        <ul class="nav-menu">
+          <li class="nav-item">
+            <a href="../index.html" class="nav-link">Home</a>
+          </li>
+          <li class="nav-item has-dropdown">
+            <a href="gpus.html" class="nav-link">
+              Shop Hardware
+              <svg class="dropdown-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+            </a>
+            <div class="dropdown-menu">
+              <a href="gpus.html" class="dropdown-item">Graphics Cards (GPUs)</a>
+              <a href="processors.html" class="dropdown-item">Processors (CPUs)</a>
+              <a href="peripherals.html" class="dropdown-item">Keyboards & Mice</a>
+              <a href="monitors.html" class="dropdown-item">Gaming Monitors</a>
+              <a href="pc-builder.html" class="dropdown-item" style="color: var(--primary-color); font-weight: 600;">Custom PC Builder</a>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a href="about.html" class="nav-link">About Us</a>
+          </li>
+          <li class="nav-item">
+            <a href="contact.html" class="nav-link">Contact & Support</a>
+          </li>
+        </ul>
+
+        <div class="nav-actions">
+          <button type="button" class="nav-action-btn search-trigger-btn" aria-label="Search">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </button>
+          <a href="contact.html" class="nav-action-btn" aria-label="Account">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </a>
+          <button type="button" class="nav-action-btn cart-btn cart-trigger-btn" aria-label="Cart">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+            <span class="cart-count-badge" style="display: none;">0</span>
+          </button>
+          <button type="button" class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+          </button>
+        </div>
+
+      </nav>
+    </div>
+  </header>
+
+  <!-- ================= SLIDE-OVER CART DRAWER ================= -->
+  <div class="cart-drawer-overlay" id="cart-drawer-overlay">
+    <div class="cart-drawer">
+      <div class="cart-drawer-header">
+        <h3 class="cart-drawer-title">Your Hardware Cart</h3>
+        <button type="button" class="cart-drawer-close" id="cart-drawer-close">✕</button>
+      </div>
+      <div class="cart-shipping-meter">
+        <div class="shipping-meter-text" id="shipping-meter-status">Add PKR 25,000 for Free Express Delivery!</div>
+        <div class="shipping-progress-bg">
+          <div class="shipping-progress-fill" id="shipping-meter-bar"></div>
+        </div>
+      </div>
+      <div class="cart-drawer-body">
+        <div class="cart-empty-state" id="cart-drawer-empty">
+          <h4>Your cart is empty</h4>
+          <p>Explore our catalog to add gaming components.</p>
+          <a href="../index.html#featured-products" class="btn btn-primary btn-sm">Explore Gear</a>
+        </div>
+        <div id="cart-drawer-items"></div>
+      </div>
+      <div class="cart-drawer-footer" id="cart-drawer-footer" style="display: none;">
+        <div class="cart-subtotal-row">
+          <span>Subtotal</span>
+          <span class="cart-subtotal-amount" id="cart-drawer-subtotal">PKR 0</span>
+        </div>
+        <button type="button" class="btn btn-primary btn-block btn-lg" id="cart-drawer-checkout">Checkout</button>
+        <button type="button" class="btn btn-outline btn-block btn-sm" id="cart-drawer-clear" style="margin-top: 0.5rem;">Clear</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MOBILE DRAWER ================= -->
+  <div class="mobile-drawer-overlay" id="mobile-drawer-overlay">
+    <div class="mobile-drawer">
+      <div class="mobile-drawer-header">
+        <span class="brand-title"><span>Tech</span>Vault</span>
+        <button type="button" class="btn-icon" id="mobile-drawer-close">✕</button>
+      </div>
+      <div class="mobile-drawer-nav">
+        <a href="../index.html" class="mobile-nav-link">Home</a>
+        <a href="gpus.html" class="mobile-nav-link">Graphics Cards</a>
+        <a href="processors.html" class="mobile-nav-link">Processors</a>
+        <a href="peripherals.html" class="mobile-nav-link">Peripherals</a>
+        <a href="monitors.html" class="mobile-nav-link">Monitors</a>
+        <a href="pc-builder.html" class="mobile-nav-link" style="color: var(--primary-color);">PC Builder</a>
+        <a href="about.html" class="mobile-nav-link">About Us</a>
+        <a href="contact.html" class="mobile-nav-link">Contact & Support</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SEARCH MODAL ================= -->
+  <div class="search-modal-overlay" id="search-modal-overlay">
+    <div class="search-modal">
+      <div class="search-input-wrapper">
+        <input type="text" id="global-search-input" placeholder="Search hardware catalog...">
+        <button type="button" class="btn-icon" id="search-modal-close">✕</button>
+      </div>
+      <div class="search-results-container" id="search-modal-results"></div>
+    </div>
+  </div>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main id="page-content">
+
+    <section class="checkout-hero">
+      <div class="container">
+        <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap;">
+          <div>
+            <span class="section-tag">Secure Order Flow</span>
+            <h1 style="font-size: 2.2rem; margin-bottom: 0.35rem;">Checkout</h1>
+            <p class="text-muted">Complete your shipping address, select payment method, and generate your official TechVault invoice.</p>
+          </div>
+          <a href="cart.html" class="btn btn-outline btn-sm" id="back-to-cart-link">← Back to Cart</a>
+        </div>
+
+        <div class="checkout-stepper" aria-label="Checkout Steps">
+          <div class="step-pill active" id="step-pill-1"><span class="step-num">1</span> Shipping Address</div>
+          <div class="step-pill" id="step-pill-2"><span class="step-num">2</span> Payment Method</div>
+          <div class="step-pill" id="step-pill-3"><span class="step-num">3</span> Order Confirmed & Invoice</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 2.5rem;">
+      <div class="container">
+
+        <!-- Empty Cart Fallback -->
+        <div id="checkout-empty-state" class="checkout-card" style="display: none; text-align: center; padding: 3.5rem 1.5rem;">
+          <h2 style="margin-bottom: 0.5rem;">Your cart is empty</h2>
+          <p class="text-muted" style="max-width: 460px; margin: 0 auto 1.5rem auto;">
+            Add at least one PC component or gaming peripheral to proceed with checkout, or pick one of our popular items below.
+          </p>
+          <div style="display: flex; justify-content: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 2.5rem;">
+            <a href="cart.html" class="btn btn-outline btn-sm">Go to Cart</a>
+            <a href="../index.html#featured-products" class="btn btn-primary btn-sm">Browse Hardware</a>
+          </div>
+          <div class="products-grid" id="checkout-quick-add-grid" style="text-align: left;"></div>
+        </div>
+
+        <!-- Active Checkout Form Grid -->
+        <div id="checkout-main-grid" class="checkout-grid">
+
+          <div>
+            <form id="checkout-form" novalidate>
+
+              <!-- Step 1: Shipping Address -->
+              <div class="checkout-card" id="step-shipping-card">
+                <div class="checkout-card-head">
+                  <div>
+                    <h2 style="font-size: 1.3rem;">Shipping Address</h2>
+                    <p class="text-muted" style="font-size: 0.85rem;">All fields are required for insured courier dispatch.</p>
+                  </div>
+                  <span class="badge badge-new" id="shipping-step-badge">Step 1 of 2</span>
+                </div>
+
+                <div class="checkout-form-row">
+                  <div class="form-group">
+                    <label for="ship-name" class="form-label">Full Name *</label>
+                    <input type="text" id="ship-name" class="form-control" placeholder="e.g. Afzaal Khan" required>
+                    <div id="ship-name-error" class="form-error-msg"></div>
+                  </div>
+                  <div class="form-group">
+                    <label for="ship-phone" class="form-label">Phone Number *</label>
+                    <input type="tel" id="ship-phone" class="form-control" placeholder="03XX-XXXXXXX" required>
+                    <div id="ship-phone-error" class="form-error-msg"></div>
+                  </div>
+                </div>
+
+                <div class="checkout-form-row">
+                  <div class="form-group">
+                    <label for="ship-email" class="form-label">Email (for Digital Invoice) *</label>
+                    <input type="email" id="ship-email" class="form-control" placeholder="name@domain.com" required>
+                    <div id="ship-email-error" class="form-error-msg"></div>
+                  </div>
+                  <div class="form-group">
+                    <label for="ship-city" class="form-label">City *</label>
+                    <select id="ship-city" class="form-control" required>
+                      <option value="">Select delivery city...</option>
+                      <option value="Islamabad">Islamabad (24-48h Express)</option>
+                      <option value="Rawalpindi">Rawalpindi (24-48h Express)</option>
+                      <option value="Lahore">Lahore (24-48h Express)</option>
+                      <option value="Karachi">Karachi (24-48h Express)</option>
+                      <option value="Faisalabad">Faisalabad (2-4 Business Days)</option>
+                      <option value="Peshawar">Peshawar (2-4 Business Days)</option>
+                      <option value="Multan">Multan (2-4 Business Days)</option>
+                    </select>
+                    <div id="ship-city-error" class="form-error-msg"></div>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="ship-address" class="form-label">Full Address *</label>
+                  <textarea id="ship-address" class="form-control" rows="3" placeholder="House / Flat #, Street, Sector / Block, Landmark..." required></textarea>
+                  <div id="ship-address-error" class="form-error-msg"></div>
+                </div>
+
+                <div style="display: flex; justify-content: flex-end;">
+                  <button type="button" class="btn btn-primary" id="continue-payment-btn">Continue to Payment →</button>
+                </div>
+              </div>
+
+              <!-- Step 2: Payment Method -->
+              <div class="checkout-card" id="step-payment-card" style="display: none;">
+                <div class="checkout-card-head">
+                  <div>
+                    <h2 style="font-size: 1.3rem;">Payment Method</h2>
+                    <p class="text-muted" style="font-size: 0.85rem;">Choose Cash on Delivery or simulate Debit/Credit Card payment.</p>
+                  </div>
+                  <button type="button" class="btn btn-outline btn-sm" id="edit-shipping-btn">← Edit Shipping</button>
+                </div>
+
+                <div id="shipping-review-chip" style="background: var(--bg-secondary); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 0.85rem 1rem; margin-bottom: 1.25rem; font-size: 0.85rem;"></div>
+
+                <div class="payment-option-list" role="radiogroup" aria-label="Payment Method">
+                  <label class="payment-option-card selected" for="pay-cod">
+                    <input type="radio" name="paymentMethod" id="pay-cod" value="COD" checked>
+                    <div>
+                      <strong style="color: var(--text-primary);">Cash on Delivery (COD)</strong>
+                      <div class="text-muted" style="font-size: 0.825rem;">Pay in cash to the courier upon sealed-package inspection. Zero extra fee.</div>
+                    </div>
+                  </label>
+
+                  <label class="payment-option-card" for="pay-card">
+                    <input type="radio" name="paymentMethod" id="pay-card" value="CARD">
+                    <div>
+                      <strong style="color: var(--text-primary);">Credit / Debit Card (Simulation)</strong>
+                      <div class="text-muted" style="font-size: 0.825rem;">Visa / Mastercard encrypted academic demo checkout. No real charge occurs.</div>
+                    </div>
+                  </label>
+                </div>
+
+                <div class="card-fields-panel" id="card-fields-panel">
+                  <div class="form-group">
+                    <label for="card-holder" class="form-label">Cardholder Name *</label>
+                    <input type="text" id="card-holder" class="form-control" placeholder="Name as printed on card">
+                    <div id="card-holder-error" class="form-error-msg"></div>
+                  </div>
+                  <div class="form-group">
+                    <label for="card-number" class="form-label">Card Number (16 digits) *</label>
+                    <input type="text" id="card-number" class="form-control" placeholder="4532 1100 8822 4411" maxlength="19" inputmode="numeric">
+                    <div id="card-number-error" class="form-error-msg"></div>
+                  </div>
+                  <div class="checkout-form-row">
+                    <div class="form-group">
+                      <label for="card-expiry" class="form-label">Expiry (MM/YY) *</label>
+                      <input type="text" id="card-expiry" class="form-control" placeholder="08/28" maxlength="5">
+                      <div id="card-expiry-error" class="form-error-msg"></div>
+                    </div>
+                    <div class="form-group">
+                      <label for="card-cvv" class="form-label">CVV *</label>
+                      <input type="password" id="card-cvv" class="form-control" placeholder="123" maxlength="4" inputmode="numeric">
+                      <div id="card-cvv-error" class="form-error-msg"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block btn-lg" id="place-order-btn" style="margin-top: 1.25rem;">
+                  Place Order
+                </button>
+              </div>
+
+            </form>
+          </div>
+
+          <!-- Right Column: Persistent Order Summary -->
+          <aside class="checkout-summary-card" aria-label="Order Summary">
+            <h2 style="font-size: 1.25rem; margin-bottom: 1rem;">Order Summary</h2>
+            <div class="checkout-mini-items" id="checkout-mini-items"></div>
+
+            <div class="checkout-summary-row">
+              <span>Subtotal</span>
+              <strong id="co-subtotal">PKR 0</strong>
+            </div>
+            <div class="checkout-summary-row" id="co-discount-row" style="display: none; color: var(--color-success); font-weight: 600;">
+              <span id="co-discount-label">Promo Discount</span>
+              <span id="co-discount-val">-PKR 0</span>
+            </div>
+            <div class="checkout-summary-row">
+              <span>Shipping</span>
+              <span id="co-shipping">PKR 0</span>
+            </div>
+            <div class="checkout-summary-row">
+              <span>GST (5%)</span>
+              <span id="co-tax">PKR 0</span>
+            </div>
+
+            <div class="checkout-total-row">
+              <strong style="font-size: 1.05rem; color: var(--text-primary);">Total Payable</strong>
+              <span class="checkout-total-amount" id="co-total">PKR 0</span>
+            </div>
+
+            <p class="text-muted" style="font-size: 0.8rem;">
+              Need to adjust quantities or apply a promo code? <a href="cart.html" class="text-accent" style="font-weight: 600;">Edit Cart</a>.
+            </p>
+          </aside>
+
+        </div>
+
+        <!-- Step 3: Order Confirmed & Downloadable/Printable Digital Invoice -->
+        <div id="checkout-invoice-view" class="invoice-card" style="display: none;" aria-live="polite"></div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= SHARED FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="../index.html" class="footer-brand-logo" aria-label="TechVault Home">
+            <img src="../assets/images/logo-light.png" alt="TechVault Logo" class="footer-logo-image" onerror="this.src='../assets/images/logo.png'; this.style.filter='brightness(0) invert(1)';">
+            <span class="brand-title footer-brand-fallback" style="color: #FFFFFF;"><span>Tech</span>Vault</span>
+          </a>
+          <p>Verified gaming hardware, custom rigs, and tournament peripherals with nationwide official warranty.</p>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Shop Hardware</h4>
+          <ul class="footer-links">
+            <li><a href="gpus.html" class="footer-link">Graphics Cards (GPUs)</a></li>
+            <li><a href="processors.html" class="footer-link">Processors (CPUs)</a></li>
+            <li><a href="peripherals.html" class="footer-link">Keyboards & Mice</a></li>
+            <li><a href="pc-builder.html" class="footer-link">Custom PC Builder</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Customer Support</h4>
+          <ul class="footer-links">
+            <li><a href="contact.html" class="footer-link">Warranty Lookup Tool</a></li>
+            <li><a href="contact.html" class="footer-link">Support & RMA Desk</a></li>
+            <li><a href="contact.html#faqs" class="footer-link">Hardware FAQs</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Academic Showcase</h4>
+          <p style="font-size: 0.85rem; color: #94A3B8;">Built by TechVault Team for University Web Development Coursework.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="container" style="padding: 0;">
+          <div class="footer-credit">© 2026 TechVault Pakistan. Academic Showcase.</div>
+          <div class="footer-disclosure">* Product visuals curated for university coursework purposes.</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toast-container"></div>
+  <script src="../js/data.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const CART_KEY = 'techvault_cart_v1';
+      const PROMO_KEY = 'techvault_promo_v1';
+      const ORDERS_KEY = 'techvault_orders_v1';
+      const CURRENT_USER_KEY = 'techvault_current_user_v1';
+      const SHIPPING_FLAT = 500;
+      const TAX_RATE = 0.05;
+
+      const PROMO_CODES = {
+        FAST10: { code: 'FAST10', type: 'percent', value: 0.10 },
+        TECH5: { code: 'TECH5', type: 'percent', value: 0.05 },
+        FREESHIP: { code: 'FREESHIP', type: 'shipping', value: 0 }
+      };
+
+      const fmt = (n) => typeof window.formatCurrency === 'function' ? window.formatCurrency(n) : `PKR ${Number(n).toLocaleString('en-US')}`;
+      const esc = (s) => typeof window.escapeHtml === 'function' ? window.escapeHtml(s) : String(s || '');
+
+      let orderCompleted = false;
+
+      function readCart() {
+        try {
+          const raw = localStorage.getItem(CART_KEY) || localStorage.getItem('corerig_cart_v1');
+          return raw ? JSON.parse(raw) : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function getPromo() {
+        try {
+          const c = (localStorage.getItem(PROMO_KEY) || '').toUpperCase().trim();
+          return PROMO_CODES[c] || null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function computeTotals(cart) {
+        const subtotal = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+        const threshold = (typeof SITE_CONFIG !== 'undefined' && SITE_CONFIG.freeShippingThreshold) ? SITE_CONFIG.freeShippingThreshold : 25000;
+        const promo = cart.length ? getPromo() : null;
+        const discount = (promo && promo.type === 'percent') ? Math.round(subtotal * promo.value) : 0;
+        const discountedSubtotal = Math.max(0, subtotal - discount);
+        const shipping = cart.length === 0 ? 0 : (subtotal >= threshold || (promo && promo.type === 'shipping') ? 0 : SHIPPING_FLAT);
+        const tax = cart.length > 0 ? Math.round(discountedSubtotal * TAX_RATE) : 0;
+        const total = discountedSubtotal + shipping + tax;
+        return { subtotal, promo, discount, shipping, tax, total };
+      }
+
+      function setFieldState(el, valid, msg = '') {
+        const err = document.getElementById(`${el.id}-error`);
+        if (valid) {
+          el.classList.remove('is-invalid');
+          el.classList.add('is-valid');
+          if (err) {
+            err.textContent = '';
+            err.style.display = 'none';
+          }
+        } else {
+          el.classList.remove('is-valid');
+          el.classList.add('is-invalid');
+          if (err) {
+            err.textContent = msg;
+            err.style.display = 'block';
+          }
+        }
+        return valid;
+      }
+
+      function validateShipping() {
+        const nameEl = document.getElementById('ship-name');
+        const phoneEl = document.getElementById('ship-phone');
+        const emailEl = document.getElementById('ship-email');
+        const cityEl = document.getElementById('ship-city');
+        const addrEl = document.getElementById('ship-address');
+
+        const nameOk = (() => {
+          const v = nameEl.value.trim();
+          if (!v) return setFieldState(nameEl, false, 'Full name is required.');
+          if (v.length < 3) return setFieldState(nameEl, false, 'Name must be at least 3 characters.');
+          return setFieldState(nameEl, true);
+        })();
+
+        const phoneOk = (() => {
+          const v = phoneEl.value.trim();
+          const digits = v.replace(/[^0-9]/g, '');
+          if (!v) return setFieldState(phoneEl, false, 'Phone number is required.');
+          if (digits.length < 10 || digits.length > 13) return setFieldState(phoneEl, false, 'Enter a valid Pakistani phone (e.g. 0300-1234567).');
+          return setFieldState(phoneEl, true);
+        })();
+
+        const emailOk = (() => {
+          const v = emailEl.value.trim();
+          if (!v) return setFieldState(emailEl, false, 'Email is required for invoice delivery.');
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return setFieldState(emailEl, false, 'Enter a valid email address.');
+          return setFieldState(emailEl, true);
+        })();
+
+        const cityOk = (() => {
+          if (!cityEl.value) return setFieldState(cityEl, false, 'Please select a delivery city.');
+          return setFieldState(cityEl, true);
+        })();
+
+        const addrOk = (() => {
+          const v = addrEl.value.trim();
+          if (!v) return setFieldState(addrEl, false, 'Street address is required.');
+          if (v.length < 10) return setFieldState(addrEl, false, 'Please enter complete house/street/sector details (min 10 chars).');
+          return setFieldState(addrEl, true);
+        })();
+
+        return nameOk && phoneOk && emailOk && cityOk && addrOk;
+      }
+
+      function validateCardFields() {
+        const method = document.querySelector('input[name="paymentMethod"]:checked')?.value || 'COD';
+        if (method === 'COD') return true;
+
+        const holderEl = document.getElementById('card-holder');
+        const numEl = document.getElementById('card-number');
+        const expEl = document.getElementById('card-expiry');
+        const cvvEl = document.getElementById('card-cvv');
+
+        const holderOk = holderEl.value.trim().length >= 3
+          ? setFieldState(holderEl, true)
+          : setFieldState(holderEl, false, 'Cardholder name is required.');
+
+        const digits = numEl.value.replace(/\s+/g, '');
+        const numOk = /^\d{16}$/.test(digits)
+          ? setFieldState(numEl, true)
+          : setFieldState(numEl, false, 'Enter a valid 16-digit card number.');
+
+        const expOk = (() => {
+          const v = expEl.value.trim();
+          const match = v.match(/^(0[1-9]|1[0-2])\/(\d{2})$/);
+          if (!match) return setFieldState(expEl, false, 'Use MM/YY format (e.g. 08/28).');
+          const expMonth = parseInt(match[1], 10);
+          const expYear = 2000 + parseInt(match[2], 10);
+          const now = new Date();
+          if (expYear < now.getFullYear() || (expYear === now.getFullYear() && expMonth < (now.getMonth() + 1))) {
+            return setFieldState(expEl, false, 'Card has expired.');
+          }
+          return setFieldState(expEl, true);
+        })();
+
+        const cvvOk = /^\d{3,4}$/.test(cvvEl.value.trim())
+          ? setFieldState(cvvEl, true)
+          : setFieldState(cvvEl, false, 'CVV must be 3 or 4 digits.');
+
+        return holderOk && numOk && expOk && cvvOk;
+      }
+
+      function updateStepUI(step) {
+        const p1 = document.getElementById('step-pill-1');
+        const p2 = document.getElementById('step-pill-2');
+        const p3 = document.getElementById('step-pill-3');
+        [p1, p2, p3].forEach(p => p && p.classList.remove('active', 'done'));
+
+        if (step === 1) {
+          p1.classList.add('active');
+        } else if (step === 2) {
+          p1.classList.add('done');
+          p2.classList.add('active');
+        } else if (step === 3) {
+          p1.classList.add('done');
+          p2.classList.add('done');
+          p3.classList.add('active');
+        }
+      }
+
+      function renderCheckoutSummary() {
+        if (orderCompleted) return;
+        const cart = readCart();
+        const emptyEl = document.getElementById('checkout-empty-state');
+        const mainGrid = document.getElementById('checkout-main-grid');
+
+        if (cart.length === 0) {
+          emptyEl.style.display = 'block';
+          mainGrid.style.display = 'none';
+          renderQuickAddProducts();
+          return;
+        }
+
+        emptyEl.style.display = 'none';
+        mainGrid.style.display = 'grid';
+
+        const miniContainer = document.getElementById('checkout-mini-items');
+        miniContainer.innerHTML = cart.map(item => `
+          <div class="checkout-mini-item">
+            <div class="checkout-mini-left">
+              <img src="${esc(item.image)}" alt="${esc(item.name)}">
+              <div>
+                <div class="checkout-mini-name" title="${esc(item.name)}">${esc(item.name)}</div>
+                <div class="text-muted" style="font-size: 0.775rem;">Qty: ${item.qty}</div>
+              </div>
+            </div>
+            <strong>${fmt(item.price * item.qty)}</strong>
+          </div>
+        `).join('');
+
+        const { subtotal, promo, discount, shipping, tax, total } = computeTotals(cart);
+        document.getElementById('co-subtotal').textContent = fmt(subtotal);
+
+        const discRow = document.getElementById('co-discount-row');
+        if (promo && (discount > 0 || promo.type === 'shipping')) {
+          discRow.style.display = 'flex';
+          document.getElementById('co-discount-label').textContent = `Promo (${promo.code})`;
+          document.getElementById('co-discount-val').textContent = promo.type === 'shipping' ? 'Free Shipping' : `-${fmt(discount)}`;
+        } else {
+          discRow.style.display = 'none';
+        }
+
+        document.getElementById('co-shipping').textContent = shipping === 0 ? 'FREE' : fmt(shipping);
+        document.getElementById('co-tax').textContent = fmt(tax);
+        document.getElementById('co-total').textContent = fmt(total);
+      }
+
+      function renderQuickAddProducts() {
+        const grid = document.getElementById('checkout-quick-add-grid');
+        if (!grid || typeof PRODUCTS === 'undefined') return;
+        grid.innerHTML = PRODUCTS.slice(0, 4).map(p => `
+          <article class="product-card card-hover">
+            <div class="product-thumb-wrapper">
+              <img src="${esc(p.image)}" alt="${esc(p.name)}" class="product-img" loading="lazy">
+            </div>
+            <div class="product-body">
+              <span class="product-brand">${esc(p.brand)}</span>
+              <h3 class="product-title">${esc(p.name)}</h3>
+              <div class="product-card-footer">
+                <div class="product-price-box">
+                  <span class="product-price-current">${fmt(p.price)}</span>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm js-co-quick-add" data-id="${p.id}">Add</button>
+              </div>
+            </div>
+          </article>
+        `).join('');
+
+        grid.querySelectorAll('.js-co-quick-add').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (typeof window.addToCart === 'function') {
+              window.addToCart(btn.getAttribute('data-id'), 1, { silent: true });
+              renderCheckoutSummary();
+              if (typeof window.showToast === 'function') window.showToast('Added item to cart!', 'success');
+            }
+          });
+        });
+      }
+
+      function generateOrderId(existingOrders) {
+        const used = new Set((existingOrders || []).map(o => o.orderId));
+        for (let i = 0; i < 30; i++) {
+          const num = Math.floor(8500 + Math.random() * 1499);
+          const candidate = `TV-${num}`;
+          if (!used.has(candidate)) return candidate;
+        }
+        return `TV-${Date.now().toString().slice(-4)}`;
+      }
+
+      function renderInvoice(order) {
+        const view = document.getElementById('checkout-invoice-view');
+        const mainGrid = document.getElementById('checkout-main-grid');
+        const backBtn = document.getElementById('back-to-cart-link');
+
+        mainGrid.style.display = 'none';
+        if (backBtn) backBtn.style.display = 'none';
+        view.style.display = 'block';
+        updateStepUI(3);
+
+        view.innerHTML = `
+          <div class="invoice-banner">
+            <div>
+              <span class="badge badge-stock" style="margin-bottom: 0.4rem;">Order Confirmed</span>
+              <h2 style="font-size: 1.55rem; color: var(--text-primary);">Thank you, ${esc(order.customer.name)}!</h2>
+              <p class="text-muted" style="font-size: 0.9rem;">Order <strong>#${esc(order.orderId)}</strong> has been logged for insured dispatch.</p>
+            </div>
+            <div style="text-align: right;">
+              <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">Total Paid / Payable</div>
+              <div style="font-family: var(--font-heading); font-size: 1.6rem; font-weight: 800; color: var(--primary-color);">${fmt(order.total)}</div>
+            </div>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.25rem; flex-wrap: wrap; gap: 1rem;">
+            <div>
+              <h3 style="font-size: 1.2rem;">TechVault Digital Invoice</h3>
+              <p class="text-muted" style="font-size: 0.85rem;">Issued: ${esc(order.dateDisplay)} • Status: <strong>${esc(order.status)}</strong></p>
+            </div>
+            <span class="badge badge-new">Invoice #${esc(order.orderId)}</span>
+          </div>
+
+          <div class="invoice-meta-grid">
+            <div>
+              <strong style="display: block; margin-bottom: 0.35rem; color: var(--text-primary);">Billed & Shipped To</strong>
+              <div>${esc(order.customer.name)}</div>
+              <div>${esc(order.customer.phone)} • ${esc(order.customer.email)}</div>
+              <div>${esc(order.shipping.address)}, ${esc(order.shipping.city)}</div>
+            </div>
+            <div>
+              <strong style="display: block; margin-bottom: 0.35rem; color: var(--text-primary);">Payment & Dispatch</strong>
+              <div>Method: <strong>${esc(order.paymentLabel)}</strong></div>
+              <div>Courier ETA: ${['Islamabad', 'Rawalpindi', 'Lahore', 'Karachi'].includes(order.shipping.city) ? '24–48 Hours Express' : '2–4 Business Days'}</div>
+              <div>Warranty: Official 2-Year Distributor Coverage</div>
+            </div>
+          </div>
+
+          <table class="invoice-table">
+            <thead>
+              <tr>
+                <th>Hardware Component</th>
+                <th>Qty</th>
+                <th>Unit Price</th>
+                <th style="text-align: right;">Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${order.items.map(item => `
+                <tr>
+                  <td><strong>${esc(item.name)}</strong></td>
+                  <td>${item.qty}</td>
+                  <td>${fmt(item.price)}</td>
+                  <td style="text-align: right;"><strong>${fmt(item.price * item.qty)}</strong></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+
+          <div style="max-width: 320px; margin-left: auto; font-size: 0.9rem;">
+            <div class="checkout-summary-row"><span>Subtotal</span><span>${fmt(order.subtotal)}</span></div>
+            ${order.discount > 0 ? `<div class="checkout-summary-row" style="color: var(--color-success);"><span>Promo (${esc(order.promoCode)})</span><span>-${fmt(order.discount)}</span></div>` : ''}
+            <div class="checkout-summary-row"><span>Shipping</span><span>${order.shippingFee === 0 ? 'FREE' : fmt(order.shippingFee)}</span></div>
+            <div class="checkout-summary-row"><span>GST (5%)</span><span>${fmt(order.tax)}</span></div>
+            <div class="checkout-summary-row" style="border-top: 1px solid var(--border-light); padding-top: 0.6rem; font-size: 1.05rem; color: var(--text-primary);">
+              <strong>Grand Total</strong>
+              <strong style="color: var(--primary-color);">${fmt(order.total)}</strong>
+            </div>
+          </div>
+
+          <div class="invoice-actions">
+            <button type="button" class="btn btn-primary" id="print-invoice-btn">Print Invoice</button>
+            <button type="button" class="btn btn-outline" id="download-invoice-btn">Download Invoice (.txt)</button>
+            <a href="account.html" class="btn btn-secondary">View in Order History</a>
+            <a href="../index.html" class="btn btn-secondary">Continue Shopping</a>
+          </div>
+        `;
+
+        document.getElementById('print-invoice-btn').addEventListener('click', () => window.print());
+        document.getElementById('download-invoice-btn').addEventListener('click', () => {
+          const lines = [
+            '====================================================',
+            'TECHVAULT PAKISTAN — OFFICIAL DIGITAL INVOICE',
+            '====================================================',
+            `Order ID:      #${order.orderId}`,
+            `Date:          ${order.dateDisplay}`,
+            `Status:        ${order.status}`,
+            `Customer:      ${order.customer.name}`,
+            `Phone:         ${order.customer.phone}`,
+            `Email:         ${order.customer.email}`,
+            `Ship Address:  ${order.shipping.address}, ${order.shipping.city}`,
+            `Payment:       ${order.paymentLabel}`,
+            '----------------------------------------------------',
+            'ITEMS:',
+            ...order.items.map(i => ` - ${i.name} x${i.qty} @ ${fmt(i.price)} = ${fmt(i.price * i.qty)}`),
+            '----------------------------------------------------',
+            `Subtotal:      ${fmt(order.subtotal)}`,
+            `Discount:      -${fmt(order.discount)}`,
+            `Shipping:      ${order.shippingFee === 0 ? 'FREE' : fmt(order.shippingFee)}`,
+            `GST (5%):      ${fmt(order.tax)}`,
+            `GRAND TOTAL:   ${fmt(order.total)}`,
+            '===================================================='
+          ].join('\n');
+
+          const blob = new Blob([lines], { type: 'text/plain;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `TechVault_Invoice_${order.orderId}.txt`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          if (typeof window.showToast === 'function') window.showToast('Digital invoice downloaded!', 'success');
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        // Pre-fill logged-in user details if present
+        try {
+          const userRaw = localStorage.getItem(CURRENT_USER_KEY);
+          if (userRaw) {
+            const u = JSON.parse(userRaw);
+            if (u.name) document.getElementById('ship-name').value = u.name;
+            if (u.email) document.getElementById('ship-email').value = u.email;
+            if (u.phone) document.getElementById('ship-phone').value = u.phone;
+          }
+        } catch (e) {}
+
+        const shippingCard = document.getElementById('step-shipping-card');
+        const paymentCard = document.getElementById('step-payment-card');
+        const continueBtn = document.getElementById('continue-payment-btn');
+        const editShipBtn = document.getElementById('edit-shipping-btn');
+        const cardPanel = document.getElementById('card-fields-panel');
+        const form = document.getElementById('checkout-form');
+        const cardNumInput = document.getElementById('card-number');
+        const cardExpInput = document.getElementById('card-expiry');
+
+        if (cardNumInput) {
+          cardNumInput.addEventListener('input', (e) => {
+            const digits = e.target.value.replace(/\D/g, '').slice(0, 16);
+            e.target.value = digits.replace(/(\d{4})(?=\d)/g, '$1 ');
+          });
+        }
+
+        if (cardExpInput) {
+          cardExpInput.addEventListener('input', (e) => {
+            let digits = e.target.value.replace(/\D/g, '').slice(0, 4);
+            if (digits.length >= 3) digits = digits.slice(0, 2) + '/' + digits.slice(2);
+            e.target.value = digits;
+          });
+        }
+
+        document.querySelectorAll('input[name="paymentMethod"]').forEach(radio => {
+          radio.addEventListener('change', () => {
+            document.querySelectorAll('.payment-option-card').forEach(c => c.classList.remove('selected'));
+            radio.closest('.payment-option-card').classList.add('selected');
+            if (radio.value === 'CARD') {
+              cardPanel.classList.add('visible');
+            } else {
+              cardPanel.classList.remove('visible');
+            }
+          });
+        });
+
+        if (continueBtn) {
+          continueBtn.addEventListener('click', () => {
+            if (!validateShipping()) {
+              if (typeof window.showToast === 'function') window.showToast('Please fix the highlighted shipping fields.', 'warning');
+              return;
+            }
+            const name = document.getElementById('ship-name').value.trim();
+            const city = document.getElementById('ship-city').value;
+            const addr = document.getElementById('ship-address').value.trim();
+            document.getElementById('shipping-review-chip').innerHTML = `<strong>Deliver to:</strong> ${esc(name)} — ${esc(addr)}, <strong>${esc(city)}</strong>`;
+            shippingCard.style.display = 'none';
+            paymentCard.style.display = 'block';
+            updateStepUI(2);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        }
+
+        if (editShipBtn) {
+          editShipBtn.addEventListener('click', () => {
+            paymentCard.style.display = 'none';
+            shippingCard.style.display = 'block';
+            updateStepUI(1);
+          });
+        }
+
+        if (form) {
+          form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const cart = readCart();
+            if (cart.length === 0) {
+              renderCheckoutSummary();
+              return;
+            }
+
+            if (!validateShipping()) {
+              paymentCard.style.display = 'none';
+              shippingCard.style.display = 'block';
+              updateStepUI(1);
+              return;
+            }
+
+            if (!validateCardFields()) {
+              if (typeof window.showToast === 'function') window.showToast('Please enter valid card details.', 'warning');
+              return;
+            }
+
+            const method = document.querySelector('input[name="paymentMethod"]:checked')?.value || 'COD';
+            const cardDigits = (document.getElementById('card-number').value || '').replace(/\D/g, '');
+            const paymentLabel = method === 'CARD'
+              ? `Credit/Debit Card (•••• ${cardDigits.slice(-4)})`
+              : 'Cash on Delivery (COD)';
+
+            const totals = computeTotals(cart);
+            let orders = [];
+            try {
+              orders = JSON.parse(localStorage.getItem(ORDERS_KEY) || '[]');
+            } catch (err) {
+              orders = [];
+            }
+
+            const orderId = generateOrderId(orders);
+            const now = new Date();
+            const dateDisplay = now.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+
+            const newOrder = {
+              orderId,
+              dateDisplay,
+              status: 'Processing',
+              customer: {
+                name: document.getElementById('ship-name').value.trim(),
+                phone: document.getElementById('ship-phone').value.trim(),
+                email: document.getElementById('ship-email').value.trim()
+              },
+              shipping: {
+                city: document.getElementById('ship-city').value,
+                address: document.getElementById('ship-address').value.trim()
+              },
+              paymentLabel,
+              items: cart,
+              subtotal: totals.subtotal,
+              discount: totals.discount,
+              promoCode: totals.promo ? totals.promo.code : null,
+              shippingFee: totals.shipping,
+              tax: totals.tax,
+              total: totals.total
+            };
+
+            orders.unshift(newOrder);
+            try {
+              localStorage.setItem(ORDERS_KEY, JSON.stringify(orders));
+              localStorage.removeItem(PROMO_KEY);
+            } catch (err) {}
+
+            orderCompleted = true;
+            const clearBtn = document.getElementById('cart-drawer-clear');
+            if (clearBtn) clearBtn.click();
+            try {
+              localStorage.removeItem(CART_KEY);
+            } catch (err) {}
+
+            renderInvoice(newOrder);
+            if (typeof window.showToast === 'function') {
+              window.showToast(`Order #${orderId} confirmed!`, 'success');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        }
+
+        const drawerItems = document.getElementById('cart-drawer-items');
+        if (drawerItems && 'MutationObserver' in window) {
+          const observer = new MutationObserver(() => renderCheckoutSummary());
+          observer.observe(drawerItems, { childList: true, subtree: true });
+        }
+
+        renderCheckoutSummary();
+      });
+    })();
+  </script>
+</body>
+</html>
