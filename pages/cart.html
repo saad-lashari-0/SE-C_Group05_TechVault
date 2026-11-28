@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart | TechVault — Gaming Gear & PC Parts</title>
+  <meta name="description" content="Review your selected PC components and gaming peripherals, adjust quantities, apply TechVault promo codes, and proceed to secure checkout.">
+  
+  <link rel="icon" type="image/png" href="../assets/images/logo.png">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <style>
+    .cart-page-hero {
+      background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+      border-bottom: 1px solid var(--border-light);
+      padding: 2.5rem 0 2rem 0;
+    }
+
+    .cart-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.825rem;
+      color: var(--text-muted);
+      margin-bottom: 0.85rem;
+    }
+
+    .cart-breadcrumb a:hover {
+      color: var(--primary-color);
+    }
+
+    .cart-hero-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .cart-hero-title {
+      font-size: 2.25rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .cart-hero-sub {
+      color: var(--text-muted);
+      font-size: 0.975rem;
+    }
+
+    .cart-shipping-banner {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 1.15rem 1.5rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .cart-shipping-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      flex-wrap: wrap;
+    }
+
+    .cart-shipping-track {
+      height: 10px;
+      background-color: var(--bg-tertiary);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+    }
+
+    .cart-shipping-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary-color);
+      border-radius: var(--radius-full);
+      transition: width var(--transition-normal), background-color var(--transition-normal);
+    }
+
+    .cart-shipping-fill.qualified {
+      background-color: var(--color-success);
+    }
+
+    .cart-layout-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 2.25rem;
+      align-items: start;
+    }
+
+    .cart-items-panel {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-xl);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .cart-panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 1rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border-light);
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .cart-panel-title {
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .cart-count-pill {
+      font-size: 0.775rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--radius-full);
+      background-color: var(--primary-subtle);
+      color: var(--primary-color);
+      border: 1px solid var(--primary-border);
+    }
+
+    .cart-page-item {
+      display: grid;
+      grid-template-columns: 96px 1fr auto;
+      gap: 1.25rem;
+      align-items: center;
+      padding: 1.25rem 0;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .cart-page-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0.25rem;
+    }
+
+    .cart-page-thumb {
+      width: 96px;
+      height: 96px;
+      border-radius: var(--radius-md);
+      object-fit: cover;
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-light);
+    }
+
+    .cart-page-meta {
+      min-width: 0;
+    }
+
+    .cart-page-cat {
+      font-size: 0.725rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary-color);
+      margin-bottom: 0.2rem;
+    }
+
+    .cart-page-name {
+      font-family: var(--font-heading);
+      font-size: 1.025rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.35rem;
+      line-height: 1.35;
+    }
+
+    .cart-page-unit {
+      font-size: 0.825rem;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .cart-page-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .cart-qty-box {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-secondary);
+      overflow: hidden;
+    }
+
+    .cart-qty-btn {
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text-primary);
+      transition: background-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .cart-qty-btn:hover:not(:disabled) {
+      background-color: var(--primary-subtle);
+      color: var(--primary-color);
+    }
+
+    .cart-qty-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .cart-qty-val {
+      min-width: 34px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      background-color: var(--bg-primary);
+      line-height: 34px;
+      border-left: 1px solid var(--border-light);
+      border-right: 1px solid var(--border-light);
+    }
+
+    .cart-remove-btn {
+      font-size: 0.825rem;
+      font-weight: 600;
+      color: var(--color-danger);
+      padding: 0.3rem 0.55rem;
+      border-radius: var(--radius-xs);
+      transition: background-color var(--transition-fast);
+    }
+
+    .cart-remove-btn:hover {
+      background-color: var(--color-danger-bg);
+    }
+
+    .cart-line-total {
+      text-align: right;
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .cart-empty-card {
+      text-align: center;
+      padding: 3.5rem 1.5rem;
+    }
+
+    .cart-empty-circle {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 1.25rem auto;
+      border-radius: var(--radius-full);
+      background-color: var(--primary-subtle);
+      color: var(--primary-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--primary-border);
+    }
+
+    .cart-summary-card {
+      position: sticky;
+      top: calc(var(--header-height) + 24px);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-xl);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .cart-summary-title {
+      font-size: 1.3rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.85rem;
+      font-size: 0.925rem;
+      color: var(--text-secondary);
+    }
+
+    .summary-line.discount {
+      color: var(--color-success);
+      font-weight: 600;
+    }
+
+    .summary-divider {
+      height: 1px;
+      background-color: var(--border-light);
+      margin: 1.15rem 0;
+    }
+
+    .summary-grand-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 1.35rem;
+    }
+
+    .summary-grand-label {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text-primary);
+    }
+
+    .summary-grand-val {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 1.65rem;
+      color: var(--primary-color);
+    }
+
+    .promo-box {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .promo-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .promo-input-row {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .promo-input-row .form-control {
+      padding: 0.55rem 0.85rem;
+      font-size: 0.875rem;
+      text-transform: uppercase;
+    }
+
+    .promo-hint {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.45rem;
+    }
+
+    .promo-feedback {
+      font-size: 0.785rem;
+      font-weight: 600;
+      margin-top: 0.45rem;
+      display: none;
+    }
+
+    .promo-feedback.error {
+      display: block;
+      color: var(--color-danger);
+    }
+
+    .promo-feedback.success {
+      display: block;
+      color: var(--color-success);
+    }
+
+    .active-promo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 0.55rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--radius-full);
+      background-color: var(--color-success-bg);
+      color: var(--color-success);
+      border: 1px solid var(--color-success-border);
+      font-size: 0.775rem;
+      font-weight: 700;
+    }
+
+    .active-promo-pill button {
+      color: var(--color-success);
+      font-weight: 800;
+      margin-left: 0.2rem;
+    }
+
+    .cart-trust-notes {
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-light);
+      display: grid;
+      gap: 0.45rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .cart-trust-notes div {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .cart-recommended-section {
+      padding-top: 3.5rem;
+    }
+
+    .cart-page-item .btn:focus-visible,
+    .cart-qty-btn:focus-visible,
+    .cart-remove-btn:focus-visible,
+    .form-control:focus-visible {
+      outline: 2px solid var(--primary-color);
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 960px) {
+      .cart-layout-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cart-summary-card {
+        position: static;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .cart-hero-title {
+        font-size: 1.75rem;
+      }
+
+      .cart-page-item {
+        grid-template-columns: 72px 1fr;
+        gap: 0.9rem;
+      }
+
+      .cart-page-thumb {
+        width: 72px;
+        height: 72px;
+      }
+
+      .cart-line-total {
+        grid-column: 1 / -1;
+        text-align: left;
+        padding-top: 0.35rem;
+        border-top: 1px dashed var(--border-light);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .cart-line-total::before {
+        content: "Item Total:";
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--text-muted);
+      }
+
+      .promo-input-row {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= ANNOUNCEMENT BAR ================= -->
+  <aside class="announcement-bar" role="region" aria-label="Announcement">
+    <div class="container">
+      <div class="announcement-text">
+        <span class="announcement-badge">CAMPUS HUB</span>
+        <span id="announcement-dynamic-text">Free express shipping on PC builds over PKR 25,000 • 2-Year Official Brand Warranty</span>
+      </div>
+      <div class="announcement-contact">
+        <span>Helpline: <a href="tel:+924235789911" class="dynamic-phone-link">+92 (0) 42 3578 9911</a></span>
+        <span>•</span>
+        <a href="contact.html">Store Locator</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ================= STICKY NAVBAR ================= -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar" aria-label="Main Navigation">
+        
+        <a href="../index.html" class="brand-logo-link" aria-label="TechVault Home">
+          <img src="../assets/images/logo.png" alt="TechVault Logo" class="brand-logo-image" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';">
+          <div class="brand-text-fallback">
+            <span class="brand-title"><span>Tech</span>Vault</span>
+            <span class="brand-sub">Gaming Gear & PC Parts</span>
+          </div>
+        </a>
+
+        <ul class="nav-menu">
+          <li class="nav-item">
+            <a href="../index.html" class="nav-link">Home</a>
+          </li>
+          <li class="nav-item has-dropdown">
+            <a href="gpus.html" class="nav-link">
+              Shop Hardware
+              <svg class="dropdown-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+            </a>
+            <div class="dropdown-menu">
+              <a href="gpus.html" class="dropdown-item">Graphics Cards (GPUs)</a>
+              <a href="processors.html" class="dropdown-item">Processors (CPUs)</a>
+              <a href="peripherals.html" class="dropdown-item">Keyboards & Mice</a>
+              <a href="monitors.html" class="dropdown-item">Gaming Monitors</a>
+              <a href="pc-builder.html" class="dropdown-item" style="color: var(--primary-color); font-weight: 600;">Custom PC Builder</a>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a href="about.html" class="nav-link">About Us</a>
+          </li>
+          <li class="nav-item">
+            <a href="contact.html" class="nav-link">Contact & Support</a>
+          </li>
+        </ul>
+
+        <div class="nav-actions">
+          <button type="button" class="nav-action-btn search-trigger-btn" aria-label="Search">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </button>
+          <a href="contact.html" class="nav-action-btn" aria-label="Account">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </a>
+          <button type="button" class="nav-action-btn cart-btn cart-trigger-btn" aria-label="Cart">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+            <span class="cart-count-badge" style="display: none;">0</span>
+          </button>
+          <button type="button" class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+          </button>
+        </div>
+
+      </nav>
+    </div>
+  </header>
+
+  <!-- ================= SLIDE-OVER CART DRAWER ================= -->
+  <div class="cart-drawer-overlay" id="cart-drawer-overlay">
+    <div class="cart-drawer">
+      <div class="cart-drawer-header">
+        <h3 class="cart-drawer-title">Your Hardware Cart</h3>
+        <button type="button" class="cart-drawer-close" id="cart-drawer-close">✕</button>
+      </div>
+      <div class="cart-shipping-meter">
+        <div class="shipping-meter-text" id="shipping-meter-status">Add PKR 25,000 for Free Express Delivery!</div>
+        <div class="shipping-progress-bg">
+          <div class="shipping-progress-fill" id="shipping-meter-bar"></div>
+        </div>
+      </div>
+      <div class="cart-drawer-body">
+        <div class="cart-empty-state" id="cart-drawer-empty">
+          <h4>Your cart is empty</h4>
+          <p>Explore our catalog to add gaming components.</p>
+          <a href="../index.html#featured-products" class="btn btn-primary btn-sm">Explore Gear</a>
+        </div>
+        <div id="cart-drawer-items"></div>
+      </div>
+      <div class="cart-drawer-footer" id="cart-drawer-footer" style="display: none;">
+        <div class="cart-subtotal-row">
+          <span>Subtotal</span>
+          <span class="cart-subtotal-amount" id="cart-drawer-subtotal">PKR 0</span>
+        </div>
+        <button type="button" class="btn btn-primary btn-block btn-lg" id="cart-drawer-checkout">Checkout</button>
+        <button type="button" class="btn btn-outline btn-block btn-sm" id="cart-drawer-clear" style="margin-top: 0.5rem;">Clear</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MOBILE DRAWER ================= -->
+  <div class="mobile-drawer-overlay" id="mobile-drawer-overlay">
+    <div class="mobile-drawer">
+      <div class="mobile-drawer-header">
+        <span class="brand-title"><span>Tech</span>Vault</span>
+        <button type="button" class="btn-icon" id="mobile-drawer-close">✕</button>
+      </div>
+      <div class="mobile-drawer-nav">
+        <a href="../index.html" class="mobile-nav-link">Home</a>
+        <a href="gpus.html" class="mobile-nav-link">Graphics Cards</a>
+        <a href="processors.html" class="mobile-nav-link">Processors</a>
+        <a href="peripherals.html" class="mobile-nav-link">Peripherals</a>
+        <a href="monitors.html" class="mobile-nav-link">Monitors</a>
+        <a href="pc-builder.html" class="mobile-nav-link" style="color: var(--primary-color);">PC Builder</a>
+        <a href="about.html" class="mobile-nav-link">About Us</a>
+        <a href="contact.html" class="mobile-nav-link">Contact & Support</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SEARCH MODAL ================= -->
+  <div class="search-modal-overlay" id="search-modal-overlay">
+    <div class="search-modal">
+      <div class="search-input-wrapper">
+        <input type="text" id="global-search-input" placeholder="Search hardware catalog...">
+        <button type="button" class="btn-icon" id="search-modal-close">✕</button>
+      </div>
+      <div class="search-results-container" id="search-modal-results"></div>
+    </div>
+  </div>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main id="page-content">
+
+    <section class="cart-page-hero">
+      <div class="container">
+        <nav class="cart-breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span>/</span>
+          <span>Shopping Cart</span>
+        </nav>
+        <div class="cart-hero-row">
+          <div>
+            <span class="section-tag">E-Commerce Flow</span>
+            <h1 class="cart-hero-title">Your Hardware Cart</h1>
+            <p class="cart-hero-sub">Review your components, apply promo discounts, and verify insured shipping.</p>
+          </div>
+          <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+            <a href="account.html" class="btn btn-secondary btn-sm">Account & Orders</a>
+            <a href="../index.html#featured-products" class="btn btn-outline btn-sm">Continue Shopping</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 2.5rem;">
+      <div class="container">
+
+        <!-- Free Shipping Progress Meter -->
+        <div class="cart-shipping-banner" aria-live="polite">
+          <div class="cart-shipping-top">
+            <span id="cart-shipping-label">Free Shipping Progress</span>
+            <span id="cart-shipping-pct" style="font-weight: 700; color: var(--primary-color);">0%</span>
+          </div>
+          <div class="cart-shipping-track">
+            <div class="cart-shipping-fill" id="cart-shipping-fill"></div>
+          </div>
+        </div>
+
+        <!-- Cart Grid: Items List + Order Summary -->
+        <div class="cart-layout-grid">
+
+          <!-- Left Column: Cart Items -->
+          <div class="cart-items-panel">
+            <div class="cart-panel-header">
+              <h2 class="cart-panel-title">
+                Selected Components
+                <span class="cart-count-pill" id="cart-page-count-pill">0 items</span>
+              </h2>
+              <button type="button" class="btn btn-outline btn-sm" id="page-clear-cart-btn" style="display: none;">Clear Cart</button>
+            </div>
+
+            <div id="cart-page-items-list"></div>
+
+            <div class="cart-empty-card" id="cart-page-empty" style="display: none;">
+              <div class="cart-empty-circle">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+              </div>
+              <h3 style="margin-bottom: 0.5rem;">Your hardware cart is empty</h3>
+              <p class="text-muted" style="max-width: 400px; margin: 0 auto 1.5rem auto;">
+                Add graphics cards, processors, or tournament peripherals from the recommended gear below or explore our full catalog.
+              </p>
+              <div style="display: flex; justify-content: center; gap: 0.75rem; flex-wrap: wrap;">
+                <a href="gpus.html" class="btn btn-primary btn-sm">Browse GPUs</a>
+                <a href="pc-builder.html" class="btn btn-outline btn-sm">Open PC Builder</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Order Summary -->
+          <aside class="cart-summary-card" aria-label="Order Summary">
+            <h2 class="cart-summary-title">Order Summary</h2>
+
+            <div class="summary-line">
+              <span id="summary-subtotal-label">Subtotal (0 items)</span>
+              <strong id="summary-subtotal-val">PKR 0</strong>
+            </div>
+
+            <div class="summary-line discount" id="summary-discount-row" style="display: none;">
+              <span id="summary-discount-label">Promo Discount</span>
+              <span id="summary-discount-val">-PKR 0</span>
+            </div>
+
+            <div class="summary-line">
+              <span>Express Insured Shipping</span>
+              <span id="summary-shipping-val">PKR 0</span>
+            </div>
+
+            <div class="summary-line">
+              <span>Estimated GST (5%)</span>
+              <span id="summary-tax-val">PKR 0</span>
+            </div>
+
+            <div class="summary-divider"></div>
+
+            <div class="summary-grand-row">
+              <span class="summary-grand-label">Total</span>
+              <span class="summary-grand-val" id="summary-total-val">PKR 0</span>
+            </div>
+
+            <!-- Promo Code Form -->
+            <form class="promo-box" id="promo-form" novalidate>
+              <label for="promo-input" class="promo-label">Promo Code</label>
+              <div class="promo-input-row">
+                <input type="text" id="promo-input" class="form-control" placeholder="e.g. FAST10" aria-describedby="promo-feedback">
+                <button type="submit" class="btn btn-secondary btn-sm" id="promo-apply-btn">Apply</button>
+              </div>
+              <div class="promo-hint">Available codes: <strong>FAST10</strong> (10% off), <strong>TECH5</strong> (5% off), <strong>FREESHIP</strong></div>
+              <div id="promo-feedback" class="promo-feedback" role="alert"></div>
+              <div id="active-promo-container"></div>
+            </form>
+
+            <a href="checkout.html" class="btn btn-primary btn-block btn-lg" id="proceed-checkout-btn">
+              Proceed to Checkout
+            </a>
+
+            <div class="cart-trust-notes">
+              <div>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>100% Insured Courier Delivery via TCS / Leopards</span>
+              </div>
+              <div>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Official Local Distributor Warranty Included</span>
+              </div>
+            </div>
+          </aside>
+
+        </div>
+
+        <!-- Recommended Hardware Loaded Dynamically from PRODUCTS -->
+        <div class="cart-recommended-section">
+          <div class="section-header" style="text-align: left; margin: 0 0 2rem 0; max-width: none;">
+            <span class="section-tag">Quick Add From Catalog</span>
+            <h2 class="section-title" style="margin-bottom: 0.35rem;">Complete Your Hardware Setup</h2>
+            <p class="section-subtitle">Compatible GPUs, CPUs, NVMe storage, and peripherals ready for instant dispatch.</p>
+          </div>
+          <div class="products-grid" id="cart-recommended-grid"></div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= SHARED FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="../index.html" class="footer-brand-logo" aria-label="TechVault Home">
+            <img src="../assets/images/logo-light.png" alt="TechVault Logo" class="footer-logo-image" onerror="this.src='../assets/images/logo.png'; this.style.filter='brightness(0) invert(1)';">
+            <span class="brand-title footer-brand-fallback" style="color: #FFFFFF;"><span>Tech</span>Vault</span>
+          </a>
+          <p>Verified gaming hardware, custom rigs, and tournament peripherals with nationwide official warranty.</p>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Shop Hardware</h4>
+          <ul class="footer-links">
+            <li><a href="gpus.html" class="footer-link">Graphics Cards (GPUs)</a></li>
+            <li><a href="processors.html" class="footer-link">Processors (CPUs)</a></li>
+            <li><a href="peripherals.html" class="footer-link">Keyboards & Mice</a></li>
+            <li><a href="pc-builder.html" class="footer-link">Custom PC Builder</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Customer Support</h4>
+          <ul class="footer-links">
+            <li><a href="contact.html" class="footer-link">Warranty Lookup Tool</a></li>
+            <li><a href="contact.html" class="footer-link">Support & RMA Desk</a></li>
+            <li><a href="contact.html#faqs" class="footer-link">Hardware FAQs</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Academic Showcase</h4>
+          <p style="font-size: 0.85rem; color: #94A3B8;">Built by TechVault Team for University Web Development Coursework.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="container" style="padding: 0;">
+          <div class="footer-credit">© 2026 TechVault Pakistan. Academic Showcase.</div>
+          <div class="footer-disclosure">* Product visuals curated for university coursework purposes.</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toast-container"></div>
+  <script src="../js/data.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const CART_KEY = 'techvault_cart_v1';
+      const PROMO_KEY = 'techvault_promo_v1';
+      const WISHLIST_KEY = 'techvault_wishlist_v1';
+      const SHIPPING_FLAT = 500;
+      const TAX_RATE = 0.05;
+
+      const PROMO_CODES = {
+        FAST10: { code: 'FAST10', type: 'percent', value: 0.10, label: '10% Student Discount' },
+        TECH5: { code: 'TECH5', type: 'percent', value: 0.05, label: '5% Hardware Discount' },
+        FREESHIP: { code: 'FREESHIP', type: 'shipping', value: 0, label: 'Free Express Shipping' }
+      };
+
+      const fmt = (n) => typeof window.formatCurrency === 'function' ? window.formatCurrency(n) : `PKR ${Number(n).toLocaleString('en-US')}`;
+      const esc = (s) => typeof window.escapeHtml === 'function' ? window.escapeHtml(s) : String(s || '');
+
+      function readCart() {
+        try {
+          const raw = localStorage.getItem(CART_KEY) || localStorage.getItem('corerig_cart_v1');
+          return raw ? JSON.parse(raw) : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function getSavedPromo() {
+        try {
+          const code = (localStorage.getItem(PROMO_KEY) || '').toUpperCase().trim();
+          return PROMO_CODES[code] || null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function savePromo(code) {
+        try {
+          if (code) {
+            localStorage.setItem(PROMO_KEY, code);
+          } else {
+            localStorage.removeItem(PROMO_KEY);
+          }
+        } catch (e) {}
+      }
+
+      function readWishlist() {
+        try {
+          const raw = localStorage.getItem(WISHLIST_KEY);
+          return raw ? JSON.parse(raw) : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function toggleWishlistLocal(productId) {
+        const id = Number(productId);
+        let list = readWishlist();
+        const exists = list.includes(id);
+        if (exists) {
+          list = list.filter(x => x !== id);
+          if (typeof window.showToast === 'function') window.showToast('Removed item from saved wishlist.', 'info');
+        } else {
+          list.push(id);
+          if (typeof window.showToast === 'function') window.showToast('Saved item to your wishlist!', 'success');
+        }
+        try {
+          localStorage.setItem(WISHLIST_KEY, JSON.stringify(list));
+        } catch (e) {}
+        renderRecommendedProducts();
+      }
+
+      function triggerDrawerAction(selector) {
+        const btn = document.querySelector(selector);
+        if (btn) {
+          btn.click();
+          return true;
+        }
+        return false;
+      }
+
+      function renderCartPage() {
+        const cart = readCart();
+        const itemsListEl = document.getElementById('cart-page-items-list');
+        const emptyEl = document.getElementById('cart-page-empty');
+        const countPill = document.getElementById('cart-page-count-pill');
+        const clearBtn = document.getElementById('page-clear-cart-btn');
+        const checkoutBtn = document.getElementById('proceed-checkout-btn');
+
+        const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+        const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+        const threshold = (typeof SITE_CONFIG !== 'undefined' && SITE_CONFIG.freeShippingThreshold) ? SITE_CONFIG.freeShippingThreshold : 25000;
+
+        if (countPill) {
+          countPill.textContent = `${totalQty} ${totalQty === 1 ? 'item' : 'items'}`;
+        }
+
+        // Free shipping progress meter
+        const shipLabel = document.getElementById('cart-shipping-label');
+        const shipPctEl = document.getElementById('cart-shipping-pct');
+        const shipFill = document.getElementById('cart-shipping-fill');
+        const pct = Math.min(100, Math.round((subtotal / threshold) * 100));
+        const remaining = Math.max(0, threshold - subtotal);
+
+        if (shipFill && shipLabel && shipPctEl) {
+          shipFill.style.width = `${pct}%`;
+          shipPctEl.textContent = `${pct}%`;
+          if (subtotal >= threshold && subtotal > 0) {
+            shipFill.classList.add('qualified');
+            shipLabel.innerHTML = `<strong style="color: var(--color-success);">Free Express Shipping Unlocked!</strong> Your order ships free with full transit insurance.`;
+          } else if (subtotal === 0) {
+            shipFill.classList.remove('qualified');
+            shipLabel.innerHTML = `Add <strong>${fmt(threshold)}</strong> in hardware to unlock <strong>Free Express Shipping</strong>.`;
+          } else {
+            shipFill.classList.remove('qualified');
+            shipLabel.innerHTML = `Add <strong>${fmt(remaining)}</strong> more to unlock <strong>Free Express Shipping</strong>.`;
+          }
+        }
+
+        if (cart.length === 0) {
+          if (itemsListEl) itemsListEl.innerHTML = '';
+          if (emptyEl) emptyEl.style.display = 'block';
+          if (clearBtn) clearBtn.style.display = 'none';
+          if (checkoutBtn) {
+            checkoutBtn.setAttribute('aria-disabled', 'true');
+            checkoutBtn.style.opacity = '0.6';
+          }
+        } else {
+          if (emptyEl) emptyEl.style.display = 'none';
+          if (clearBtn) clearBtn.style.display = 'inline-flex';
+          if (checkoutBtn) {
+            checkoutBtn.removeAttribute('aria-disabled');
+            checkoutBtn.style.opacity = '1';
+          }
+
+          itemsListEl.innerHTML = cart.map(item => {
+            const catalogItem = typeof PRODUCTS !== 'undefined' ? PRODUCTS.find(p => p.id === Number(item.id)) : null;
+            const maxStock = catalogItem ? catalogItem.stockCount : 20;
+            const skuHtml = catalogItem && catalogItem.sku ? ` • SKU: ${esc(catalogItem.sku)}` : '';
+
+            return `
+              <article class="cart-page-item" data-id="${item.id}">
+                <img src="${esc(item.image)}" alt="${esc(item.name)}" class="cart-page-thumb" loading="lazy">
+                <div class="cart-page-meta">
+                  <div class="cart-page-cat">${esc(item.category || 'PC Hardware')}${skuHtml}</div>
+                  <h3 class="cart-page-name">${esc(item.name)}</h3>
+                  <div class="cart-page-unit">Unit Price: <strong>${fmt(item.price)}</strong></div>
+                  <div class="cart-page-actions">
+                    <div class="cart-qty-box" role="group" aria-label="Quantity for ${esc(item.name)}">
+                      <button type="button" class="cart-qty-btn js-qty-dec" data-id="${item.id}" aria-label="Decrease quantity">−</button>
+                      <span class="cart-qty-val">${item.qty}</span>
+                      <button type="button" class="cart-qty-btn js-qty-inc" data-id="${item.id}" ${item.qty >= maxStock ? 'disabled title="Maximum stock reached"' : ''} aria-label="Increase quantity">+</button>
+                    </div>
+                    <button type="button" class="cart-remove-btn js-item-remove" data-id="${item.id}">Remove</button>
+                  </div>
+                </div>
+                <div class="cart-line-total">${fmt(item.price * item.qty)}</div>
+              </article>
+            `;
+          }).join('');
+
+          itemsListEl.querySelectorAll('.js-qty-inc').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const id = btn.getAttribute('data-id');
+              triggerDrawerAction(`#cart-drawer-items .btn-cart-inc[data-id="${id}"]`);
+            });
+          });
+
+          itemsListEl.querySelectorAll('.js-qty-dec').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const id = btn.getAttribute('data-id');
+              triggerDrawerAction(`#cart-drawer-items .btn-cart-dec[data-id="${id}"]`);
+            });
+          });
+
+          itemsListEl.querySelectorAll('.js-item-remove').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const id = btn.getAttribute('data-id');
+              triggerDrawerAction(`#cart-drawer-items .btn-cart-del[data-id="${id}"]`);
+            });
+          });
+        }
+
+        // Calculate summary totals
+        const promo = cart.length > 0 ? getSavedPromo() : null;
+        let discountAmount = 0;
+        if (promo && promo.type === 'percent') {
+          discountAmount = Math.round(subtotal * promo.value);
+        }
+
+        const discountedSubtotal = Math.max(0, subtotal - discountAmount);
+        let shippingFee = 0;
+        if (cart.length > 0) {
+          if (subtotal >= threshold || (promo && promo.type === 'shipping')) {
+            shippingFee = 0;
+          } else {
+            shippingFee = SHIPPING_FLAT;
+          }
+        }
+
+        const taxAmount = cart.length > 0 ? Math.round(discountedSubtotal * TAX_RATE) : 0;
+        const grandTotal = discountedSubtotal + shippingFee + taxAmount;
+
+        document.getElementById('summary-subtotal-label').textContent = `Subtotal (${totalQty} ${totalQty === 1 ? 'item' : 'items'})`;
+        document.getElementById('summary-subtotal-val').textContent = fmt(subtotal);
+
+        const discountRow = document.getElementById('summary-discount-row');
+        if (promo && (discountAmount > 0 || promo.type === 'shipping')) {
+          discountRow.style.display = 'flex';
+          document.getElementById('summary-discount-label').textContent = `Promo (${promo.code})`;
+          document.getElementById('summary-discount-val').textContent = promo.type === 'shipping' ? 'Free Shipping' : `-${fmt(discountAmount)}`;
+        } else {
+          discountRow.style.display = 'none';
+        }
+
+        document.getElementById('summary-shipping-val').textContent = cart.length === 0 ? fmt(0) : (shippingFee === 0 ? 'FREE' : fmt(shippingFee));
+        document.getElementById('summary-tax-val').textContent = fmt(taxAmount);
+        document.getElementById('summary-total-val').textContent = fmt(grandTotal);
+
+        renderActivePromoBadge(promo);
+        renderRecommendedProducts();
+      }
+
+      function renderActivePromoBadge(promo) {
+        const container = document.getElementById('active-promo-container');
+        if (!container) return;
+        if (!promo) {
+          container.innerHTML = '';
+          return;
+        }
+        container.innerHTML = `
+          <span class="active-promo-pill">
+            <span>Applied: ${esc(promo.code)} (${esc(promo.label)})</span>
+            <button type="button" id="remove-promo-btn" aria-label="Remove promo code">×</button>
+          </span>
+        `;
+        const removeBtn = document.getElementById('remove-promo-btn');
+        if (removeBtn) {
+          removeBtn.addEventListener('click', () => {
+            savePromo(null);
+            const feedback = document.getElementById('promo-feedback');
+            if (feedback) {
+              feedback.className = 'promo-feedback';
+              feedback.textContent = '';
+            }
+            if (typeof window.showToast === 'function') window.showToast('Promo code removed.', 'info');
+            renderCartPage();
+          });
+        }
+      }
+
+      function renderRecommendedProducts() {
+        const grid = document.getElementById('cart-recommended-grid');
+        if (!grid || typeof PRODUCTS === 'undefined') return;
+
+        const cartIds = new Set(readCart().map(i => Number(i.id)));
+        const wishlistIds = new Set(readWishlist().map(Number));
+        let candidates = PRODUCTS.filter(p => !cartIds.has(p.id));
+        if (candidates.length < 4) {
+          candidates = PRODUCTS.slice(0, 4);
+        } else {
+          candidates = candidates.slice(0, 4);
+        }
+
+        grid.innerHTML = candidates.map(product => {
+          const inWishlist = wishlistIds.has(product.id);
+          return `
+            <article class="product-card card-hover">
+              <div class="product-thumb-wrapper">
+                ${product.badge ? `<span class="badge badge-${product.badgeType || 'sale'} product-badge-tag">${esc(product.badge)}</span>` : ''}
+                <img src="${esc(product.image)}" alt="${esc(product.name)}" class="product-img" loading="lazy">
+                ${product.specs ? `<div class="product-quick-specs">${esc(product.specs.join(' • '))}</div>` : ''}
+              </div>
+              <div class="product-body">
+                <span class="product-brand">${esc(product.brand)}</span>
+                <h3 class="product-title" title="${esc(product.name)}">${esc(product.name)}</h3>
+                <div class="product-rating-row">
+                  <div class="stars-container">★★★★★</div>
+                  <span class="rating-count">(${product.reviewsCount})</span>
+                </div>
+                <div class="product-card-footer">
+                  <div class="product-price-box">
+                    <span class="product-price-current">${fmt(product.price)}</span>
+                    ${product.originalPrice ? `<span class="product-price-orig">${fmt(product.originalPrice)}</span>` : ''}
+                  </div>
+                  <div style="display: flex; gap: 0.4rem; align-items: center;">
+                    <button type="button" class="btn btn-secondary btn-sm js-wish-btn" data-id="${product.id}" aria-label="Save to wishlist" title="${inWishlist ? 'Remove from Wishlist' : 'Save to Wishlist'}" style="padding: 0.45rem 0.6rem;">
+                      ${inWishlist ? '♥' : '♡'}
+                    </button>
+                    <button type="button" class="btn btn-primary btn-sm btn-add-cart js-rec-add" data-id="${product.id}">Add</button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('.js-rec-add').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const pid = btn.getAttribute('data-id');
+            if (typeof window.addToCart === 'function') {
+              window.addToCart(pid, 1, { silent: true });
+              if (typeof window.showToast === 'function') {
+                const p = PRODUCTS.find(x => x.id === Number(pid));
+                window.showToast(`Added "${p ? p.name : 'item'}" to your cart.`, 'success');
+              }
+            }
+          });
+        });
+
+        grid.querySelectorAll('.js-wish-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            toggleWishlistLocal(btn.getAttribute('data-id'));
+          });
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        const promoForm = document.getElementById('promo-form');
+        const promoInput = document.getElementById('promo-input');
+        const promoFeedback = document.getElementById('promo-feedback');
+        const clearBtn = document.getElementById('page-clear-cart-btn');
+        const checkoutBtn = document.getElementById('proceed-checkout-btn');
+
+        if (clearBtn) {
+          clearBtn.addEventListener('click', () => {
+            triggerDrawerAction('#cart-drawer-clear');
+          });
+        }
+
+        if (checkoutBtn) {
+          checkoutBtn.addEventListener('click', (e) => {
+            if (readCart().length === 0) {
+              e.preventDefault();
+              if (typeof window.showToast === 'function') {
+                window.showToast('Your cart is empty. Add hardware before checking out.', 'warning');
+              }
+            }
+          });
+        }
+
+        if (promoForm && promoInput) {
+          promoForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const code = promoInput.value.trim().toUpperCase();
+            promoInput.classList.remove('is-invalid', 'is-valid');
+
+            if (readCart().length === 0) {
+              promoFeedback.className = 'promo-feedback error';
+              promoFeedback.textContent = 'Add items to your cart before applying a promo code.';
+              promoInput.classList.add('is-invalid');
+              return;
+            }
+
+            if (!code) {
+              promoFeedback.className = 'promo-feedback error';
+              promoFeedback.textContent = 'Please enter a promo code.';
+              promoInput.classList.add('is-invalid');
+              return;
+            }
+
+            const matched = PROMO_CODES[code];
+            if (!matched) {
+              promoFeedback.className = 'promo-feedback error';
+              promoFeedback.textContent = 'Invalid promo code. Try FAST10, TECH5, or FREESHIP.';
+              promoInput.classList.add('is-invalid');
+              if (typeof window.showToast === 'function') window.showToast('Invalid promo code entered.', 'warning');
+              return;
+            }
+
+            savePromo(matched.code);
+            promoInput.value = '';
+            promoInput.classList.add('is-valid');
+            promoFeedback.className = 'promo-feedback success';
+            promoFeedback.textContent = `Applied ${matched.code}: ${matched.label}!`;
+            if (typeof window.showToast === 'function') window.showToast(`Promo "${matched.code}" applied!`, 'success');
+            renderCartPage();
+          });
+        }
+
+        // Observe main.js drawer container so page and drawer stay 100% synchronized
+        const drawerItems = document.getElementById('cart-drawer-items');
+        if (drawerItems && 'MutationObserver' in window) {
+          const observer = new MutationObserver(() => renderCartPage());
+          observer.observe(drawerItems, { childList: true, subtree: true });
+        }
+
+        renderCartPage();
+      });
+    })();
+  </script>
+</body>
+</html>
