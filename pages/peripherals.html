@@ -1,0 +1,742 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Peripherals — Gaming Keyboards, Mice, Headsets &amp; Monitors | TechVault</title>
+  <meta name="description" content="Shop gaming keyboards, mice, headsets, and 240Hz monitors at TechVault. Filter by category, switch type, refresh rate, and wireless or wired connection.">
+  <link rel="icon" type="image/png" href="../assets/images/logo.png">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <style>
+    /* Page-specific styles for Peripherals (scoped with .periph-*) */
+    .periph-hero {
+      background-color: var(--text-primary);
+      color: var(--text-white);
+      padding: 3rem 0 2.75rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .periph-hero-eyebrow {
+      display: inline-block;
+      font-family: var(--font-heading);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary-border);
+      margin-bottom: 0.6rem;
+    }
+
+    .periph-hero-title {
+      font-family: var(--font-heading);
+      font-size: 2.35rem;
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      color: var(--text-white);
+      margin-bottom: 0.65rem;
+    }
+
+    .periph-hero-subtitle {
+      font-size: 1rem;
+      color: var(--text-light);
+      max-width: 660px;
+      line-height: 1.55;
+    }
+
+    .periph-catalog-section {
+      background-color: var(--bg-secondary);
+      padding: 2.5rem 0 4rem;
+      flex: 1;
+    }
+
+    .periph-layout {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 2rem;
+      align-items: start;
+    }
+
+    /* Left Filter Panel */
+    .periph-filters-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem 1.25rem;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .periph-filters-title {
+      font-family: var(--font-heading);
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      padding-bottom: 0.85rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .periph-filter-group {
+      border: none;
+      margin-bottom: 1.25rem;
+      padding-bottom: 1.1rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .periph-filter-group:last-of-type {
+      border-bottom: none;
+      padding-bottom: 0.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .periph-filter-legend {
+      font-family: var(--font-heading);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-primary);
+      margin-bottom: 0.6rem;
+      display: block;
+    }
+
+    .periph-checkbox-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .periph-checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+      padding: 0.2rem 0.25rem;
+      border-radius: var(--radius-xs);
+      transition: color var(--transition-fast), background-color var(--transition-fast);
+      user-select: none;
+    }
+
+    .periph-checkbox-label:hover {
+      color: var(--text-primary);
+      background-color: var(--bg-secondary);
+    }
+
+    .periph-checkbox {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      accent-color: var(--primary-color);
+      cursor: pointer;
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-xs);
+    }
+
+    .periph-checkbox:focus-visible {
+      outline: 2px solid var(--primary-color);
+      outline-offset: 2px;
+    }
+
+    .periph-reset-btn {
+      margin-top: 0.25rem;
+    }
+
+    /* Right Product Area */
+    .periph-products-area {
+      min-width: 0;
+    }
+
+    .periph-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .periph-results-count {
+      font-size: 0.925rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .periph-sort-control {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .periph-sort-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .periph-sort-select {
+      min-width: 175px;
+    }
+
+    .periph-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.35rem;
+    }
+
+    .periph-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .periph-card-thumb {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background-color: var(--bg-tertiary);
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .periph-card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform var(--transition-normal);
+    }
+
+    .periph-card:hover .periph-card-img {
+      transform: scale(1.04);
+    }
+
+    .periph-card-body {
+      padding: 1.1rem 1.15rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .periph-card-category {
+      font-size: 0.725rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary-color);
+      margin-bottom: 0.3rem;
+    }
+
+    .periph-card-title {
+      font-family: var(--font-heading);
+      font-size: 0.975rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.35;
+      margin-bottom: 1rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 2.7em;
+    }
+
+    .periph-card-footer {
+      margin-top: auto;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .periph-card-price {
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .periph-add-btn {
+      padding: 0.45rem 0.95rem;
+      font-size: 0.825rem;
+      flex-shrink: 0;
+    }
+
+    .periph-empty-state {
+      grid-column: 1 / -1;
+      background-color: var(--bg-surface);
+      border: 1px dashed var(--border-medium);
+      border-radius: var(--radius-lg);
+      padding: 3.25rem 1.5rem;
+      text-align: center;
+    }
+
+    .periph-empty-state h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.4rem;
+      color: var(--text-primary);
+    }
+
+    .periph-empty-state p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+    }
+
+    @media (max-width: 1024px) {
+      .periph-layout {
+        grid-template-columns: 230px minmax(0, 1fr);
+        gap: 1.5rem;
+      }
+
+      .periph-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 768px) {
+      .periph-hero {
+        padding: 2.25rem 0 2rem;
+      }
+
+      .periph-hero-title {
+        font-size: 1.75rem;
+      }
+
+      .periph-catalog-section {
+        padding: 1.75rem 0 3rem;
+      }
+
+      .periph-layout {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      .periph-checkbox-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.45rem 0.75rem;
+      }
+
+      .periph-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .periph-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .periph-toolbar {
+        align-items: stretch;
+      }
+
+      .periph-sort-control {
+        justify-content: space-between;
+      }
+
+      .periph-sort-select {
+        flex: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <aside class="announcement-bar"><div class="container"><div class="announcement-text"><span class="announcement-badge">PERIPHERALS</span><span>Free express shipping on PC builds over PKR 25,000 • 2-Year Official Brand Warranty</span></div></div></aside>
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar">
+        <a href="../index.html" class="brand-logo-link"><img src="../assets/images/logo.png" alt="TechVault Logo" class="brand-logo-image" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';"><div class="brand-text-fallback"><span class="brand-title"><span>Tech</span>Vault</span><span class="brand-sub">Gaming Gear & PC Parts</span></div></a>
+        <ul class="nav-menu">
+          <li class="nav-item"><a href="../index.html" class="nav-link">Home</a></li>
+          <li class="nav-item has-dropdown">
+            <a href="gpus.html" class="nav-link active">Shop Hardware <svg class="dropdown-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></a>
+            <div class="dropdown-menu">
+              <a href="gpus.html" class="dropdown-item">Graphics Cards (GPUs)</a>
+              <a href="processors.html" class="dropdown-item">Processors (CPUs)</a>
+              <a href="peripherals.html" class="dropdown-item">Keyboards & Mice</a>
+              <a href="monitors.html" class="dropdown-item">Gaming Monitors</a>
+              <a href="pc-builder.html" class="dropdown-item" style="color: var(--primary-color); font-weight: 600;">Custom PC Builder</a>
+            </div>
+          </li>
+          <li class="nav-item"><a href="about.html" class="nav-link">About Us</a></li>
+          <li class="nav-item"><a href="contact.html" class="nav-link">Contact & Support</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button type="button" class="nav-action-btn search-trigger-btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
+          <button type="button" class="nav-action-btn cart-btn cart-trigger-btn"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg><span class="cart-count-badge" style="display: none;">0</span></button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ================= SLIDE-OVER CART DRAWER (SHARED) ================= -->
+  <div class="cart-drawer-overlay" id="cart-drawer-overlay" role="dialog" aria-modal="true" aria-label="Shopping Cart Drawer">
+    <div class="cart-drawer">
+      <div class="cart-drawer-header">
+        <h3 class="cart-drawer-title">Your Hardware Cart</h3>
+        <button type="button" class="cart-drawer-close" id="cart-drawer-close" aria-label="Close cart drawer">✕</button>
+      </div>
+      <div class="cart-shipping-meter">
+        <div class="shipping-meter-text" id="shipping-meter-status">Add PKR 25,000 for Free Express Delivery!</div>
+        <div class="shipping-progress-bg"><div class="shipping-progress-fill" id="shipping-meter-bar"></div></div>
+      </div>
+      <div class="cart-drawer-body">
+        <div class="cart-empty-state" id="cart-drawer-empty">
+          <h4>Your cart is empty</h4>
+          <p>Explore gaming keyboards, mice, headsets, and monitors to get started.</p>
+          <a href="../index.html#featured-products" class="btn btn-primary btn-sm">Explore Gear</a>
+        </div>
+        <div id="cart-drawer-items"></div>
+      </div>
+      <div class="cart-drawer-footer" id="cart-drawer-footer" style="display: none;">
+        <div class="cart-subtotal-row">
+          <span>Subtotal</span>
+          <span class="cart-subtotal-amount" id="cart-drawer-subtotal">PKR 0</span>
+        </div>
+        <button type="button" class="btn btn-primary btn-block btn-lg" id="cart-drawer-checkout">Checkout</button>
+        <button type="button" class="btn btn-outline btn-block btn-sm" id="cart-drawer-clear" style="margin-top: 0.5rem;">Clear</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SEARCH MODAL (SHARED) ================= -->
+  <div class="search-modal-overlay" id="search-modal-overlay" role="dialog" aria-modal="true" aria-label="Product Search Modal">
+    <div class="search-modal">
+      <div class="search-input-wrapper">
+        <input type="text" id="global-search-input" placeholder="Search hardware catalog..." aria-label="Search hardware catalog">
+        <button type="button" class="btn-icon" id="search-modal-close" aria-label="Close search">✕</button>
+      </div>
+      <div class="search-results-container" id="search-modal-results"></div>
+    </div>
+  </div>
+
+  <main>
+    <!-- Dark Navy Hero Section -->
+    <section class="periph-hero" aria-labelledby="periph-hero-heading">
+      <div class="container">
+        <span class="periph-hero-eyebrow">DEDICATED CATEGORY • MEMBER 3</span>
+        <h1 class="periph-hero-title" id="periph-hero-heading">Gaming Keyboards, Mice, Headsets &amp; Monitors</h1>
+        <p class="periph-hero-subtitle">Filter by DPI, switch type, refresh rate and wireless or wired.</p>
+      </div>
+    </section>
+
+    <!-- Main Two-Column Catalog Area -->
+    <section class="periph-catalog-section" aria-label="Peripherals Catalog">
+      <div class="container">
+        <div class="periph-layout">
+
+          <!-- Left Filter Panel -->
+          <aside class="periph-filters-card" aria-label="Product Filters">
+            <h2 class="periph-filters-title">Filters</h2>
+
+            <form id="periph-filters-form">
+              <fieldset class="periph-filter-group">
+                <legend class="periph-filter-legend">Category</legend>
+                <div class="periph-checkbox-list">
+                  <label class="periph-checkbox-label">
+                    <input type="checkbox" class="periph-checkbox" name="category" value="keyboards">
+                    <span>Keyboards</span>
+                  </label>
+                  <label class="periph-checkbox-label">
+                    <input type="checkbox" class="periph-checkbox" name="category" value="mice">
+                    <span>Mice</span>
+                  </label>
+                  <label class="periph-checkbox-label">
+                    <input type="checkbox" class="periph-checkbox" name="category" value="headsets">
+                    <span>Headsets</span>
+                  </label>
+                  <label class="periph-checkbox-label">
+                    <input type="checkbox" class="periph-checkbox" name="category" value="monitors">
+                    <span>Monitors</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <fieldset class="periph-filter-group">
+                <legend class="periph-filter-legend">Switch Type</legend>
+                <div class="periph-checkbox-list">
+                  <label class="periph-checkbox-label">
+                    <input type="checkbox" class="periph-checkbox" name="switchType" value="linear">
+                    <span>Linear</span>
+                  </label>
+                  <label class="periph-checkbox-label">
+                    <input type="checkbox" class="periph-checkbox" name="switchType" value="tactile">
+                    <span>Tactile</span>
+                  </label>
+                  <label class="periph-checkbox-label">
+                    <input type="checkbox" class="periph-checkbox" name="switchType" value="hall-effect">
+                    <span>Hall Effect</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <fieldset class="periph-filter-group">
+                <legend class="periph-filter-legend">Refresh Rate</legend>
+                <div class="periph-checkbox-list">
+                  <label class="periph-checkbox-label">
+                    <input type="checkbox" class="periph-checkbox" name="refreshRate" value="144hz">
+                    <span>144Hz</span>
+                  </label>
+                  <label class="periph-checkbox-label">
+                    <input type="checkbox" class="periph-checkbox" name="refreshRate" value="240hz">
+                    <span>240Hz</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <fieldset class="periph-filter-group">
+                <legend class="periph-filter-legend">Connection</legend>
+                <div class="periph-checkbox-list">
+                  <label class="periph-checkbox-label">
+                    <input type="checkbox" class="periph-checkbox" name="connection" value="wireless">
+                    <span>Wireless</span>
+                  </label>
+                  <label class="periph-checkbox-label">
+                    <input type="checkbox" class="periph-checkbox" name="connection" value="wired">
+                    <span>Wired</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <button type="button" id="periph-reset-filters" class="btn btn-outline btn-block btn-sm periph-reset-btn">
+                Reset filters
+              </button>
+            </form>
+          </aside>
+
+          <!-- Right Product Area -->
+          <div class="periph-products-area">
+            <div class="periph-toolbar">
+              <p class="periph-results-count" id="periph-results-count" aria-live="polite">Showing 0 products</p>
+              <div class="periph-sort-control">
+                <label for="periph-sort-select" class="periph-sort-label">Sort:</label>
+                <select id="periph-sort-select" class="sort-select periph-sort-select" aria-label="Sort peripherals">
+                  <option value="featured">Featured</option>
+                  <option value="price-low">Price: Low to High</option>
+                  <option value="price-high">Price: High to Low</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="periph-grid" id="periph-products-grid">
+              <!-- Populated dynamically from PRODUCTS in ../js/data.js -->
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container"><div class="footer-bottom"><div class="container" style="padding: 0;"><div class="footer-credit">© 2026 TechVault Pakistan. Architecture by Member 1.</div></div></div></div></footer>
+  <div class="toast-container" id="toast-container"></div>
+  <script src="../js/data.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      document.addEventListener('DOMContentLoaded', function () {
+        var gridEl = document.getElementById('periph-products-grid');
+        var countEl = document.getElementById('periph-results-count');
+        var sortEl = document.getElementById('periph-sort-select');
+        var formEl = document.getElementById('periph-filters-form');
+        var resetBtn = document.getElementById('periph-reset-filters');
+
+        if (!gridEl || typeof PRODUCTS === 'undefined') return;
+
+        var PERIPHERAL_LABELS = ['keyboards', 'mice', 'headsets', 'monitors'];
+
+        var formatPrice = typeof window.formatCurrency === 'function'
+          ? window.formatCurrency
+          : function (amount) { return 'PKR ' + Number(amount).toLocaleString('en-US'); };
+
+        var safeHtml = typeof window.escapeHtml === 'function'
+          ? window.escapeHtml
+          : function (str) {
+              return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+            };
+
+        function extractAttributes(product) {
+          var categoryKey = String(product.categoryLabel || '').toLowerCase().trim();
+          var text = [
+            product.name || '',
+            product.brand || '',
+            (product.specs || []).join(' '),
+            product.description || ''
+          ].join(' ').toLowerCase();
+
+          var switchTypes = [];
+          if (categoryKey === 'keyboards') {
+            if (/\blinear\b/.test(text)) switchTypes.push('linear');
+            if (/\btactile\b/.test(text)) switchTypes.push('tactile');
+            if (/\bhall\s*effect\b|omnipoint|rapid\s*trigger/.test(text)) switchTypes.push('hall-effect');
+          }
+
+          var refreshRates = [];
+          if (categoryKey === 'monitors') {
+            if (/\b144\s*hz\b/.test(text)) refreshRates.push('144hz');
+            if (/\b240\s*hz\b/.test(text)) refreshRates.push('240hz');
+          }
+
+          var connections = [];
+          if (/\bwireless\b|battery\s*life|bluetooth/.test(text)) connections.push('wireless');
+          if (/\bwired\b/.test(text)) connections.push('wired');
+
+          return {
+            categoryKey: categoryKey,
+            switchTypes: switchTypes,
+            refreshRates: refreshRates,
+            connections: connections
+          };
+        }
+
+        // Load only peripherals & monitors from the shared PRODUCTS catalogue
+        var catalogItems = PRODUCTS
+          .filter(function (p) {
+            var lbl = String(p.categoryLabel || '').toLowerCase().trim();
+            return PERIPHERAL_LABELS.indexOf(lbl) !== -1 || p.category === 'peripherals' || p.category === 'displays';
+          })
+          .map(function (p, idx) {
+            return {
+              product: p,
+              featuredOrder: idx,
+              attrs: extractAttributes(p)
+            };
+          });
+
+        function getSelectedValues(groupName) {
+          if (!formEl) return [];
+          var inputs = formEl.querySelectorAll('input[name="' + groupName + '"]:checked');
+          return Array.prototype.map.call(inputs, function (el) { return el.value; });
+        }
+
+        function matchesAny(itemValues, selectedValues) {
+          return selectedValues.some(function (val) {
+            return itemValues.indexOf(val) !== -1;
+          });
+        }
+
+        function filterAndSort() {
+          var selectedCategories = getSelectedValues('category');
+          var selectedSwitches = getSelectedValues('switchType');
+          var selectedRates = getSelectedValues('refreshRate');
+          var selectedConnections = getSelectedValues('connection');
+          var sortBy = sortEl ? sortEl.value : 'featured';
+
+          var filtered = catalogItems.filter(function (entry) {
+            if (selectedCategories.length && selectedCategories.indexOf(entry.attrs.categoryKey) === -1) {
+              return false;
+            }
+            if (selectedSwitches.length && !matchesAny(entry.attrs.switchTypes, selectedSwitches)) {
+              return false;
+            }
+            if (selectedRates.length && !matchesAny(entry.attrs.refreshRates, selectedRates)) {
+              return false;
+            }
+            if (selectedConnections.length && !matchesAny(entry.attrs.connections, selectedConnections)) {
+              return false;
+            }
+            return true;
+          });
+
+          filtered.sort(function (a, b) {
+            if (sortBy === 'price-low') return a.product.price - b.product.price;
+            if (sortBy === 'price-high') return b.product.price - a.product.price;
+            return a.featuredOrder - b.featuredOrder;
+          });
+
+          renderProducts(filtered);
+        }
+
+        function renderProducts(items) {
+          if (countEl) {
+            var count = items.length;
+            countEl.textContent = 'Showing ' + count + ' ' + (count === 1 ? 'product' : 'products');
+          }
+
+          if (!items.length) {
+            gridEl.innerHTML =
+              '<div class="periph-empty-state">' +
+                '<h3>No products found</h3>' +
+                '<p>No peripherals match your selected filter combination.</p>' +
+                '<button type="button" class="btn btn-outline btn-sm" id="periph-empty-reset">Reset filters</button>' +
+              '</div>';
+
+            var emptyResetBtn = document.getElementById('periph-empty-reset');
+            if (emptyResetBtn) {
+              emptyResetBtn.addEventListener('click', resetAllFilters);
+            }
+            return;
+          }
+
+          gridEl.innerHTML = items.map(function (entry) {
+            var p = entry.product;
+            var categoryText = safeHtml(p.categoryLabel || p.category);
+            var titleText = safeHtml(p.name);
+            var priceText = safeHtml(formatPrice(p.price));
+
+            return (
+              '<article class="periph-card card-hover" data-product-id="' + p.id + '">' +
+                '<div class="periph-card-thumb">' +
+                  '<img src="' + safeHtml(p.image) + '" alt="' + titleText + '" class="periph-card-img" loading="lazy">' +
+                '</div>' +
+                '<div class="periph-card-body">' +
+                  '<span class="periph-card-category">' + categoryText + '</span>' +
+                  '<h3 class="periph-card-title" title="' + titleText + '">' + titleText + '</h3>' +
+                  '<div class="periph-card-footer">' +
+                    '<span class="periph-card-price">' + priceText + '</span>' +
+                    '<button type="button" class="btn btn-primary btn-sm periph-add-btn" data-id="' + p.id + '" aria-label="Add ' + titleText + ' to cart">Add</button>' +
+                  '</div>' +
+                '</div>' +
+              '</article>'
+            );
+          }).join('');
+
+          gridEl.querySelectorAll('.periph-add-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              var pid = Number(btn.getAttribute('data-id'));
+              if (typeof window.addToCart === 'function') {
+                window.addToCart(pid, 1);
+              }
+            });
+          });
+        }
+
+        function resetAllFilters() {
+          if (formEl) formEl.reset();
+          if (sortEl) sortEl.value = 'featured';
+          filterAndSort();
+        }
+
+        if (formEl) {
+          formEl.addEventListener('change', filterAndSort);
+        }
+        if (sortEl) {
+          sortEl.addEventListener('change', filterAndSort);
+        }
+        if (resetBtn) {
+          resetBtn.addEventListener('click', resetAllFilters);
+        }
+
+        filterAndSort();
+      });
+    })();
+  </script>
+</body>
+</html>
+
