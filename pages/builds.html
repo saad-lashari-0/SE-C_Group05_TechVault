@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pre-Built Gaming PCs | TechVault — Precision Hardware &amp; Custom PC Engineering</title>
+  <meta name="description" content="Explore Budget, Mid-Range, and Enthusiast Pre-Built Gaming PCs tested before delivery at TechVault Pakistan, complete with an interactive FPS Estimator.">
+  
+  <link rel="icon" type="image/png" href="../assets/images/logo.png">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <style>
+    /* Page-specific styles for Pre-Built Gaming PCs (scoped with .prebuilt-*) */
+    .prebuilt-hero {
+      background-color: var(--text-primary);
+      color: var(--text-white);
+      padding: 3rem 0 2.75rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .prebuilt-hero-eyebrow {
+      display: inline-block;
+      font-family: var(--font-heading);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary-border);
+      margin-bottom: 0.6rem;
+    }
+
+    .prebuilt-hero-title {
+      font-family: var(--font-heading);
+      font-size: 2.35rem;
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      color: var(--text-white);
+      margin-bottom: 0.65rem;
+    }
+
+    .prebuilt-hero-subtitle {
+      font-size: 1rem;
+      color: var(--text-light);
+      max-width: 680px;
+      line-height: 1.55;
+    }
+
+    .prebuilt-main-section {
+      background-color: var(--bg-secondary);
+      padding: 2.25rem 0 4rem;
+      flex: 1;
+    }
+
+    /* Tier Selector Pills */
+    .prebuilt-tier-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.75rem;
+    }
+
+    .prebuilt-pill-btn {
+      font-family: var(--font-heading);
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 0.5rem 1.25rem;
+      border-radius: var(--radius-full);
+      background-color: var(--bg-surface);
+      color: var(--text-secondary);
+      border: 1.5px solid var(--border-light);
+      transition: all var(--transition-fast);
+      cursor: pointer;
+    }
+
+    .prebuilt-pill-btn:hover {
+      border-color: var(--primary-color);
+      color: var(--primary-color);
+      background-color: var(--primary-subtle);
+    }
+
+    .prebuilt-pill-btn.is-active {
+      background-color: var(--primary-color);
+      color: var(--text-white);
+      border-color: var(--primary-color);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .prebuilt-pill-btn:focus-visible {
+      outline: 2px solid var(--primary-color);
+      outline-offset: 2px;
+    }
+
+    /* Three Pre-Built PC Cards */
+    .prebuilt-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .prebuilt-card {
+      background-color: var(--bg-surface);
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-xs);
+      transition: transform var(--transition-normal), box-shadow var(--transition-normal), border-color var(--transition-normal);
+    }
+
+    .prebuilt-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .prebuilt-card.is-selected {
+      border-color: var(--primary-color);
+      box-shadow: var(--shadow-md);
+    }
+
+    .prebuilt-card-header {
+      padding: 0.85rem 1.15rem 0.6rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .prebuilt-card-tier {
+      font-family: var(--font-heading);
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--primary-color);
+    }
+
+    .prebuilt-selected-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.15rem 0.55rem;
+      border-radius: var(--radius-full);
+      background-color: var(--primary-subtle);
+      color: var(--primary-color);
+      border: 1px solid var(--primary-border);
+      opacity: 0;
+      transition: opacity var(--transition-fast);
+    }
+
+    .prebuilt-card.is-selected .prebuilt-selected-badge {
+      opacity: 1;
+    }
+
+    .prebuilt-card-thumb {
+      margin: 0 1.15rem;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      background-color: var(--bg-tertiary);
+      border: 1px solid var(--border-light);
+    }
+
+    .prebuilt-card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform var(--transition-normal);
+    }
+
+    .prebuilt-card:hover .prebuilt-card-img {
+      transform: scale(1.03);
+    }
+
+    .prebuilt-card-body {
+      padding: 1rem 1.15rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .prebuilt-card-title {
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.45rem;
+    }
+
+    .prebuilt-card-specs {
+      font-size: 0.825rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 0.5rem;
+    }
+
+    .prebuilt-card-parts-note {
+      font-size: 0.75rem;
+      color: var(--text-light);
+      margin-bottom: 1rem;
+    }
+
+    .prebuilt-card-footer {
+      margin-top: auto;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .prebuilt-card-price-wrap {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .prebuilt-card-price {
+      font-family: var(--font-heading);
+      font-size: 1.125rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .prebuilt-card-price-note {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .prebuilt-add-btn {
+      padding: 0.55rem 0.95rem;
+      font-size: 0.825rem;
+      flex-shrink: 0;
+    }
+
+    /* FPS Estimator Section */
+    .prebuilt-fps-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .prebuilt-fps-header {
+      margin-bottom: 1.25rem;
+    }
+
+    .prebuilt-fps-title {
+      font-family: var(--font-heading);
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 0.9rem;
+    }
+
+    .prebuilt-fps-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .prebuilt-control-group {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .prebuilt-control-divider {
+      width: 1px;
+      height: 26px;
+      background-color: var(--border-medium);
+      margin: 0 0.25rem;
+    }
+
+    .prebuilt-fps-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+      margin-top: 1.35rem;
+    }
+
+    .prebuilt-fps-row {
+      display: grid;
+      grid-template-columns: 115px minmax(0, 1fr) 84px;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.5rem 0.65rem;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      transition: background-color var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .prebuilt-fps-row.is-highlighted {
+      background-color: var(--primary-subtle);
+      border-color: var(--primary-border);
+    }
+
+    .prebuilt-fps-tier-name {
+      font-family: var(--font-heading);
+      font-size: 0.925rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .prebuilt-fps-track {
+      width: 100%;
+      height: 12px;
+      background-color: var(--bg-tertiary);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+      border: 1px solid var(--border-light);
+    }
+
+    .prebuilt-fps-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary-color);
+      border-radius: var(--radius-full);
+      transition: width var(--transition-normal);
+    }
+
+    .prebuilt-fps-row:not(.is-highlighted) .prebuilt-fps-fill {
+      background-color: var(--text-secondary);
+    }
+
+    .prebuilt-fps-value {
+      font-family: var(--font-heading);
+      font-size: 0.925rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .prebuilt-fps-disclaimer {
+      margin-top: 1.15rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 1024px) {
+      .prebuilt-cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 768px) {
+      .prebuilt-hero {
+        padding: 2.25rem 0 2rem;
+      }
+
+      .prebuilt-hero-title {
+        font-size: 1.8rem;
+      }
+
+      .prebuilt-main-section {
+        padding: 1.75rem 0 3rem;
+      }
+
+      .prebuilt-cards-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .prebuilt-fps-card {
+        padding: 1.25rem;
+      }
+
+      .prebuilt-control-divider {
+        display: none;
+      }
+
+      .prebuilt-fps-row {
+        grid-template-columns: 95px minmax(0, 1fr) 72px;
+        gap: 0.65rem;
+        padding: 0.45rem 0.5rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .prebuilt-card-footer {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .prebuilt-add-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= ANNOUNCEMENT BAR ================= -->
+  <aside class="announcement-bar" role="region" aria-label="Announcement">
+    <div class="container">
+      <div class="announcement-text">
+        <span class="announcement-badge">PRE-BUILTS</span>
+        <span id="announcement-dynamic-text">Free express shipping on PC builds over PKR 25,000 • 2-Year Official Brand Warranty</span>
+      </div>
+      <div class="announcement-contact">
+        <span>Helpline: <a href="tel:+924235789911" class="dynamic-phone-link">+92 (0) 42 3578 9911</a></span>
+        <span>•</span>
+        <a href="contact.html">Store Locator</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ================= STICKY NAVBAR ================= -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar" aria-label="Main Navigation">
+        
+        <a href="../index.html" class="brand-logo-link" aria-label="TechVault Home">
+          <img src="../assets/images/logo.png" alt="TechVault Logo" class="brand-logo-image" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';">
+          <div class="brand-text-fallback">
+            <span class="brand-title"><span>Tech</span>Vault</span>
+            <span class="brand-sub">Gaming Gear & PC Parts</span>
+          </div>
+        </a>
+
+        <ul class="nav-menu">
+          <li class="nav-item">
+            <a href="../index.html" class="nav-link">Home</a>
+          </li>
+          <li class="nav-item has-dropdown">
+            <a href="gpus.html" class="nav-link">
+              Shop Hardware
+              <svg class="dropdown-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+            </a>
+            <div class="dropdown-menu">
+              <a href="gpus.html" class="dropdown-item">Graphics Cards (GPUs)</a>
+              <a href="processors.html" class="dropdown-item">Processors (CPUs)</a>
+              <a href="peripherals.html" class="dropdown-item">Keyboards & Mice</a>
+              <a href="monitors.html" class="dropdown-item">Gaming Monitors</a>
+              <a href="pc-builder.html" class="dropdown-item" style="color: var(--primary-color); font-weight: 600;">Custom PC Builder</a>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a href="about.html" class="nav-link">About Us</a>
+          </li>
+          <li class="nav-item">
+            <a href="contact.html" class="nav-link">Contact & Support</a>
+          </li>
+        </ul>
+
+        <div class="nav-actions">
+          <button type="button" class="nav-action-btn search-trigger-btn" aria-label="Search">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </button>
+          <a href="contact.html" class="nav-action-btn" aria-label="Account">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </a>
+          <button type="button" class="nav-action-btn cart-btn cart-trigger-btn" aria-label="Cart">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+            <span class="cart-count-badge" style="display: none;">0</span>
+          </button>
+          <button type="button" class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+          </button>
+        </div>
+
+      </nav>
+    </div>
+  </header>
+
+  <!-- ================= SLIDE-OVER CART DRAWER ================= -->
+  <div class="cart-drawer-overlay" id="cart-drawer-overlay">
+    <div class="cart-drawer">
+      <div class="cart-drawer-header">
+        <h3 class="cart-drawer-title">Your Hardware Cart</h3>
+        <button type="button" class="cart-drawer-close" id="cart-drawer-close">✕</button>
+      </div>
+      <div class="cart-shipping-meter">
+        <div class="shipping-meter-text" id="shipping-meter-status">Add PKR 25,000 for Free Express Delivery!</div>
+        <div class="shipping-progress-bg">
+          <div class="shipping-progress-fill" id="shipping-meter-bar"></div>
+        </div>
+      </div>
+      <div class="cart-drawer-body">
+        <div class="cart-empty-state" id="cart-drawer-empty">
+          <h4>Your cart is empty</h4>
+          <p>Explore our catalog to add gaming components.</p>
+          <a href="../index.html#featured-products" class="btn btn-primary btn-sm">Explore Gear</a>
+        </div>
+        <div id="cart-drawer-items"></div>
+      </div>
+      <div class="cart-drawer-footer" id="cart-drawer-footer" style="display: none;">
+        <div class="cart-subtotal-row">
+          <span>Subtotal</span>
+          <span class="cart-subtotal-amount" id="cart-drawer-subtotal">PKR 0</span>
+        </div>
+        <button type="button" class="btn btn-primary btn-block btn-lg" id="cart-drawer-checkout">Checkout</button>
+        <button type="button" class="btn btn-outline btn-block btn-sm" id="cart-drawer-clear" style="margin-top: 0.5rem;">Clear</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MOBILE DRAWER ================= -->
+  <div class="mobile-drawer-overlay" id="mobile-drawer-overlay">
+    <div class="mobile-drawer">
+      <div class="mobile-drawer-header">
+        <span class="brand-title"><span>Tech</span>Vault</span>
+        <button type="button" class="btn-icon" id="mobile-drawer-close">✕</button>
+      </div>
+      <div class="mobile-drawer-nav">
+        <a href="../index.html" class="mobile-nav-link">Home</a>
+        <a href="gpus.html" class="mobile-nav-link">Graphics Cards</a>
+        <a href="processors.html" class="mobile-nav-link">Processors</a>
+        <a href="peripherals.html" class="mobile-nav-link">Peripherals</a>
+        <a href="monitors.html" class="mobile-nav-link">Monitors</a>
+        <a href="pc-builder.html" class="mobile-nav-link" style="color: var(--primary-color);">PC Builder</a>
+        <a href="about.html" class="mobile-nav-link">About Us</a>
+        <a href="contact.html" class="mobile-nav-link">Contact & Support</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SEARCH MODAL ================= -->
+  <div class="search-modal-overlay" id="search-modal-overlay">
+    <div class="search-modal">
+      <div class="search-input-wrapper">
+        <input type="text" id="global-search-input" placeholder="Search hardware catalog...">
+        <button type="button" class="btn-icon" id="search-modal-close">✕</button>
+      </div>
+      <div class="search-results-container" id="search-modal-results"></div>
+    </div>
+  </div>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main>
+    <!-- Dark Navy Hero Section -->
+    <section class="prebuilt-hero" aria-labelledby="prebuilt-hero-heading">
+      <div class="container">
+        <span class="prebuilt-hero-eyebrow">DEDICATED CATEGORY</span>
+        <h1 class="prebuilt-hero-title" id="prebuilt-hero-heading">Pre-Built Gaming PCs</h1>
+        <p class="prebuilt-hero-subtitle">Budget, Mid-Range and Enthusiast rigs, tested before delivery. Estimate your FPS below.</p>
+      </div>
+    </section>
+
+    <!-- Main Content: Tier Buttons, 3 Rig Cards, FPS Estimator -->
+    <section class="prebuilt-main-section" aria-label="Pre-Built Gaming PC Lineup and FPS Estimator">
+      <div class="container">
+
+        <!-- Build Selection Buttons -->
+        <div class="prebuilt-tier-bar" role="group" aria-label="Select PC Build Tier">
+          <button type="button" class="prebuilt-pill-btn" data-tier="budget" aria-pressed="false">Budget</button>
+          <button type="button" class="prebuilt-pill-btn is-active" data-tier="mid-range" aria-pressed="true">Mid-Range</button>
+          <button type="button" class="prebuilt-pill-btn" data-tier="enthusiast" aria-pressed="false">Enthusiast</button>
+        </div>
+
+        <!-- Three Pre-Built PC Product Cards -->
+        <div class="prebuilt-cards-grid" id="prebuilt-cards-grid">
+          <!-- Populated dynamically via page script -->
+        </div>
+
+        <!-- Interactive FPS Estimator -->
+        <section class="prebuilt-fps-card" aria-labelledby="fps-estimator-heading">
+          <div class="prebuilt-fps-header">
+            <h2 class="prebuilt-fps-title" id="fps-estimator-heading">FPS Estimator</h2>
+            <div class="prebuilt-fps-controls">
+              <div class="prebuilt-control-group" role="group" aria-label="Select Game">
+                <button type="button" class="prebuilt-pill-btn is-active" data-game="valorant" aria-pressed="true">Valorant</button>
+                <button type="button" class="prebuilt-pill-btn" data-game="cyberpunk" aria-pressed="false">Cyberpunk 2077</button>
+                <button type="button" class="prebuilt-pill-btn" data-game="gtavi" aria-pressed="false">GTA VI</button>
+              </div>
+              <span class="prebuilt-control-divider" aria-hidden="true"></span>
+              <div class="prebuilt-control-group" role="group" aria-label="Select Resolution">
+                <button type="button" class="prebuilt-pill-btn is-active" data-resolution="1080p" aria-pressed="true">1080p</button>
+                <button type="button" class="prebuilt-pill-btn" data-resolution="1440p" aria-pressed="false">1440p</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="prebuilt-fps-bars" id="prebuilt-fps-bars" aria-live="polite">
+            <div class="prebuilt-fps-row" data-fps-tier="budget">
+              <span class="prebuilt-fps-tier-name">Budget</span>
+              <div class="prebuilt-fps-track">
+                <div class="prebuilt-fps-fill" id="fps-bar-budget"></div>
+              </div>
+              <span class="prebuilt-fps-value" id="fps-val-budget">240 FPS</span>
+            </div>
+
+            <div class="prebuilt-fps-row is-highlighted" data-fps-tier="mid-range">
+              <span class="prebuilt-fps-tier-name">Mid-Range</span>
+              <div class="prebuilt-fps-track">
+                <div class="prebuilt-fps-fill" id="fps-bar-mid-range"></div>
+              </div>
+              <span class="prebuilt-fps-value" id="fps-val-mid-range">380 FPS</span>
+            </div>
+
+            <div class="prebuilt-fps-row" data-fps-tier="enthusiast">
+              <span class="prebuilt-fps-tier-name">Enthusiast</span>
+              <div class="prebuilt-fps-track">
+                <div class="prebuilt-fps-fill" id="fps-bar-enthusiast"></div>
+              </div>
+              <span class="prebuilt-fps-value" id="fps-val-enthusiast">520 FPS</span>
+            </div>
+          </div>
+
+          <p class="prebuilt-fps-disclaimer">Sample bars only. Estimates are approximate and vary by settings.</p>
+        </section>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= SHARED FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="../index.html" class="footer-brand-logo" aria-label="TechVault Home">
+            <img src="../assets/images/logo-light.png" alt="TechVault Logo" class="footer-logo-image" onerror="this.src='../assets/images/logo.png'; this.style.filter='brightness(0) invert(1)';">
+            <span class="brand-title footer-brand-fallback" style="color: #FFFFFF;"><span>Tech</span>Vault</span>
+          </a>
+          <p>Verified gaming hardware, custom rigs, and tournament peripherals with nationwide official warranty.</p>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Shop Hardware</h4>
+          <ul class="footer-links">
+            <li><a href="gpus.html" class="footer-link">Graphics Cards (GPUs)</a></li>
+            <li><a href="processors.html" class="footer-link">Processors (CPUs)</a></li>
+            <li><a href="peripherals.html" class="footer-link">Keyboards & Mice</a></li>
+            <li><a href="pc-builder.html" class="footer-link">Custom PC Builder</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Customer Support</h4>
+          <ul class="footer-links">
+            <li><a href="contact.html" class="footer-link">Warranty Lookup Tool</a></li>
+            <li><a href="contact.html" class="footer-link">Support & RMA Desk</a></li>
+            <li><a href="contact.html#faqs" class="footer-link">Hardware FAQs</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Academic Showcase</h4>
+          <p style="font-size: 0.85rem; color: #94A3B8;">Built by TechVault Team for University Web Development Coursework.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="container" style="padding: 0;">
+          <div class="footer-credit">© 2026 TechVault Pakistan. Academic Showcase.</div>
+          <div class="footer-disclosure">* Product visuals curated for university coursework purposes.</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toast-container"></div>
+  <script src="../js/data.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      document.addEventListener('DOMContentLoaded', function () {
+        var cardsGrid = document.getElementById('prebuilt-cards-grid');
+        var tierButtons = document.querySelectorAll('.prebuilt-tier-bar .prebuilt-pill-btn[data-tier]');
+        var gameButtons = document.querySelectorAll('.prebuilt-fps-controls .prebuilt-pill-btn[data-game]');
+        var resButtons = document.querySelectorAll('.prebuilt-fps-controls .prebuilt-pill-btn[data-resolution]');
+
+        if (!cardsGrid) return;
+
+        var formatPrice = typeof window.formatCurrency === 'function'
+          ? window.formatCurrency
+          : function (amount) { return 'PKR ' + Number(amount).toLocaleString('en-US'); };
+
+        var safeHtml = typeof window.escapeHtml === 'function'
+          ? window.escapeHtml
+          : function (str) {
+              return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+            };
+
+        function findCatalogProduct(id) {
+          if (typeof PRODUCTS === 'undefined') return null;
+          return PRODUCTS.find(function (p) { return p.id === id; }) || null;
+        }
+
+        function sumCatalogProducts(ids) {
+          return ids.reduce(function (sum, id) {
+            var item = findCatalogProduct(id);
+            return sum + (item ? Number(item.price) : 0);
+          }, 0);
+        }
+
+        var enthusiastIds = [1, 2, 5, 7, 8];
+        var enthusiastCatalogPrice = sumCatalogProducts(enthusiastIds);
+
+        var PREBUILT_RIGS = [
+          {
+            tier: 'budget',
+            category: 'BUDGET',
+            title: 'Budget Gaming PC',
+            image: '../assets/images/prebuilt/budget-gaming-pc.jpg',
+            alt: 'Budget Gaming PC — Compact black desktop gaming PC tower',
+            specs: 'AMD Ryzen 5 7600 • RTX 4060 8GB • 16GB DDR5 • 2TB NVMe SSD',
+            price: 195000,
+            priceNote: 'Sample rig estimate',
+            cartNote: 'Adds catalogue SSD & PSU (IDs 5, 8) to shared cart',
+            cartProductIds: [5, 8]
+          },
+          {
+            tier: 'mid-range',
+            category: 'MID-RANGE',
+            title: 'Mid-Range Gaming PC',
+            image: '../assets/images/prebuilt/mid-range-gaming-pc.jpg',
+            alt: 'Mid-Range Gaming PC — Black tempered glass RGB gaming desktop PC tower',
+            specs: 'AMD Ryzen 7 7800X3D • RTX 4070 Super • 32GB DDR5 • 2TB NVMe SSD',
+            price: 345000,
+            priceNote: 'Sample rig estimate',
+            cartNote: 'Adds catalogue CPU, SSD & PSU (IDs 2, 5, 8) to shared cart',
+            cartProductIds: [2, 5, 8]
+          },
+          {
+            tier: 'enthusiast',
+            category: 'ENTHUSIAST',
+            title: 'Enthusiast Gaming PC',
+            image: '../assets/images/prebuilt/enthusiast-gaming-pc.jpg',
+            alt: 'Enthusiast Gaming PC — High-end liquid-cooled RGB gaming PC tower',
+            specs: 'AMD Ryzen 7 7800X3D • RTX 4080 Super 16GB • 32GB DDR5 • 2TB NVMe SSD',
+            price: enthusiastCatalogPrice > 0 ? enthusiastCatalogPrice : 559399,
+            priceNote: 'Live sum of 5 flagship catalogue parts',
+            cartNote: 'Adds all 5 flagship parts (IDs 1, 2, 5, 7, 8) to shared cart',
+            cartProductIds: enthusiastIds
+          }
+        ];
+
+        // Demonstration FPS estimates (sample values only)
+        var FPS_ESTIMATES = {
+          valorant: {
+            maxScale: 540,
+            '1080p': { budget: 240, 'mid-range': 380, enthusiast: 520 },
+            '1440p': { budget: 195, 'mid-range': 310, enthusiast: 430 }
+          },
+          cyberpunk: {
+            maxScale: 200,
+            '1080p': { budget: 82, 'mid-range': 135, enthusiast: 190 },
+            '1440p': { budget: 58, 'mid-range': 102, enthusiast: 152 }
+          },
+          gtavi: {
+            maxScale: 180,
+            '1080p': { budget: 70, 'mid-range': 115, enthusiast: 165 },
+            '1440p': { budget: 50, 'mid-range': 88, enthusiast: 130 }
+          }
+        };
+
+        var state = {
+          selectedTier: 'mid-range',
+          selectedGame: 'valorant',
+          selectedResolution: '1080p'
+        };
+
+        function renderRigCards() {
+          cardsGrid.innerHTML = PREBUILT_RIGS.map(function (rig) {
+            var isSelected = rig.tier === state.selectedTier;
+            return (
+              '<article class="prebuilt-card ' + (isSelected ? 'is-selected' : '') + '" data-card-tier="' + rig.tier + '">' +
+                '<div class="prebuilt-card-header">' +
+                  '<span class="prebuilt-card-tier">' + safeHtml(rig.category) + '</span>' +
+                  '<span class="prebuilt-selected-badge">Selected</span>' +
+                '</div>' +
+                '<div class="prebuilt-card-thumb">' +
+                  '<img src="' + safeHtml(rig.image) + '" alt="' + safeHtml(rig.alt) + '" class="prebuilt-card-img">' +
+                '</div>' +
+                '<div class="prebuilt-card-body">' +
+                  '<h3 class="prebuilt-card-title">' + safeHtml(rig.title) + '</h3>' +
+                  '<p class="prebuilt-card-specs">' + safeHtml(rig.specs) + '</p>' +
+                  '<p class="prebuilt-card-parts-note">' + safeHtml(rig.cartNote) + '</p>' +
+                  '<div class="prebuilt-card-footer">' +
+                    '<div class="prebuilt-card-price-wrap">' +
+                      '<span class="prebuilt-card-price">' + safeHtml(formatPrice(rig.price)) + '</span>' +
+                      '<span class="prebuilt-card-price-note">' + safeHtml(rig.priceNote) + '</span>' +
+                    '</div>' +
+                    '<button type="button" class="btn btn-primary btn-sm prebuilt-add-btn" data-rig-tier="' + rig.tier + '">Add Rig to Cart</button>' +
+                  '</div>' +
+                '</div>' +
+              '</article>'
+            );
+          }).join('');
+
+          cardsGrid.querySelectorAll('.prebuilt-add-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              var tier = btn.getAttribute('data-rig-tier');
+              var rig = PREBUILT_RIGS.find(function (r) { return r.tier === tier; });
+              if (!rig) return;
+
+              var validIds = rig.cartProductIds.filter(function (id) {
+                return Boolean(findCatalogProduct(id));
+              });
+
+              if (!validIds.length || typeof window.addToCart !== 'function') {
+                if (typeof window.showToast === 'function') {
+                  window.showToast('Unable to add rig components from catalogue.', 'warning');
+                }
+                return;
+              }
+
+              validIds.forEach(function (id) {
+                window.addToCart(id, 1, { silent: true });
+              });
+
+              if (typeof window.showToast === 'function') {
+                window.showToast('Added ' + rig.title + ' (' + validIds.length + ' catalogue components) to your cart.', 'success');
+              }
+
+              var cartBtn = document.querySelector('.cart-trigger-btn');
+              if (cartBtn) cartBtn.click();
+            });
+          });
+        }
+
+        function updateTierSelection(tier) {
+          state.selectedTier = tier;
+
+          tierButtons.forEach(function (btn) {
+            var active = btn.getAttribute('data-tier') === tier;
+            btn.classList.toggle('is-active', active);
+            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+
+          cardsGrid.querySelectorAll('.prebuilt-card').forEach(function (card) {
+            card.classList.toggle('is-selected', card.getAttribute('data-card-tier') === tier);
+          });
+
+          document.querySelectorAll('.prebuilt-fps-row[data-fps-tier]').forEach(function (row) {
+            row.classList.toggle('is-highlighted', row.getAttribute('data-fps-tier') === tier);
+          });
+        }
+
+        function updateFpsEstimator() {
+          var gameData = FPS_ESTIMATES[state.selectedGame];
+          if (!gameData) return;
+
+          var resData = gameData[state.selectedResolution];
+          var maxScale = gameData.maxScale || 500;
+          if (!resData) return;
+
+          ['budget', 'mid-range', 'enthusiast'].forEach(function (tier) {
+            var fps = resData[tier] || 0;
+            var pct = Math.min(100, Math.max(8, Math.round((fps / maxScale) * 100)));
+            var barEl = document.getElementById('fps-bar-' + tier);
+            var valEl = document.getElementById('fps-val-' + tier);
+            if (barEl) barEl.style.width = pct + '%';
+            if (valEl) valEl.textContent = fps + ' FPS';
+          });
+        }
+
+        tierButtons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            updateTierSelection(btn.getAttribute('data-tier'));
+          });
+        });
+
+        gameButtons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.selectedGame = btn.getAttribute('data-game');
+            gameButtons.forEach(function (b) {
+              var active = b === btn;
+              b.classList.toggle('is-active', active);
+              b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            });
+            updateFpsEstimator();
+          });
+        });
+
+        resButtons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.selectedResolution = btn.getAttribute('data-resolution');
+            resButtons.forEach(function (b) {
+              var active = b === btn;
+              b.classList.toggle('is-active', active);
+              b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            });
+            updateFpsEstimator();
+          });
+        });
+
+        renderRigCards();
+        updateTierSelection(state.selectedTier);
+        updateFpsEstimator();
+      });
+    })();
+  </script>
+</body>
+</html>
