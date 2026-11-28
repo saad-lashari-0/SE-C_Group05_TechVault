@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Completed Builds & Battlestations | TechVault Pakistan</title>
+  <meta name="description" content="Browse verified custom gaming PCs, creator workstations, and liquid-cooled battlestations built by TechVault engineers. Clone any build into the PC Builder or cart.">
+  
+  <link rel="icon" type="image/png" href="../assets/images/logo.png">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <style>
+    /* ==========================================================================
+       COMPLETED BUILDS SHOWCASE SPECIFIC STYLES
+       All styling uses existing :root tokens from style.css
+       ========================================================================== */
+    .builds-hero {
+      background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+      border-bottom: 1px solid var(--border-light);
+      padding: 3.5rem 0 2.5rem 0;
+    }
+
+    .builds-hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .builds-hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .builds-stat-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    @media (max-width: 500px) {
+      .builds-stat-pills {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stat-pill-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem 1rem;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-pill-val {
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary-color);
+      margin-bottom: 0.25rem;
+    }
+
+    .stat-pill-lbl {
+      font-size: 0.775rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Filter & Search Bar */
+    .showcase-toolbar {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-xl);
+      padding: 1.5rem;
+      margin-top: -2rem;
+      position: relative;
+      z-index: 10;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .toolbar-top-row {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    @media (max-width: 768px) {
+      .toolbar-top-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .search-input-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input-box svg {
+      position: absolute;
+      left: 1rem;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-box-field {
+      width: 100%;
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 1rem 0.75rem 2.75rem;
+      font-size: 0.925rem;
+      color: var(--text-primary);
+      transition: all var(--transition-fast);
+    }
+
+    .search-box-field:focus {
+      border-color: var(--primary-color);
+      background-color: var(--bg-surface);
+      box-shadow: 0 0 0 3px var(--primary-subtle);
+    }
+
+    .filter-select {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 1rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    /* Category Filter Tabs */
+    .category-pills-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .cat-pill-btn {
+      padding: 0.45rem 1rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border-radius: var(--radius-full);
+      background-color: var(--bg-secondary);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-light);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .cat-pill-btn:hover {
+      background-color: var(--border-light);
+      color: var(--text-primary);
+    }
+
+    .cat-pill-btn.active {
+      background-color: var(--primary-color);
+      color: var(--text-white);
+      border-color: var(--primary-color);
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+    }
+
+    /* Active Filters Display */
+    .active-filters-bar {
+      display: none;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      padding-top: 0.75rem;
+      border-top: 1px dashed var(--border-light);
+      font-size: 0.8rem;
+    }
+
+    .active-filters-bar.is-visible {
+      display: flex;
+    }
+
+    .active-filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background-color: var(--primary-subtle);
+      color: var(--primary-color);
+      padding: 0.2rem 0.6rem;
+      border-radius: var(--radius-full);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Builds Showcase Grid */
+    .builds-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 2.5rem;
+    }
+
+    @media (max-width: 1080px) {
+      .builds-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 680px) {
+      .builds-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Build Card */
+    .build-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: all var(--transition-normal);
+      position: relative;
+    }
+
+    .build-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--primary-border);
+    }
+
+    .build-thumb-wrapper {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background-color: var(--bg-secondary);
+      overflow: hidden;
+    }
+
+    .build-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .build-card:hover .build-img {
+      transform: scale(1.04);
+    }
+
+    .build-badge-tag {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      font-size: 0.725rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.3rem 0.75rem;
+      border-radius: var(--radius-full);
+      backdrop-filter: blur(8px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .badge-tag-flagship {
+      background-color: rgba(37, 99, 235, 0.9);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .badge-tag-esports {
+      background-color: rgba(16, 185, 129, 0.9);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .badge-tag-workstation {
+      background-color: rgba(109, 40, 217, 0.9);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .badge-tag-budget {
+      background-color: rgba(245, 158, 11, 0.9);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    /* Like / Upvote Button */
+    .btn-upvote {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background-color: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-full);
+      padding: 0.35rem 0.75rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      cursor: pointer;
+      box-shadow: var(--shadow-xs);
+      transition: all var(--transition-fast);
+    }
+
+    .btn-upvote:hover {
+      background-color: #FFFFFF;
+      transform: scale(1.05);
+    }
+
+    .btn-upvote.has-upvoted {
+      color: #E11D48;
+      background-color: #FFF1F2;
+      border-color: #FECDD3;
+    }
+
+    .btn-upvote.has-upvoted svg {
+      fill: #E11D48;
+      stroke: #E11D48;
+    }
+
+    /* Card Body */
+    .build-body {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .build-builder-tag {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .build-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.35;
+      margin-bottom: 0.75rem;
+    }
+
+    .build-bench-pill {
+      background-color: var(--primary-subtle);
+      border: 1px solid var(--primary-border);
+      color: var(--primary-color);
+      border-radius: var(--radius-sm);
+      padding: 0.4rem 0.65rem;
+      font-size: 0.775rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .build-specs-table {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .build-spec-row {
+      display: grid;
+      grid-template-columns: 50px 1fr;
+      gap: 0.5rem;
+    }
+
+    .spec-key {
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-size: 0.7rem;
+    }
+
+    .spec-val {
+      font-weight: 500;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .build-emi-badge {
+      font-size: 0.725rem;
+      color: var(--color-success);
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .build-footer {
+      margin-top: auto;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .build-price-box {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .build-price-lbl {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .build-price-val {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .build-action-btns {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    /* Compare Floating Bar */
+    .compare-floating-pill {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background-color: var(--text-primary);
+      color: #FFFFFF;
+      padding: 0.85rem 1.5rem;
+      border-radius: var(--radius-full);
+      box-shadow: var(--shadow-xl);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      animation: floatUp 250ms ease;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .compare-floating-pill.is-active {
+      display: flex;
+    }
+
+    /* Empty State */
+    .empty-showcase {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 4.5rem 1.5rem;
+      background-color: var(--bg-surface);
+      border: 1px dashed var(--border-medium);
+      border-radius: var(--radius-xl);
+      margin: 1.5rem 0;
+    }
+
+    .empty-icon-circle {
+      width: 60px;
+      height: 60px;
+      border-radius: var(--radius-full);
+      background-color: var(--primary-subtle);
+      color: var(--primary-color);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+
+    /* Quick Specs Modal & Compare Modal */
+    .specs-modal-overlay, .compare-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .specs-modal-overlay.is-open, .compare-modal-overlay.is-open {
+      display: flex;
+    }
+
+    .specs-modal, .compare-modal {
+      background-color: var(--bg-surface);
+      border-radius: var(--radius-xl);
+      width: 100%;
+      max-width: 720px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-xl);
+      border: 1px solid var(--border-light);
+      animation: modalFadeIn 200ms ease;
+    }
+
+    .compare-modal {
+      max-width: 900px;
+    }
+
+    .specs-modal-header, .compare-modal-header {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .specs-modal-body, .compare-modal-body {
+      padding: 1.5rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .modal-specs-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .modal-spec-item {
+      display: grid;
+      grid-template-columns: 120px 1fr auto;
+      gap: 1rem;
+      align-items: center;
+      padding: 0.65rem 0.85rem;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 500px) {
+      .modal-spec-item {
+        grid-template-columns: 1fr;
+        gap: 0.25rem;
+      }
+    }
+
+    /* Compare Table */
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+
+    .compare-table th, .compare-table td {
+      border: 1px solid var(--border-light);
+      padding: 0.75rem 1rem;
+      text-align: left;
+    }
+
+    .compare-table th {
+      background-color: var(--bg-secondary);
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= ANNOUNCEMENT BAR ================= -->
+  <aside class="announcement-bar" role="region" aria-label="Announcement">
+    <div class="container">
+      <div class="announcement-text">
+        <span class="announcement-badge">RIG SHOWCASE</span>
+        <span id="announcement-dynamic-text">Free express shipping on PC builds over PKR 25,000 • 2-Year Official Brand Warranty</span>
+      </div>
+      <div class="announcement-contact">
+        <span>Helpline: <a href="tel:+924235789911" class="dynamic-phone-link">+92 (0) 42 3578 9911</a></span>
+        <span>•</span>
+        <a href="contact.html">Store Locator</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ================= STICKY NAVBAR ================= -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar" aria-label="Main Navigation">
+        
+        <a href="../index.html" class="brand-logo-link" aria-label="TechVault Home">
+          <img src="../assets/images/logo.png" alt="TechVault Logo" class="brand-logo-image" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';">
+          <div class="brand-text-fallback">
+            <span class="brand-title"><span>Tech</span>Vault</span>
+            <span class="brand-sub">Gaming Gear & PC Parts</span>
+          </div>
+        </a>
+
+        <ul class="nav-menu">
+          <li class="nav-item">
+            <a href="../index.html" class="nav-link">Home</a>
+          </li>
+          <li class="nav-item has-dropdown">
+            <a href="gpus.html" class="nav-link">
+              Shop Hardware
+              <svg class="dropdown-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+            </a>
+            <div class="dropdown-menu">
+              <a href="gpus.html" class="dropdown-item">Graphics Cards (GPUs)</a>
+              <a href="processors.html" class="dropdown-item">Processors (CPUs)</a>
+              <a href="peripherals.html" class="dropdown-item">Keyboards & Mice</a>
+              <a href="monitors.html" class="dropdown-item">Gaming Monitors</a>
+              <a href="pc-builder.html" class="dropdown-item" style="color: var(--primary-color); font-weight: 600;">Custom PC Builder</a>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a href="builds.html" class="nav-link active">Completed Builds</a>
+          </li>
+          <li class="nav-item">
+            <a href="guide.html" class="nav-link">Tech Guides</a>
+          </li>
+          <li class="nav-item">
+            <a href="about.html" class="nav-link">About Us</a>
+          </li>
+          <li class="nav-item">
+            <a href="contact.html" class="nav-link">Contact & Support</a>
+          </li>
+        </ul>
+
+        <div class="nav-actions">
+          <button type="button" class="nav-action-btn search-trigger-btn" aria-label="Search">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </button>
+          <a href="contact.html" class="nav-action-btn" aria-label="Account">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </a>
+          <button type="button" class="nav-action-btn cart-btn cart-trigger-btn" aria-label="Cart">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+            <span class="cart-count-badge" style="display: none;">0</span>
+          </button>
+          <button type="button" class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+          </button>
+        </div>
+
+      </nav>
+    </div>
+  </header>
+
+  <!-- ================= SLIDE-OVER CART DRAWER ================= -->
+  <div class="cart-drawer-overlay" id="cart-drawer-overlay">
+    <div class="cart-drawer">
+      <div class="cart-drawer-header">
+        <h3 class="cart-drawer-title">Your Hardware Cart</h3>
+        <button type="button" class="cart-drawer-close" id="cart-drawer-close">✕</button>
+      </div>
+      <div class="cart-shipping-meter">
+        <div class="shipping-meter-text" id="shipping-meter-status">Add PKR 25,000 for Free Express Delivery!</div>
+        <div class="shipping-progress-bg">
+          <div class="shipping-progress-fill" id="shipping-meter-bar"></div>
+        </div>
+      </div>
+      <div class="cart-drawer-body">
+        <div class="cart-empty-state" id="cart-drawer-empty">
+          <h4>Your cart is empty</h4>
+          <p>Explore our catalog to add gaming components.</p>
+          <a href="../index.html#featured-products" class="btn btn-primary btn-sm">Explore Gear</a>
+        </div>
+        <div id="cart-drawer-items"></div>
+      </div>
+      <div class="cart-drawer-footer" id="cart-drawer-footer" style="display: none;">
+        <div class="cart-subtotal-row">
+          <span>Subtotal</span>
+          <span class="cart-subtotal-amount" id="cart-drawer-subtotal">PKR 0</span>
+        </div>
+        <button type="button" class="btn btn-primary btn-block btn-lg" id="cart-drawer-checkout">Checkout</button>
+        <button type="button" class="btn btn-outline btn-block btn-sm" id="cart-drawer-clear" style="margin-top: 0.5rem;">Clear</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MOBILE DRAWER ================= -->
+  <div class="mobile-drawer-overlay" id="mobile-drawer-overlay">
+    <div class="mobile-drawer">
+      <div class="mobile-drawer-header">
+        <span class="brand-title"><span>Tech</span>Vault</span>
+        <button type="button" class="btn-icon" id="mobile-drawer-close">✕</button>
+      </div>
+      <div class="mobile-drawer-nav">
+        <a href="../index.html" class="mobile-nav-link">Home</a>
+        <a href="gpus.html" class="mobile-nav-link">Graphics Cards</a>
+        <a href="processors.html" class="mobile-nav-link">Processors</a>
+        <a href="peripherals.html" class="mobile-nav-link">Peripherals</a>
+        <a href="monitors.html" class="mobile-nav-link">Monitors</a>
+        <a href="pc-builder.html" class="mobile-nav-link" style="color: var(--primary-color);">PC Builder</a>
+        <a href="builds.html" class="mobile-nav-link">Completed Builds</a>
+        <a href="guide.html" class="mobile-nav-link">Tech Guides</a>
+        <a href="about.html" class="mobile-nav-link">About Us</a>
+        <a href="contact.html" class="mobile-nav-link">Contact & Support</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SEARCH MODAL ================= -->
+  <div class="search-modal-overlay" id="search-modal-overlay">
+    <div class="search-modal">
+      <div class="search-input-wrapper">
+        <input type="text" id="global-search-input" placeholder="Search hardware catalog...">
+        <button type="button" class="btn-icon" id="search-modal-close">✕</button>
+      </div>
+      <div class="search-results-container" id="search-modal-results"></div>
+    </div>
+  </div>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main id="page-content">
+
+    <!-- Hero Showcase Section -->
+    <section class="builds-hero">
+      <div class="container">
+        <div class="builds-hero-grid">
+          <div>
+            <span class="section-tag">Gallery & Battlestations</span>
+            <h1 class="hero-title" style="margin-bottom: 0.75rem;">Verified Completed Builds</h1>
+            <p class="section-subtitle">
+              Every system in this gallery has been precision assembled with millimeter cable channeling, flashed with stable BIOS profiles, and burned in for 24 continuous hours under combined AIDA64 & FurMark stress loops.
+            </p>
+          </div>
+          <div class="builds-stat-pills">
+            <div class="stat-pill-card">
+              <div class="stat-pill-val">48+</div>
+              <div class="stat-pill-lbl">Verified Rigs</div>
+            </div>
+            <div class="stat-pill-card">
+              <div class="stat-pill-val">24-Hr</div>
+              <div class="stat-pill-lbl">Thermal Tested</div>
+            </div>
+            <div class="stat-pill-card">
+              <div class="stat-pill-val">3-Year</div>
+              <div class="stat-pill-lbl">Hub Warranty</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Toolbar & Filter Area -->
+    <section class="section" style="padding-top: 0; padding-bottom: 5rem;">
+      <div class="container">
+        
+        <div class="showcase-toolbar">
+          <div class="toolbar-top-row">
+            <div class="search-input-box">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="text" id="builds-search-input" class="search-box-field" placeholder="Search by build title, CPU, GPU, builder, or game FPS...">
+            </div>
+            <select id="budget-filter-select" class="filter-select" aria-label="Filter by Budget">
+              <option value="all">All Budget Tiers</option>
+              <option value="budget">Under PKR 250,000 (Value)</option>
+              <option value="mid">PKR 250,000 - PKR 500,000 (Mid-Range)</option>
+              <option value="flagship">Above PKR 500,000 (Enthusiast)</option>
+            </select>
+            <select id="sort-filter-select" class="filter-select" aria-label="Sort Builds">
+              <option value="popular">Most Upvoted ❤️</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="newest">Latest Assembly</option>
+            </select>
+          </div>
+
+          <div class="category-pills-row" id="category-pills-row">
+            <button type="button" class="cat-pill-btn active" data-cat="all">All Battlestations</button>
+            <button type="button" class="cat-pill-btn" data-cat="4k-gaming">4K Ultra Gaming</button>
+            <button type="button" class="cat-pill-btn" data-cat="esports">Esports High-FPS</button>
+            <button type="button" class="cat-pill-btn" data-cat="workstation">AI & Workstation</button>
+            <button type="button" class="cat-pill-btn" data-cat="liquid">Custom Liquid Loop</button>
+            <button type="button" class="cat-pill-btn" data-cat="budget">Value Sweetspot</button>
+          </div>
+
+          <!-- Active Filter Tags Bar -->
+          <div class="active-filters-bar" id="active-filters-bar">
+            <!-- Dynamically populated tags with ✕ to remove -->
+          </div>
+        </div>
+
+        <!-- Dynamic Results Counter & Compare Trigger -->
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 2rem; flex-wrap: wrap; gap: 1rem;">
+          <div id="results-count-text" style="font-size: 0.875rem; color: var(--text-muted); font-weight: 600;">
+            Showing 6 verified setups
+          </div>
+          <div style="display: flex; gap: 0.5rem; align-items: center;">
+            <a href="pc-builder.html" class="btn btn-outline btn-sm">
+              🛠️ Launch Empty PC Builder
+            </a>
+          </div>
+        </div>
+
+        <!-- Showcase Grid -->
+        <div class="builds-grid" id="builds-grid">
+          <!-- Dynamically populated build cards -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Compare Floating Button -->
+    <div class="compare-floating-pill" id="compare-floating-pill">
+      <span>Compare Selected (<span id="compare-count">0</span>/2)</span>
+      <button type="button" class="btn btn-primary btn-sm" id="btn-open-compare-modal">
+        View Comparison →
+      </button>
+    </div>
+
+  </main>
+
+  <!-- ================= QUICK SPECS BREAKDOWN MODAL ================= -->
+  <div class="specs-modal-overlay" id="specs-modal-overlay">
+    <div class="specs-modal" role="dialog" aria-modal="true" aria-labelledby="specs-modal-title">
+      <div class="specs-modal-header">
+        <h3 class="picker-modal-title" id="specs-modal-title">Rig Specifications</h3>
+        <button type="button" class="btn-icon" id="specs-modal-close" aria-label="Close modal">✕</button>
+      </div>
+      <div class="specs-modal-body" id="specs-modal-content">
+        <!-- Injected component breakdown -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= COMPARE RIGS MODAL ================= -->
+  <div class="compare-modal-overlay" id="compare-modal-overlay">
+    <div class="compare-modal" role="dialog" aria-modal="true" aria-labelledby="compare-modal-title">
+      <div class="compare-modal-header">
+        <h3 class="picker-modal-title" id="compare-modal-title">Side-by-Side Battlestation Comparison</h3>
+        <button type="button" class="btn-icon" id="compare-modal-close" aria-label="Close modal">✕</button>
+      </div>
+      <div class="compare-modal-body" id="compare-modal-content">
+        <!-- Injected comparison table -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SHARED FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="../index.html" class="footer-brand-logo" aria-label="TechVault Home">
+            <img src="../assets/images/logo-light.png" alt="TechVault Logo" class="footer-logo-image" onerror="this.src='../assets/images/logo.png'; this.style.filter='brightness(0) invert(1)';">
+            <span class="brand-title footer-brand-fallback" style="color: #FFFFFF;"><span>Tech</span>Vault</span>
+          </a>
+          <p>Verified gaming hardware, custom rigs, and tournament peripherals with nationwide official warranty.</p>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Shop Hardware</h4>
+          <ul class="footer-links">
+            <li><a href="gpus.html" class="footer-link">Graphics Cards (GPUs)</a></li>
+            <li><a href="processors.html" class="footer-link">Processors (CPUs)</a></li>
+            <li><a href="peripherals.html" class="footer-link">Keyboards & Mice</a></li>
+            <li><a href="pc-builder.html" class="footer-link">Custom PC Builder</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Customer Support</h4>
+          <ul class="footer-links">
+            <li><a href="contact.html" class="footer-link">Warranty Lookup Tool</a></li>
+            <li><a href="contact.html" class="footer-link">Support & RMA Desk</a></li>
+            <li><a href="contact.html#faqs" class="footer-link">Hardware FAQs</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Academic Showcase</h4>
+          <p style="font-size: 0.85rem; color: #94A3B8;">Built by TechVault Team for University Web Development Coursework.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="container" style="padding: 0;">
+          <div class="footer-credit">© 2026 TechVault Pakistan. Academic Showcase.</div>
+          <div class="footer-disclosure">* Product visuals curated for university coursework purposes.</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toast-container"></div>
+  <script src="../js/data.js"></script>
+  <script src="../js/main.js"></script>
+
+  <!-- ================= PAGE-SPECIFIC INTERACTIVE SCRIPT ================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      // 1. DATASET OF COMPLETED BUILDS (Uses real PRODUCTS & complementary parts)
+      const COMPLETED_BUILDS = [
+        {
+          id: 'build-01',
+          title: 'The Apex Horizon RTX 4080S Battlestation',
+          category: '4k-gaming',
+          tier: 'flagship',
+          badgeText: 'Tier 1 Flagship',
+          badgeClass: 'badge-tag-flagship',
+          builder: 'Hamza Tariq (Lead Systems Architect, Islamabad Flagship)',
+          image: 'https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=900&q=80',
+          benchmark: '⚡ Cyberpunk 2077 4K Ultra: 104 FPS • TimeSpy: 26,480',
+          baseLikes: 247,
+          emi: 'From PKR 34,500/mo (0% Markup via Bank Alfalah / Meezan)',
+          parts: {
+            cpu: { id: 2, name: 'AMD Ryzen 7 7800X3D Processor', brand: 'AMD', price: 114500, socket: 'AM5', tdp: 120, specs: ['8 Cores / 16 Threads', '96MB 3D V-Cache'], image: 'https://images.unsplash.com/photo-1555680202-c86f0e12f086?auto=format&fit=crop&w=800&q=80' },
+            motherboard: { id: 201, name: 'ASUS ROG Strix X670E-E Gaming WiFi', brand: 'ASUS ROG', price: 145000, socket: 'AM5', ramType: 'DDR5', tdp: 35, specs: ['PCIe 5.0 x16', 'WiFi 6E'], image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80' },
+            gpu: { id: 1, name: 'NVIDIA RTX 4080 Super 16GB OC Edition', brand: 'ASUS ROG Strix', price: 289999, tdp: 320, specs: ['16GB GDDR6X', 'DLSS 3.5'], image: 'https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=800&q=80' },
+            ram: { id: 401, name: 'Corsair Dominator Titanium 32GB DDR5-6000', brand: 'Corsair', price: 46500, ramType: 'DDR5', tdp: 15, specs: ['32GB Dual Channel', 'CL30 EXPO'], image: 'https://images.unsplash.com/photo-1562976540-1502c2145186?auto=format&fit=crop&w=800&q=80' },
+            storage: { id: 5, name: 'Samsung 990 PRO 2TB PCIe 4.0 NVMe SSD', brand: 'Samsung', price: 48900, tdp: 10, specs: ['7,450 MB/s Read', '2TB TLC'], image: 'https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=800&q=80' },
+            cooler: { id: 7, name: 'NZXT Kraken Elite 360 RGB AIO Cooler', brand: 'NZXT', price: 64500, tdp: 25, specs: ['360mm Rad', '2.36" LCD Screen'], image: 'https://images.unsplash.com/photo-1587202372634-32705e3bf49c?auto=format&fit=crop&w=800&q=80' },
+            psu: { id: 8, name: 'Corsair RM850x Shift 80+ Gold Modular PSU', brand: 'Corsair', price: 41500, wattage: 850, specs: ['850W ATX 3.0', '10-Yr Warranty'], image: 'https://images.unsplash.com/photo-1544652478-6653e09f18a2?auto=format&fit=crop&w=800&q=80' },
+            case: { id: 701, name: 'Lian Li O11 Dynamic EVO RGB Dual-Chamber', brand: 'Lian Li', price: 47500, specs: ['Dual Tempered Glass', 'Reverse Mode'], image: 'https://images.unsplash.com/photo-1587202372634-32705e3bf49c?auto=format&fit=crop&w=800&q=80' }
+          }
+        },
+        {
+          id: 'build-02',
+          title: 'FrostByte Pure White 1440p Esports Rig',
+          category: 'esports',
+          tier: 'mid',
+          badgeText: 'Esports Certified',
+          badgeClass: 'badge-tag-esports',
+          builder: 'Zubair Ahmed (Thermal Specialist, Lahore Studio)',
+          image: 'https://images.unsplash.com/photo-1593640408182-31c70c8268f5?auto=format&fit=crop&w=900&q=80',
+          benchmark: '⚡ Valorant 1440p: 580+ FPS • CS2: 440 FPS • AIDA64: 64°C',
+          baseLikes: 189,
+          emi: 'From PKR 19,500/mo (0% Markup via Bank Alfalah / Meezan)',
+          parts: {
+            cpu: { id: 2, name: 'AMD Ryzen 7 7800X3D Processor', brand: 'AMD', price: 114500, socket: 'AM5', tdp: 120, specs: ['8 Cores / 16 Threads', '96MB 3D V-Cache'], image: 'https://images.unsplash.com/photo-1555680202-c86f0e12f086?auto=format&fit=crop&w=800&q=80' },
+            motherboard: { id: 202, name: 'MSI MAG B650 Tomahawk WiFi Motherboard', brand: 'MSI', price: 68000, socket: 'AM5', ramType: 'DDR5', tdp: 25, specs: ['AM5 Socket', 'DDR5 Boost'], image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80' },
+            gpu: { id: 302, name: 'ASUS TUF Gaming GeForce RTX 4070 Ti Super 16GB', brand: 'ASUS', price: 235000, tdp: 285, specs: ['16GB GDDR6X', 'Triple Axial Fans'], image: 'https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=800&q=80' },
+            ram: { id: 403, name: 'Kingston Fury Beast 32GB (2x16GB) DDR5-5600', brand: 'Kingston', price: 34500, ramType: 'DDR5', tdp: 12, specs: ['DDR5-5600', 'Plug N Play'], image: 'https://images.unsplash.com/photo-1562976540-1502c2145186?auto=format&fit=crop&w=800&q=80' },
+            storage: { id: 501, name: 'Kingston KC3000 1TB PCIe 4.0 NVMe SSD', brand: 'Kingston', price: 26500, tdp: 8, specs: ['7,000 MB/s Read', 'Graphene Spreader'], image: 'https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=800&q=80' },
+            cooler: { id: 751, name: 'DeepCool AK620 Dual-Tower Air Cooler', brand: 'DeepCool', price: 18500, tdp: 10, specs: ['260W TDP', '6 Heatpipes'], image: 'https://images.unsplash.com/photo-1587202372634-32705e3bf49c?auto=format&fit=crop&w=800&q=80' },
+            psu: { id: 8, name: 'Corsair RM850x Shift 80+ Gold Modular PSU', brand: 'Corsair', price: 41500, wattage: 850, specs: ['850W ATX 3.0', '10-Yr Warranty'], image: 'https://images.unsplash.com/photo-1544652478-6653e09f18a2?auto=format&fit=crop&w=800&q=80' },
+            case: { id: 702, name: 'NZXT H9 Flow Dual-Chamber ATX Case', brand: 'NZXT', price: 44000, specs: ['Seamless Dual Glass', 'High Airflow Top'], image: 'https://images.unsplash.com/photo-1593640408182-31c70c8268f5?auto=format&fit=crop&w=800&q=80' }
+          }
+        },
+        {
+          id: 'build-03',
+          title: 'Vanguard AI Workstation & Deep Learning Titan',
+          category: 'workstation',
+          tier: 'flagship',
+          badgeText: 'Enterprise AI',
+          badgeClass: 'badge-tag-workstation',
+          builder: 'Bilal Farooq (Hardware Diagnostics, Karachi Hub)',
+          image: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=900&q=80',
+          benchmark: '⚡ LLaMA 3 70B Local Inference • Blender 4.0: 2.1s • 24GB VRAM',
+          baseLikes: 312,
+          emi: 'From PKR 46,000/mo (0% Markup via Bank Alfalah / Meezan)',
+          parts: {
+            cpu: { id: 102, name: 'Intel Core i9-14900K 24-Core Desktop Processor', brand: 'Intel', price: 172000, socket: 'LGA1700', tdp: 253, specs: ['24 Cores / 32 Threads', '6.0 GHz Turbo'], image: 'https://images.unsplash.com/photo-1555680202-c86f0e12f086?auto=format&fit=crop&w=800&q=80' },
+            motherboard: { id: 203, name: 'ASUS ROG Maximus Z790 Dark Hero Motherboard', brand: 'ASUS ROG', price: 185000, socket: 'LGA1700', ramType: 'DDR5', tdp: 40, specs: ['Thunderbolt 4', 'PCIe 5.0 Dual'], image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80' },
+            gpu: { id: 301, name: 'MSI GeForce RTX 4090 Suprim X 24GB Flagship', brand: 'MSI', price: 545000, tdp: 450, specs: ['24GB GDDR6X', 'Vapor Chamber'], image: 'https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=800&q=80' },
+            ram: { id: 402, name: 'G.Skill Trident Z5 RGB 64GB (2x32GB) DDR5-6400', brand: 'G.Skill', price: 74000, ramType: 'DDR5', tdp: 20, specs: ['64GB High Capacity', 'Intel XMP 3.0'], image: 'https://images.unsplash.com/photo-1562976540-1502c2145186?auto=format&fit=crop&w=800&q=80' },
+            storage: { id: 502, name: 'Crucial T700 2TB PCIe 5.0 Extreme Speed SSD', brand: 'Crucial', price: 79000, tdp: 14, specs: ['12,400 MB/s Read', 'Heatsink Included'], image: 'https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=800&q=80' },
+            cooler: { id: 7, name: 'NZXT Kraken Elite 360 RGB AIO Cooler', brand: 'NZXT', price: 64500, tdp: 25, specs: ['360mm Rad', 'LCD Screen'], image: 'https://images.unsplash.com/photo-1587202372634-32705e3bf49c?auto=format&fit=crop&w=800&q=80' },
+            psu: { id: 601, name: 'Seasonic Vertex GX-1000 1000W 80+ Gold PSU', brand: 'Seasonic', price: 62000, wattage: 1000, specs: ['1000W ATX 3.0', '12VHPWR Native'], image: 'https://images.unsplash.com/photo-1544652478-6653e09f18a2?auto=format&fit=crop&w=800&q=80' },
+            case: { id: 701, name: 'Lian Li O11 Dynamic EVO RGB Dual-Chamber', brand: 'Lian Li', price: 47500, specs: ['Triple 360mm Rad Support', 'Tempered Glass'], image: 'https://images.unsplash.com/photo-1587202372634-32705e3bf49c?auto=format&fit=crop&w=800&q=80' }
+          }
+        },
+        {
+          id: 'build-04',
+          title: 'CyberGhost Value Competitive Esports Rig',
+          category: 'budget',
+          tier: 'budget',
+          badgeText: 'Sub-250k Value',
+          badgeClass: 'badge-tag-budget',
+          builder: 'TechVault Assembly Lab (Hafeez Center Studio)',
+          image: 'https://images.unsplash.com/photo-1618384887929-16ec33fab9ef?auto=format&fit=crop&w=900&q=80',
+          benchmark: '⚡ Apex Legends 1440p: 185 FPS • Fortnite Comp: 320 FPS',
+          baseLikes: 145,
+          emi: 'From PKR 11,500/mo (0% Markup via Bank Alfalah / Meezan)',
+          parts: {
+            cpu: { id: 103, name: 'Intel Core i7-14700K 20-Core Processor', brand: 'Intel', price: 129000, socket: 'LGA1700', tdp: 253, specs: ['20 Cores / 28 Threads', '5.6 GHz Turbo'], image: 'https://images.unsplash.com/photo-1555680202-c86f0e12f086?auto=format&fit=crop&w=800&q=80' },
+            motherboard: { id: 204, name: 'Gigabyte Z790 AORUS Elite AX Motherboard', brand: 'Gigabyte', price: 82000, socket: 'LGA1700', ramType: 'DDR5', tdp: 30, specs: ['PCIe 5.0 Ready', '4x M.2 Connectors'], image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80' },
+            gpu: { id: 302, name: 'ASUS TUF Gaming GeForce RTX 4070 Ti Super 16GB', brand: 'ASUS', price: 235000, tdp: 285, specs: ['16GB GDDR6X', 'Dual BIOS'], image: 'https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=800&q=80' },
+            ram: { id: 403, name: 'Kingston Fury Beast 32GB (2x16GB) DDR5-5600', brand: 'Kingston', price: 34500, ramType: 'DDR5', tdp: 12, specs: ['32GB DDR5', 'On-die ECC'], image: 'https://images.unsplash.com/photo-1562976540-1502c2145186?auto=format&fit=crop&w=800&q=80' },
+            storage: { id: 501, name: 'Kingston KC3000 1TB PCIe 4.0 NVMe SSD', brand: 'Kingston', price: 26500, tdp: 8, specs: ['7,000 MB/s Read', 'Gen 4x4'], image: 'https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=800&q=80' },
+            cooler: { id: 751, name: 'DeepCool AK620 Dual-Tower Air Cooler', brand: 'DeepCool', price: 18500, tdp: 10, specs: ['Dual Tower', '6 Heatpipes'], image: 'https://images.unsplash.com/photo-1587202372634-32705e3bf49c?auto=format&fit=crop&w=800&q=80' },
+            psu: { id: 603, name: 'Cooler Master MWE 650W 80+ Bronze PSU', brand: 'Cooler Master', price: 18500, wattage: 650, specs: ['650W Continuous', 'HDB Silent Fan'], image: 'https://images.unsplash.com/photo-1544652478-6653e09f18a2?auto=format&fit=crop&w=800&q=80' },
+            case: { id: 703, name: 'Corsair 4000D Airflow Tempered Glass Mid-Tower', brand: 'Corsair', price: 29500, specs: ['High Airflow Mesh', 'RapidRoute Channels'], image: 'https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=800&q=80' }
+          }
+        },
+        {
+          id: 'build-05',
+          title: 'Obsidian Custom Hardline Hydro Rig',
+          category: 'liquid',
+          tier: 'flagship',
+          badgeText: 'Liquid Cooled',
+          badgeClass: 'badge-tag-workstation',
+          builder: 'Hamza Tariq (Custom Cleanroom, Beverly Centre)',
+          image: 'https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=900&q=80',
+          benchmark: '⚡ Max Load GPU Temp: 51°C • TimeSpy Extreme: 15,400',
+          baseLikes: 278,
+          emi: 'From PKR 43,000/mo (0% Markup via Bank Alfalah / Meezan)',
+          parts: {
+            cpu: { id: 101, name: 'AMD Ryzen 9 7950X3D High-End Processor', brand: 'AMD', price: 185000, socket: 'AM5', tdp: 162, specs: ['16 Cores / 32 Threads', '128MB Cache'], image: 'https://images.unsplash.com/photo-1555680202-c86f0e12f086?auto=format&fit=crop&w=800&q=80' },
+            motherboard: { id: 201, name: 'ASUS ROG Strix X670E-E Gaming WiFi', brand: 'ASUS ROG', price: 145000, socket: 'AM5', ramType: 'DDR5', tdp: 35, specs: ['PCIe 5.0 x16', 'WiFi 6E'], image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80' },
+            gpu: { id: 303, name: 'AMD Radeon RX 7900 XTX 24GB Sapphire Nitro+', brand: 'Sapphire', price: 295000, tdp: 355, specs: ['24GB GDDR6', 'RDNA 3 Vapor-X'], image: 'https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=800&q=80' },
+            ram: { id: 401, name: 'Corsair Dominator Titanium 32GB DDR5-6000', brand: 'Corsair', price: 46500, ramType: 'DDR5', tdp: 15, specs: ['DDR5-6000 CL30', 'DHX Thermal Tech'], image: 'https://images.unsplash.com/photo-1562976540-1502c2145186?auto=format&fit=crop&w=800&q=80' },
+            storage: { id: 5, name: 'Samsung 990 PRO 2TB PCIe 4.0 NVMe SSD', brand: 'Samsung', price: 48900, tdp: 10, specs: ['7,450 MB/s Read', '2TB TLC'], image: 'https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=800&q=80' },
+            cooler: { id: 7, name: 'NZXT Kraken Elite 360 RGB AIO Cooler', brand: 'NZXT', price: 64500, tdp: 25, specs: ['360mm Rad', 'LCD Display'], image: 'https://images.unsplash.com/photo-1587202372634-32705e3bf49c?auto=format&fit=crop&w=800&q=80' },
+            psu: { id: 601, name: 'Seasonic Vertex GX-1000 1000W 80+ Gold PSU', brand: 'Seasonic', price: 62000, wattage: 1000, specs: ['1000W ATX 3.0', 'Native 12VHPWR'], image: 'https://images.unsplash.com/photo-1544652478-6653e09f18a2?auto=format&fit=crop&w=800&q=80' },
+            case: { id: 701, name: 'Lian Li O11 Dynamic EVO RGB Dual-Chamber', brand: 'Lian Li', price: 47500, specs: ['Dual Tempered Glass', 'Reverse Mode'], image: 'https://images.unsplash.com/photo-1587202372634-32705e3bf49c?auto=format&fit=crop&w=800&q=80' }
+          }
+        },
+        {
+          id: 'build-06',
+          title: 'Spectre Stealth Blackout Battlestation',
+          category: 'esports',
+          tier: 'mid',
+          badgeText: 'Zero-RGB Stealth',
+          badgeClass: 'badge-tag-esports',
+          builder: 'Zubair Ahmed (Acoustic Lab, Hafeez Center)',
+          image: 'https://images.unsplash.com/photo-1587202372634-32705e3bf49c?auto=format&fit=crop&w=900&q=80',
+          benchmark: '⚡ Acoustic Noise: < 22 dBA @ 100% Load • 240Hz 1440p Pure',
+          baseLikes: 167,
+          emi: 'From PKR 22,000/mo (0% Markup via Bank Alfalah / Meezan)',
+          parts: {
+            cpu: { id: 2, name: 'AMD Ryzen 7 7800X3D Processor', brand: 'AMD', price: 114500, socket: 'AM5', tdp: 120, specs: ['8 Cores / 16 Threads', '96MB 3D V-Cache'], image: 'https://images.unsplash.com/photo-1555680202-c86f0e12f086?auto=format&fit=crop&w=800&q=80' },
+            motherboard: { id: 202, name: 'MSI MAG B650 Tomahawk WiFi Motherboard', brand: 'MSI', price: 68000, socket: 'AM5', ramType: 'DDR5', tdp: 25, specs: ['Extended Heatsinks', 'DDR5 Boost'], image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80' },
+            gpu: { id: 1, name: 'NVIDIA RTX 4080 Super 16GB OC Edition', brand: 'ASUS ROG Strix', price: 289999, tdp: 320, specs: ['16GB GDDR6X', 'Quiet BIOS Profile'], image: 'https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=800&q=80' },
+            ram: { id: 401, name: 'Corsair Dominator Titanium 32GB DDR5-6000', brand: 'Corsair', price: 46500, ramType: 'DDR5', tdp: 15, specs: ['32GB Low Profile', 'CL30'], image: 'https://images.unsplash.com/photo-1562976540-1502c2145186?auto=format&fit=crop&w=800&q=80' },
+            storage: { id: 5, name: 'Samsung 990 PRO 2TB PCIe 4.0 NVMe SSD', brand: 'Samsung', price: 48900, tdp: 10, specs: ['7,450 MB/s Read', '2TB TLC'], image: 'https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=800&q=80' },
+            cooler: { id: 751, name: 'DeepCool AK620 Dual-Tower Air Cooler', brand: 'DeepCool', price: 18500, tdp: 10, specs: ['Dual Tower', 'Low Decibel Fans'], image: 'https://images.unsplash.com/photo-1587202372634-32705e3bf49c?auto=format&fit=crop&w=800&q=80' },
+            psu: { id: 8, name: 'Corsair RM850x Shift 80+ Gold Modular PSU', brand: 'Corsair', price: 41500, wattage: 850, specs: ['850W ATX 3.0', 'Zero RPM Mode'], image: 'https://images.unsplash.com/photo-1544652478-6653e09f18a2?auto=format&fit=crop&w=800&q=80' },
+            case: { id: 703, name: 'Corsair 4000D Airflow Tempered Glass Mid-Tower', brand: 'Corsair', price: 29500, specs: ['Steel Front Panel', 'Dense Sound Damping'], image: 'https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=800&q=80' }
+          }
+        }
+      ];
+
+      // Calculate total price for each build
+      COMPLETED_BUILDS.forEach(b => {
+        b.totalPrice = Object.values(b.parts).reduce((sum, p) => sum + p.price, 0);
+      });
+
+      // 2. UPVOTE STATE MANAGEMENT (LOCALSTORAGE PERSISTED)
+      const UPVOTES_STORAGE_KEY = 'techvault_build_upvotes_v1';
+      let userUpvotedIds = [];
+
+      function initUpvotes() {
+        try {
+          const stored = localStorage.getItem(UPVOTES_STORAGE_KEY);
+          userUpvotedIds = stored ? JSON.parse(stored) : [];
+        } catch (e) {
+          console.warn('LocalStorage unavailable for upvotes', e);
+          userUpvotedIds = [];
+        }
+      }
+
+      function toggleUpvote(buildId) {
+        const build = COMPLETED_BUILDS.find(b => b.id === buildId);
+        if (!build) return;
+
+        const idx = userUpvotedIds.indexOf(buildId);
+        if (idx > -1) {
+          userUpvotedIds.splice(idx, 1);
+          showToast(`Unliked "${build.title}".`, 'info');
+        } else {
+          userUpvotedIds.push(buildId);
+          showToast(`Upvoted "${build.title}"! ❤️`, 'success');
+        }
+
+        try {
+          localStorage.setItem(UPVOTES_STORAGE_KEY, JSON.stringify(userUpvotedIds));
+        } catch (e) {
+          console.warn('Could not save upvotes to localStorage', e);
+        }
+
+        renderBuilds();
+      }
+
+      // 3. COMPARISON STATE
+      let selectedCompareIds = [];
+
+      function toggleCompare(buildId) {
+        const idx = selectedCompareIds.indexOf(buildId);
+        if (idx > -1) {
+          selectedCompareIds.splice(idx, 1);
+        } else {
+          if (selectedCompareIds.length >= 2) {
+            showToast('You can compare a maximum of 2 builds side-by-side.', 'warning');
+            return;
+          }
+          selectedCompareIds.push(buildId);
+        }
+
+        updateCompareFloatingPill();
+        renderBuilds();
+      }
+
+      function updateCompareFloatingPill() {
+        const pill = document.getElementById('compare-floating-pill');
+        const countEl = document.getElementById('compare-count');
+        if (!pill || !countEl) return;
+
+        countEl.textContent = selectedCompareIds.length;
+        if (selectedCompareIds.length > 0) {
+          pill.classList.add('is-active');
+        } else {
+          pill.classList.remove('is-active');
+        }
+      }
+
+      // 4. FILTERING & SEARCH STATE
+      const state = {
+        category: 'all',
+        budget: 'all',
+        sortBy: 'popular',
+        searchQuery: ''
+      };
+
+      // 5. INITIALIZATION
+      document.addEventListener('DOMContentLoaded', () => {
+        initUpvotes();
+        initControls();
+        renderBuilds();
+        initModals();
+        checkUrlHash();
+      });
+
+      function initControls() {
+        const searchInput = document.getElementById('builds-search-input');
+        const budgetSelect = document.getElementById('budget-filter-select');
+        const sortSelect = document.getElementById('sort-filter-select');
+        const catButtons = document.querySelectorAll('.cat-pill-btn');
+
+        if (searchInput) {
+          searchInput.addEventListener('input', (e) => {
+            state.searchQuery = e.target.value.trim().toLowerCase();
+            renderBuilds();
+          });
+        }
+
+        if (budgetSelect) {
+          budgetSelect.addEventListener('change', (e) => {
+            state.budget = e.target.value;
+            renderBuilds();
+          });
+        }
+
+        if (sortSelect) {
+          sortSelect.addEventListener('change', (e) => {
+            state.sortBy = e.target.value;
+            renderBuilds();
+          });
+        }
+
+        catButtons.forEach(btn => {
+          btn.addEventListener('click', () => {
+            catButtons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            state.category = btn.getAttribute('data-cat');
+            renderBuilds();
+          });
+        });
+      }
+
+      function updateActiveFiltersBar() {
+        const bar = document.getElementById('active-filters-bar');
+        if (!bar) return;
+
+        const chips = [];
+        if (state.category !== 'all') {
+          chips.push(`<span class="active-filter-chip" data-reset="category">Category: ${state.category} ✕</span>`);
+        }
+        if (state.budget !== 'all') {
+          chips.push(`<span class="active-filter-chip" data-reset="budget">Budget: ${state.budget} ✕</span>`);
+        }
+        if (state.searchQuery) {
+          chips.push(`<span class="active-filter-chip" data-reset="search">Search: "${state.searchQuery}" ✕</span>`);
+        }
+
+        if (chips.length > 0) {
+          bar.classList.add('is-visible');
+          bar.innerHTML = `<span>Active Filters:</span> ${chips.join('')} <span class="active-filter-chip" data-reset="all" style="background-color: var(--border-light); color: var(--text-primary);">Clear All</span>`;
+          
+          bar.querySelectorAll('.active-filter-chip').forEach(c => {
+            c.addEventListener('click', () => {
+              const resetType = c.getAttribute('data-reset');
+              if (resetType === 'category') {
+                state.category = 'all';
+                document.querySelectorAll('.cat-pill-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-cat') === 'all'));
+              } else if (resetType === 'budget') {
+                state.budget = 'all';
+                const el = document.getElementById('budget-filter-select');
+                if (el) el.value = 'all';
+              } else if (resetType === 'search') {
+                state.searchQuery = '';
+                const el = document.getElementById('builds-search-input');
+                if (el) el.value = '';
+              } else if (resetType === 'all') {
+                state.category = 'all';
+                state.budget = 'all';
+                state.searchQuery = '';
+                const sEl = document.getElementById('builds-search-input');
+                const bEl = document.getElementById('budget-filter-select');
+                if (sEl) sEl.value = '';
+                if (bEl) bEl.value = 'all';
+                document.querySelectorAll('.cat-pill-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-cat') === 'all'));
+              }
+              renderBuilds();
+            });
+          });
+        } else {
+          bar.classList.remove('is-visible');
+          bar.innerHTML = '';
+        }
+      }
+
+      // 6. RENDER SHOWCASE BUILDS
+      function renderBuilds() {
+        const container = document.getElementById('builds-grid');
+        const counterEl = document.getElementById('results-count-text');
+        if (!container) return;
+
+        updateActiveFiltersBar();
+
+        let filtered = COMPLETED_BUILDS.filter(b => {
+          // Category
+          if (state.category !== 'all' && b.category !== state.category) {
+            return false;
+          }
+          // Budget
+          if (state.budget === 'budget' && b.totalPrice > 250000) return false;
+          if (state.budget === 'mid' && (b.totalPrice <= 250000 || b.totalPrice > 500000)) return false;
+          if (state.budget === 'flagship' && b.totalPrice <= 500000) return false;
+          // Search query
+          if (state.searchQuery) {
+            const q = state.searchQuery;
+            const matchesTitle = b.title.toLowerCase().includes(q);
+            const matchesBuilder = b.builder.toLowerCase().includes(q);
+            const matchesBenchmark = b.benchmark.toLowerCase().includes(q);
+            const matchesCpu = b.parts.cpu?.name.toLowerCase().includes(q);
+            const matchesGpu = b.parts.gpu?.name.toLowerCase().includes(q);
+            if (!matchesTitle && !matchesBuilder && !matchesBenchmark && !matchesCpu && !matchesGpu) {
+              return false;
+            }
+          }
+          return true;
+        });
+
+        // Sorting
+        if (state.sortBy === 'popular') {
+          filtered.sort((a, b) => {
+            const aLikes = a.baseLikes + (userUpvotedIds.includes(a.id) ? 1 : 0);
+            const bLikes = b.baseLikes + (userUpvotedIds.includes(b.id) ? 1 : 0);
+            return bLikes - aLikes;
+          });
+        } else if (state.sortBy === 'price-asc') {
+          filtered.sort((a, b) => a.totalPrice - b.totalPrice);
+        } else if (state.sortBy === 'price-desc') {
+          filtered.sort((a, b) => b.totalPrice - a.totalPrice);
+        }
+
+        if (counterEl) {
+          counterEl.textContent = `Showing ${filtered.length} of ${COMPLETED_BUILDS.length} verified setups`;
+        }
+
+        if (filtered.length === 0) {
+          container.innerHTML = `
+            <div class="empty-showcase">
+              <div class="empty-icon-circle">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              </div>
+              <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.5rem;">No battlestations match your criteria</h3>
+              <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem; max-width: 440px; margin-left: auto; margin-right: auto;">
+                Try resetting your budget bracket, clearing search terms, or exploring all category options.
+              </p>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-reset-filters">
+                ↺ Reset All Filters
+              </button>
+            </div>
+          `;
+          const resetBtn = document.getElementById('btn-reset-filters');
+          if (resetBtn) {
+            resetBtn.addEventListener('click', () => {
+              state.category = 'all';
+              state.budget = 'all';
+              state.searchQuery = '';
+              const searchInput = document.getElementById('builds-search-input');
+              const budgetSelect = document.getElementById('budget-filter-select');
+              if (searchInput) searchInput.value = '';
+              if (budgetSelect) budgetSelect.value = 'all';
+              document.querySelectorAll('.cat-pill-btn').forEach(b => {
+                b.classList.toggle('active', b.getAttribute('data-cat') === 'all');
+              });
+              renderBuilds();
+            });
+          }
+          return;
+        }
+
+        container.innerHTML = filtered.map(b => {
+          const hasUpvoted = userUpvotedIds.includes(b.id);
+          const currentLikes = b.baseLikes + (hasUpvoted ? 1 : 0);
+          const isComparing = selectedCompareIds.includes(b.id);
+
+          return `
+            <article class="build-card" id="${b.id}" data-build-id="${b.id}">
+              <div class="build-thumb-wrapper">
+                <img src="${b.image}" alt="${escapeHtml(b.title)}" class="build-img" loading="lazy">
+                <span class="build-badge-tag ${b.badgeClass}">${b.badgeText}</span>
+                <button type="button" class="btn-upvote ${hasUpvoted ? 'has-upvoted' : ''}" data-build-id="${b.id}" aria-label="Upvote this build">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                  <span>${currentLikes}</span>
+                </button>
+              </div>
+
+              <div class="build-body">
+                <div class="build-builder-tag">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                  ${escapeHtml(b.builder)}
+                </div>
+                <h3 class="build-title">${escapeHtml(b.title)}</h3>
+                <div class="build-bench-pill">
+                  ${b.benchmark}
+                </div>
+
+                <div class="build-specs-table">
+                  <div class="build-spec-row">
+                    <span class="spec-key">CPU</span>
+                    <span class="spec-val">${escapeHtml(b.parts.cpu?.name || 'N/A')}</span>
+                  </div>
+                  <div class="build-spec-row">
+                    <span class="spec-key">GPU</span>
+                    <span class="spec-val">${escapeHtml(b.parts.gpu?.name || 'N/A')}</span>
+                  </div>
+                  <div class="build-spec-row">
+                    <span class="spec-key">RAM</span>
+                    <span class="spec-val">${escapeHtml(b.parts.ram?.name || 'N/A')}</span>
+                  </div>
+                  <div class="build-spec-row">
+                    <span class="spec-key">SSD</span>
+                    <span class="spec-val">${escapeHtml(b.parts.storage?.name || 'N/A')}</span>
+                  </div>
+                </div>
+
+                <div class="build-emi-badge">
+                  💳 ${b.emi}
+                </div>
+
+                <div class="build-footer">
+                  <div class="build-price-box">
+                    <span class="build-price-lbl">Complete Rig Price</span>
+                    <span class="build-price-val">${formatCurrency(b.totalPrice)}</span>
+                  </div>
+                  <div class="build-action-btns">
+                    <button type="button" class="btn ${isComparing ? 'btn-primary' : 'btn-secondary'} btn-sm btn-compare-build" data-build-id="${b.id}" title="Compare this build">
+                      ${isComparing ? '✓ Comparing' : 'Compare'}
+                    </button>
+                    <button type="button" class="btn btn-secondary btn-sm btn-quick-specs" data-build-id="${b.id}" title="View component breakdown">
+                      Specs
+                    </button>
+                    <button type="button" class="btn btn-primary btn-sm btn-clone-build" data-build-id="${b.id}" title="Clone build into PC Builder">
+                      Clone
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        // Attach Card Listeners
+        container.querySelectorAll('.btn-upvote').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleUpvote(btn.getAttribute('data-build-id'));
+          });
+        });
+
+        container.querySelectorAll('.btn-compare-build').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleCompare(btn.getAttribute('data-build-id'));
+          });
+        });
+
+        container.querySelectorAll('.btn-clone-build').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            cloneBuild(btn.getAttribute('data-build-id'));
+          });
+        });
+
+        container.querySelectorAll('.btn-quick-specs').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openSpecsModal(btn.getAttribute('data-build-id'));
+          });
+        });
+      }
+
+      // 7. CLONE BUILD (LOAD INTO LOCALSTORAGE FOR PC BUILDER & CART OPTION)
+      function cloneBuild(buildId) {
+        const build = COMPLETED_BUILDS.find(b => b.id === buildId);
+        if (!build) return;
+
+        // Save into PC Builder's local storage key
+        try {
+          localStorage.setItem('techvault_pc_builder_rig_v1', JSON.stringify(build.parts));
+          showToast(`Cloned "${build.title}"! Redirecting to Custom PC Builder...`, 'success');
+          setTimeout(() => {
+            window.location.href = 'pc-builder.html';
+          }, 900);
+        } catch (e) {
+          console.warn('Could not store cloned build', e);
+          showToast('Cloned build parts! Visit the PC Builder to customize.', 'info');
+        }
+      }
+
+      // 8. QUICK SPECS MODAL
+      function openSpecsModal(buildId) {
+        const build = COMPLETED_BUILDS.find(b => b.id === buildId);
+        if (!build) return;
+
+        const modal = document.getElementById('specs-modal-overlay');
+        const titleEl = document.getElementById('specs-modal-title');
+        const contentEl = document.getElementById('specs-modal-content');
+
+        if (titleEl) titleEl.textContent = build.title;
+        if (contentEl) {
+          contentEl.innerHTML = `
+            <div style="display: flex; gap: 1rem; align-items: center; padding-bottom: 1rem; border-bottom: 1px solid var(--border-light); flex-wrap: wrap;">
+              <img src="${build.image}" alt="${escapeHtml(build.title)}" style="width: 100px; height: 75px; object-fit: cover; border-radius: var(--radius-md);">
+              <div>
+                <div style="font-size: 0.8rem; color: var(--text-muted);">${escapeHtml(build.builder)}</div>
+                <div style="font-family: var(--font-heading); font-size: 1.35rem; font-weight: 800; color: var(--primary-color);">
+                  ${formatCurrency(build.totalPrice)}
+                </div>
+                <div style="font-size: 0.8rem; color: var(--color-success); font-weight: 600;">✓ 24-Hour Stress Test & Thermal Certified</div>
+              </div>
+            </div>
+
+            <div>
+              <h4 style="font-size: 0.95rem; margin-bottom: 0.75rem;">Component Breakdown</h4>
+              <div class="modal-specs-list">
+                ${Object.entries(build.parts).map(([slotKey, part]) => `
+                  <div class="modal-spec-item">
+                    <strong style="text-transform: uppercase; font-size: 0.75rem; color: var(--text-muted);">${slotKey}</strong>
+                    <span>${escapeHtml(part.name)}</span>
+                    <span style="font-weight: 700; color: var(--text-primary);">${formatCurrency(part.price)}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 0.75rem; padding-top: 1rem; border-top: 1px solid var(--border-light); justify-content: flex-end; flex-wrap: wrap;">
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-modal-add-cart">
+                🛒 Add All to Cart
+              </button>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-modal-clone">
+                🛠️ Clone to PC Builder
+              </button>
+            </div>
+          `;
+
+          // Modal internal buttons
+          document.getElementById('btn-modal-clone')?.addEventListener('click', () => {
+            cloneBuild(build.id);
+          });
+
+          document.getElementById('btn-modal-add-cart')?.addEventListener('click', () => {
+            const partsList = Object.values(build.parts);
+            partsList.forEach((part, idx) => {
+              const isLast = (idx === partsList.length - 1);
+              if (typeof window.addToCart === 'function') {
+                window.addToCart(part.id, 1, { silent: !isLast });
+              }
+            });
+            closeSpecsModal();
+            showToast(`Added all ${partsList.length} components of "${build.title}" to cart!`, 'success');
+          });
+        }
+
+        if (modal) {
+          modal.classList.add('is-open');
+          document.body.style.overflow = 'hidden';
+        }
+      }
+
+      function closeSpecsModal() {
+        const modal = document.getElementById('specs-modal-overlay');
+        if (modal) {
+          modal.classList.remove('is-open');
+          document.body.style.overflow = '';
+        }
+      }
+
+      // 9. COMPARE BUILDS MODAL
+      function openCompareModal() {
+        if (selectedCompareIds.length < 2) {
+          showToast('Select 2 builds using the "Compare" button on each card.', 'info');
+          return;
+        }
+
+        const build1 = COMPLETED_BUILDS.find(b => b.id === selectedCompareIds[0]);
+        const build2 = COMPLETED_BUILDS.find(b => b.id === selectedCompareIds[1]);
+        if (!build1 || !build2) return;
+
+        const modal = document.getElementById('compare-modal-overlay');
+        const contentEl = document.getElementById('compare-modal-content');
+
+        if (contentEl) {
+          contentEl.innerHTML = `
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th style="width: 25%;">Feature / Spec</th>
+                  <th style="width: 37.5%;">${escapeHtml(build1.title)}</th>
+                  <th style="width: 37.5%;">${escapeHtml(build2.title)}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Total Price</strong></td>
+                  <td style="font-family: var(--font-heading); font-size: 1.15rem; font-weight: 800; color: var(--primary-color);">${formatCurrency(build1.totalPrice)}</td>
+                  <td style="font-family: var(--font-heading); font-size: 1.15rem; font-weight: 800; color: var(--primary-color);">${formatCurrency(build2.totalPrice)}</td>
+                </tr>
+                <tr>
+                  <td><strong>Processor (CPU)</strong></td>
+                  <td>${escapeHtml(build1.parts.cpu?.name)}</td>
+                  <td>${escapeHtml(build2.parts.cpu?.name)}</td>
+                </tr>
+                <tr>
+                  <td><strong>Graphics Card (GPU)</strong></td>
+                  <td>${escapeHtml(build1.parts.gpu?.name)}</td>
+                  <td>${escapeHtml(build2.parts.gpu?.name)}</td>
+                </tr>
+                <tr>
+                  <td><strong>Memory (RAM)</strong></td>
+                  <td>${escapeHtml(build1.parts.ram?.name)}</td>
+                  <td>${escapeHtml(build2.parts.ram?.name)}</td>
+                </tr>
+                <tr>
+                  <td><strong>Primary SSD</strong></td>
+                  <td>${escapeHtml(build1.parts.storage?.name)}</td>
+                  <td>${escapeHtml(build2.parts.storage?.name)}</td>
+                </tr>
+                <tr>
+                  <td><strong>Power Supply</strong></td>
+                  <td>${escapeHtml(build1.parts.psu?.name)}</td>
+                  <td>${escapeHtml(build2.parts.psu?.name)}</td>
+                </tr>
+                <tr>
+                  <td><strong>Verified Telemetry</strong></td>
+                  <td>${build1.benchmark}</td>
+                  <td>${build2.benchmark}</td>
+                </tr>
+                <tr>
+                  <td><strong>Action</strong></td>
+                  <td>
+                    <button type="button" class="btn btn-primary btn-sm btn-block btn-clone-cmp" data-id="${build1.id}">
+                      Clone Rig 1
+                    </button>
+                  </td>
+                  <td>
+                    <button type="button" class="btn btn-primary btn-sm btn-block btn-clone-cmp" data-id="${build2.id}">
+                      Clone Rig 2
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          `;
+
+          contentEl.querySelectorAll('.btn-clone-cmp').forEach(btn => {
+            btn.addEventListener('click', () => {
+              cloneBuild(btn.getAttribute('data-id'));
+            });
+          });
+        }
+
+        if (modal) {
+          modal.classList.add('is-open');
+          document.body.style.overflow = 'hidden';
+        }
+      }
+
+      function closeCompareModal() {
+        const modal = document.getElementById('compare-modal-overlay');
+        if (modal) {
+          modal.classList.remove('is-open');
+          document.body.style.overflow = '';
+        }
+      }
+
+      function initModals() {
+        const specsModal = document.getElementById('specs-modal-overlay');
+        const specsClose = document.getElementById('specs-modal-close');
+        const compareModal = document.getElementById('compare-modal-overlay');
+        const compareClose = document.getElementById('compare-modal-close');
+        const openCompareBtn = document.getElementById('btn-open-compare-modal');
+
+        if (specsClose) specsClose.addEventListener('click', closeSpecsModal);
+        if (specsModal) {
+          specsModal.addEventListener('click', (e) => {
+            if (e.target === specsModal) closeSpecsModal();
+          });
+        }
+
+        if (compareClose) compareClose.addEventListener('click', closeCompareModal);
+        if (compareModal) {
+          compareModal.addEventListener('click', (e) => {
+            if (e.target === compareModal) closeCompareModal();
+          });
+        }
+
+        if (openCompareBtn) openCompareBtn.addEventListener('click', openCompareModal);
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            closeSpecsModal();
+            closeCompareModal();
+          }
+        });
+      }
+
+      // Check URL Hash for deep linking
+      function checkUrlHash() {
+        if (window.location.hash) {
+          const targetId = window.location.hash.substring(1);
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            setTimeout(() => {
+              targetEl.scrollIntoView({ behavior: 'smooth' });
+              targetEl.style.boxShadow = '0 0 0 3px var(--primary-color)';
+              setTimeout(() => { targetEl.style.boxShadow = ''; }, 2500);
+            }, 300);
+          }
+        }
+      }
+
+    })();
+  </script>
+</body>
+</html>
