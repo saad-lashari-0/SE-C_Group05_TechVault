@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tech Guides & Hardware Buying Blogs | TechVault Pakistan</title>
+  <meta name="description" content="In-depth hardware buying guides, GPU benchmark comparisons, socket platform breakdowns, and an interactive PSU wattage calculator curated by TechVault engineers.">
+  
+  <link rel="icon" type="image/png" href="../assets/images/logo.png">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <style>
+    /* ==========================================================================
+       TECH GUIDES & BLOGS SPECIFIC STYLES
+       All styling uses existing :root tokens from style.css
+       ========================================================================== */
+    .guide-hero {
+      background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+      border-bottom: 1px solid var(--border-light);
+      padding: 3.5rem 0 2.5rem 0;
+    }
+
+    .guide-hero-content {
+      max-width: 820px;
+    }
+
+    /* PSU Calculator Section */
+    .psu-calc-section {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-xl);
+      padding: 2.5rem;
+      margin-top: 2rem;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (max-width: 600px) {
+      .psu-calc-section {
+        padding: 1.5rem 1rem;
+      }
+    }
+
+    .psu-calc-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border-light);
+      flex-wrap: wrap;
+    }
+
+    .psu-calc-title-box h2 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 0.4rem;
+    }
+
+    .psu-calc-title-box p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .calc-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background-color: var(--primary-subtle);
+      color: var(--primary-color);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.35rem 0.85rem;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--primary-border);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Calculator Grid */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .calc-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .calc-inputs-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 600px) {
+      .calc-inputs-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .calc-field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .calc-label {
+      font-size: 0.825rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .calc-select, .calc-input {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-md);
+      padding: 0.65rem 0.85rem;
+      font-size: 0.875rem;
+      color: var(--text-primary);
+      transition: all var(--transition-fast);
+      cursor: pointer;
+    }
+
+    .calc-select:focus, .calc-input:focus {
+      border-color: var(--primary-color);
+      background-color: var(--bg-surface);
+      box-shadow: 0 0 0 3px var(--primary-subtle);
+    }
+
+    .calc-checkbox-group {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.75rem 1rem;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .calc-checkbox-group input {
+      accent-color: var(--primary-color);
+      width: 17px;
+      height: 17px;
+      cursor: pointer;
+    }
+
+    /* Calculator Results Box */
+    .calc-results-card {
+      background: linear-gradient(180deg, var(--bg-subtle) 0%, var(--bg-secondary) 100%);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .calc-stat-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+
+    .calc-stat-lbl {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .calc-stat-val {
+      font-family: var(--font-heading);
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .calc-recommend-box {
+      background-color: var(--primary-subtle);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .calc-recommend-lbl {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary-color);
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .calc-recommend-wattage {
+      font-family: var(--font-heading);
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--primary-color);
+    }
+
+    .calc-notes {
+      font-size: 0.775rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Pakistan Electricity Cost Estimator Box */
+    .calc-electricity-box {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      font-size: 0.8rem;
+      line-height: 1.5;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .calc-electricity-header {
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    /* Recommended Hardware Card inside Calculator */
+    .calc-hardware-match {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 0.85rem;
+      display: grid;
+      grid-template-columns: 60px 1fr auto;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .calc-hardware-img {
+      width: 60px;
+      height: 60px;
+      border-radius: var(--radius-sm);
+      object-fit: cover;
+      background-color: var(--bg-secondary);
+    }
+
+    /* Articles Toolbar */
+    .articles-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 3.5rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .category-pills-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .cat-pill-btn {
+      padding: 0.45rem 1rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border-radius: var(--radius-full);
+      background-color: var(--bg-surface);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-light);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .cat-pill-btn:hover {
+      background-color: var(--bg-secondary);
+      color: var(--text-primary);
+    }
+
+    .cat-pill-btn.active {
+      background-color: var(--primary-color);
+      color: var(--text-white);
+      border-color: var(--primary-color);
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+    }
+
+    .articles-search-box {
+      position: relative;
+      min-width: 280px;
+      display: flex;
+      align-items: center;
+    }
+
+    @media (max-width: 600px) {
+      .articles-search-box {
+        width: 100%;
+      }
+    }
+
+    .articles-search-box svg {
+      position: absolute;
+      left: 0.85rem;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .articles-search-input {
+      width: 100%;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-md);
+      padding: 0.55rem 0.85rem 0.55rem 2.5rem;
+      font-size: 0.875rem;
+      color: var(--text-primary);
+    }
+
+    .articles-search-input:focus {
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px var(--primary-subtle);
+    }
+
+    /* Articles Grid */
+    .articles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    @media (max-width: 1024px) {
+      .articles-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .articles-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .article-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: all var(--transition-normal);
+      position: relative;
+    }
+
+    .article-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--primary-border);
+    }
+
+    .article-thumb-wrapper {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background-color: var(--bg-secondary);
+      overflow: hidden;
+    }
+
+    .article-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .article-card:hover .article-img {
+      transform: scale(1.04);
+    }
+
+    .article-cat-tag {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background-color: rgba(15, 23, 42, 0.85);
+      color: #FFFFFF;
+      font-size: 0.725rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 0.3rem 0.75rem;
+      border-radius: var(--radius-full);
+      backdrop-filter: blur(8px);
+      letter-spacing: 0.05em;
+    }
+
+    .article-bookmark-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background-color: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-full);
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .article-bookmark-btn:hover {
+      color: var(--primary-color);
+      background-color: #FFFFFF;
+    }
+
+    .article-bookmark-btn.is-bookmarked {
+      color: var(--primary-color);
+      background-color: var(--primary-subtle);
+      border-color: var(--primary-border);
+    }
+
+    .article-body {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .article-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.775rem;
+      color: var(--text-muted);
+      margin-bottom: 0.65rem;
+    }
+
+    .article-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.35;
+      margin-bottom: 0.75rem;
+    }
+
+    .article-excerpt {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 1.25rem;
+    }
+
+    .article-tags-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .article-tag-chip {
+      font-size: 0.7rem;
+      background-color: var(--bg-secondary);
+      color: var(--text-secondary);
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--radius-xs);
+      border: 1px solid var(--border-light);
+    }
+
+    .article-card-footer {
+      margin-top: auto;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .article-author-tag {
+      font-size: 0.775rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* Empty state */
+    .empty-articles {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 4.5rem 1.5rem;
+      background-color: var(--bg-surface);
+      border: 1px dashed var(--border-medium);
+      border-radius: var(--radius-xl);
+    }
+
+    /* Article Reader Modal */
+    .reader-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .reader-modal-overlay.is-open {
+      display: flex;
+    }
+
+    .reader-modal {
+      background-color: var(--bg-surface);
+      border-radius: var(--radius-xl);
+      width: 100%;
+      max-width: 840px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-xl);
+      border: 1px solid var(--border-light);
+      animation: modalFadeIn 200ms ease;
+      position: relative;
+    }
+
+    .reader-progress-track {
+      height: 4px;
+      width: 100%;
+      background-color: var(--border-light);
+    }
+
+    .reader-progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary-color);
+      transition: width 100ms ease;
+    }
+
+    .reader-modal-header {
+      padding: 1.25rem 1.75rem;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .reader-modal-body {
+      padding: 2rem 2.25rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      font-size: 1rem;
+      color: var(--text-secondary);
+      line-height: 1.75;
+    }
+
+    @media (max-width: 600px) {
+      .reader-modal-body {
+        padding: 1.5rem 1rem;
+      }
+    }
+
+    .reader-hero-img {
+      width: 100%;
+      max-height: 340px;
+      object-fit: cover;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-light);
+    }
+
+    .reader-modal-body h3 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-top: 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .reader-callout {
+      background-color: var(--primary-subtle);
+      border-left: 4px solid var(--primary-color);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.25rem;
+      color: var(--text-primary);
+      font-size: 0.925rem;
+      line-height: 1.6;
+    }
+
+    .reader-spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.875rem;
+    }
+
+    .reader-spec-table th, .reader-spec-table td {
+      border: 1px solid var(--border-light);
+      padding: 0.65rem 0.85rem;
+      text-align: left;
+    }
+
+    .reader-spec-table th {
+      background-color: var(--bg-secondary);
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    /* Feedback Box */
+    .reader-feedback-box {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= ANNOUNCEMENT BAR ================= -->
+  <aside class="announcement-bar" role="region" aria-label="Announcement">
+    <div class="container">
+      <div class="announcement-text">
+        <span class="announcement-badge">TECH GUIDES</span>
+        <span id="announcement-dynamic-text">Free express shipping on PC builds over PKR 25,000 • 2-Year Official Brand Warranty</span>
+      </div>
+      <div class="announcement-contact">
+        <span>Helpline: <a href="tel:+924235789911" class="dynamic-phone-link">+92 (0) 42 3578 9911</a></span>
+        <span>•</span>
+        <a href="contact.html">Store Locator</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ================= STICKY NAVBAR ================= -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar" aria-label="Main Navigation">
+        
+        <a href="../index.html" class="brand-logo-link" aria-label="TechVault Home">
+          <img src="../assets/images/logo.png" alt="TechVault Logo" class="brand-logo-image" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';">
+          <div class="brand-text-fallback">
+            <span class="brand-title"><span>Tech</span>Vault</span>
+            <span class="brand-sub">Gaming Gear & PC Parts</span>
+          </div>
+        </a>
+
+        <ul class="nav-menu">
+          <li class="nav-item">
+            <a href="../index.html" class="nav-link">Home</a>
+          </li>
+          <li class="nav-item has-dropdown">
+            <a href="gpus.html" class="nav-link">
+              Shop Hardware
+              <svg class="dropdown-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+            </a>
+            <div class="dropdown-menu">
+              <a href="gpus.html" class="dropdown-item">Graphics Cards (GPUs)</a>
+              <a href="processors.html" class="dropdown-item">Processors (CPUs)</a>
+              <a href="peripherals.html" class="dropdown-item">Keyboards & Mice</a>
+              <a href="monitors.html" class="dropdown-item">Gaming Monitors</a>
+              <a href="pc-builder.html" class="dropdown-item" style="color: var(--primary-color); font-weight: 600;">Custom PC Builder</a>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a href="builds.html" class="nav-link">Completed Builds</a>
+          </li>
+          <li class="nav-item">
+            <a href="guide.html" class="nav-link active">Tech Guides</a>
+          </li>
+          <li class="nav-item">
+            <a href="about.html" class="nav-link">About Us</a>
+          </li>
+          <li class="nav-item">
+            <a href="contact.html" class="nav-link">Contact & Support</a>
+          </li>
+        </ul>
+
+        <div class="nav-actions">
+          <button type="button" class="nav-action-btn search-trigger-btn" aria-label="Search">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </button>
+          <a href="contact.html" class="nav-action-btn" aria-label="Account">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </a>
+          <button type="button" class="nav-action-btn cart-btn cart-trigger-btn" aria-label="Cart">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+            <span class="cart-count-badge" style="display: none;">0</span>
+          </button>
+          <button type="button" class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+          </button>
+        </div>
+
+      </nav>
+    </div>
+  </header>
+
+  <!-- ================= SLIDE-OVER CART DRAWER ================= -->
+  <div class="cart-drawer-overlay" id="cart-drawer-overlay">
+    <div class="cart-drawer">
+      <div class="cart-drawer-header">
+        <h3 class="cart-drawer-title">Your Hardware Cart</h3>
+        <button type="button" class="cart-drawer-close" id="cart-drawer-close">✕</button>
+      </div>
+      <div class="cart-shipping-meter">
+        <div class="shipping-meter-text" id="shipping-meter-status">Add PKR 25,000 for Free Express Delivery!</div>
+        <div class="shipping-progress-bg">
+          <div class="shipping-progress-fill" id="shipping-meter-bar"></div>
+        </div>
+      </div>
+      <div class="cart-drawer-body">
+        <div class="cart-empty-state" id="cart-drawer-empty">
+          <h4>Your cart is empty</h4>
+          <p>Explore our catalog to add gaming components.</p>
+          <a href="../index.html#featured-products" class="btn btn-primary btn-sm">Explore Gear</a>
+        </div>
+        <div id="cart-drawer-items"></div>
+      </div>
+      <div class="cart-drawer-footer" id="cart-drawer-footer" style="display: none;">
+        <div class="cart-subtotal-row">
+          <span>Subtotal</span>
+          <span class="cart-subtotal-amount" id="cart-drawer-subtotal">PKR 0</span>
+        </div>
+        <button type="button" class="btn btn-primary btn-block btn-lg" id="cart-drawer-checkout">Checkout</button>
+        <button type="button" class="btn btn-outline btn-block btn-sm" id="cart-drawer-clear" style="margin-top: 0.5rem;">Clear</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MOBILE DRAWER ================= -->
+  <div class="mobile-drawer-overlay" id="mobile-drawer-overlay">
+    <div class="mobile-drawer">
+      <div class="mobile-drawer-header">
+        <span class="brand-title"><span>Tech</span>Vault</span>
+        <button type="button" class="btn-icon" id="mobile-drawer-close">✕</button>
+      </div>
+      <div class="mobile-drawer-nav">
+        <a href="../index.html" class="mobile-nav-link">Home</a>
+        <a href="gpus.html" class="mobile-nav-link">Graphics Cards</a>
+        <a href="processors.html" class="mobile-nav-link">Processors</a>
+        <a href="peripherals.html" class="mobile-nav-link">Peripherals</a>
+        <a href="monitors.html" class="mobile-nav-link">Monitors</a>
+        <a href="pc-builder.html" class="mobile-nav-link" style="color: var(--primary-color);">PC Builder</a>
+        <a href="builds.html" class="mobile-nav-link">Completed Builds</a>
+        <a href="guide.html" class="mobile-nav-link">Tech Guides</a>
+        <a href="about.html" class="mobile-nav-link">About Us</a>
+        <a href="contact.html" class="mobile-nav-link">Contact & Support</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SEARCH MODAL ================= -->
+  <div class="search-modal-overlay" id="search-modal-overlay">
+    <div class="search-modal">
+      <div class="search-input-wrapper">
+        <input type="text" id="global-search-input" placeholder="Search hardware catalog...">
+        <button type="button" class="btn-icon" id="search-modal-close">✕</button>
+      </div>
+      <div class="search-results-container" id="search-modal-results"></div>
+    </div>
+  </div>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main id="page-content">
+
+    <!-- Hero Header -->
+    <section class="guide-hero">
+      <div class="container">
+        <div class="guide-hero-content">
+          <span class="section-tag">Engineering Knowledge Base</span>
+          <h1 class="hero-title" style="margin-bottom: 0.75rem;">Tech Guides & Buying Tutorials</h1>
+          <p class="section-subtitle">
+            Unbiased architectural deep dives, power headroom analysis, 1440p vs. 4K benchmarks, and an interactive PSU sizing calculator written by TechVault's thermal & systems engineers.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Section: PSU Wattage Calculator Widget -->
+    <section class="section" style="padding-top: 0; padding-bottom: 2rem;">
+      <div class="container">
+
+        <div class="psu-calc-section" id="psu-calculator">
+          <div class="psu-calc-header">
+            <div class="psu-calc-title-box">
+              <span class="calc-badge">⚡ Interactive Hardware Tool</span>
+              <h2 style="margin-top: 0.5rem;">System Power & PSU Headroom Calculator</h2>
+              <p>Calculate realistic system wattage draw, factoring in PCIe 5.0 microsecond transient spikes, memory bus load, and thermal headroom.</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-calc">
+              ↺ Reset Values
+            </button>
+          </div>
+
+          <div class="calc-grid">
+            
+            <!-- Left: Inputs -->
+            <form id="calc-form" class="calc-inputs-container">
+              
+              <!-- CPU Selection -->
+              <div class="calc-field-group">
+                <label for="calc-cpu" class="calc-label">
+                  <span>Processor (CPU)</span>
+                  <span style="font-size: 0.7rem; color: var(--primary-color);">TDP Loaded</span>
+                </label>
+                <select id="calc-cpu" class="calc-select" required>
+                  <option value="" disabled selected>Choose your processor...</option>
+                  <option value="120" data-name="AMD Ryzen 7 7800X3D (120W TDP)">AMD Ryzen 7 7800X3D (120W)</option>
+                  <option value="162" data-name="AMD Ryzen 9 7950X3D (162W TDP)">AMD Ryzen 9 7950X3D (162W)</option>
+                  <option value="253" data-name="Intel Core i9-14900K (253W TDP)">Intel Core i9-14900K (253W)</option>
+                  <option value="253" data-name="Intel Core i7-14700K (253W TDP)">Intel Core i7-14700K (253W)</option>
+                  <option value="180" data-name="Intel Core i5-14600K (180W TDP)">Intel Core i5-14600K (180W)</option>
+                  <option value="65" data-name="Mid-Range / 65W Budget CPU">AMD / Intel 65W 6-Core CPU</option>
+                </select>
+              </div>
+
+              <!-- GPU Selection -->
+              <div class="calc-field-group">
+                <label for="calc-gpu" class="calc-label">
+                  <span>Graphics Card (GPU)</span>
+                  <span style="font-size: 0.7rem; color: var(--primary-color);">Core Draw</span>
+                </label>
+                <select id="calc-gpu" class="calc-select" required>
+                  <option value="" disabled selected>Choose your graphics card...</option>
+                  <option value="450" data-name="NVIDIA GeForce RTX 4090 24GB (450W)">NVIDIA GeForce RTX 4090 (450W)</option>
+                  <option value="320" data-name="NVIDIA GeForce RTX 4080 Super 16GB (320W)">NVIDIA GeForce RTX 4080 Super (320W)</option>
+                  <option value="285" data-name="NVIDIA GeForce RTX 4070 Ti Super 16GB (285W)">NVIDIA GeForce RTX 4070 Ti Super (285W)</option>
+                  <option value="160" data-name="NVIDIA GeForce RTX 4060 Ti 8GB/16GB (160W)">NVIDIA GeForce RTX 4060 Ti (160W)</option>
+                  <option value="355" data-name="AMD Radeon RX 7900 XTX 24GB (355W)">AMD Radeon RX 7900 XTX (355W)</option>
+                  <option value="263" data-name="AMD Radeon RX 7800 XT 16GB (263W)">AMD Radeon RX 7800 XT (263W)</option>
+                  <option value="0" data-name="Integrated Graphics Only (0W)">Integrated Graphics (No dGPU)</option>
+                </select>
+              </div>
+
+              <!-- RAM Modules -->
+              <div class="calc-field-group">
+                <label for="calc-ram" class="calc-label">Memory (RAM)</label>
+                <select id="calc-ram" class="calc-select">
+                  <option value="15" selected>2x DDR5 DIMMs (Standard Dual Channel)</option>
+                  <option value="30">4x DDR5 DIMMs (Quad Slot Population)</option>
+                  <option value="10">2x DDR4 DIMMs</option>
+                </select>
+              </div>
+
+              <!-- Storage Drives -->
+              <div class="calc-field-group">
+                <label for="calc-storage" class="calc-label">Storage Drives</label>
+                <select id="calc-storage" class="calc-select">
+                  <option value="10" selected>1x NVMe M.2 SSD</option>
+                  <option value="20">2x - 3x NVMe M.2 SSDs</option>
+                  <option value="35">NVMe M.2 SSD + Mechanical 3.5" HDD</option>
+                </select>
+              </div>
+
+              <!-- CPU Cooling -->
+              <div class="calc-field-group">
+                <label for="calc-cooling" class="calc-label">Cooling Solution</label>
+                <select id="calc-cooling" class="calc-select">
+                  <option value="25" selected>360mm / 280mm AIO Liquid Cooler (Pump + 3 Fans)</option>
+                  <option value="15">240mm AIO Liquid Cooler</option>
+                  <option value="8">Standard Air Tower Cooler</option>
+                  <option value="40">Custom Open-Loop Watercooling Pump</option>
+                </select>
+              </div>
+
+              <!-- Case Fans / Peripherals -->
+              <div class="calc-field-group">
+                <label for="calc-fans" class="calc-label">Chassis RGB & Case Fans</label>
+                <select id="calc-fans" class="calc-select">
+                  <option value="20" selected>4x - 6x 120mm PWM Fans + ARGB Lighting</option>
+                  <option value="35">7x - 10x Fans (Dual-Chamber Case)</option>
+                  <option value="10">2x - 3x Basic Case Fans</option>
+                </select>
+              </div>
+
+              <!-- Heavy Load / Overclock Headroom -->
+              <label class="calc-checkbox-group">
+                <input type="checkbox" id="calc-oc" checked>
+                <span>Add 15% Power Buffer for CPU Precision Boost Overdrive & Transient Voltage Spikes</span>
+              </label>
+
+            </form>
+
+            <!-- Right: Results Card -->
+            <div class="calc-results-card">
+              <div class="calc-stat-row">
+                <span class="calc-stat-lbl">Estimated Load Power:</span>
+                <span class="calc-stat-val" id="calc-load-val">--- W</span>
+              </div>
+
+              <div class="calc-recommend-box">
+                <div class="calc-recommend-lbl">Recommended Minimum PSU Capacity</div>
+                <div class="calc-recommend-wattage" id="calc-rec-val">Select Parts</div>
+              </div>
+
+              <p class="calc-notes" id="calc-explanation">
+                Please select both your CPU and GPU above to run our automated sizing algorithm with ATX 3.0 transient spike verification.
+              </p>
+
+              <!-- Pakistan Electricity Cost Estimator -->
+              <div class="calc-electricity-box" id="calc-electricity-box" style="display: none;">
+                <div class="calc-electricity-header">
+                  <span>🇵🇰 Estimated Local Electricity Cost</span>
+                </div>
+                <div id="calc-kwh-display" style="color: var(--text-secondary);">
+                  ~PKR 0 / month (based on 4 hrs daily gaming @ PKR 65/kWh average tariff)
+                </div>
+                <div style="font-size: 0.725rem; color: var(--color-success); font-weight: 600;" id="calc-efficiency-savings">
+                  ✓ An 80+ Gold PSU saves up to PKR 14,000/yr over low-efficiency units in heat loss reduction.
+                </div>
+              </div>
+
+              <!-- In-Stock Matching Catalog Item -->
+              <div id="calc-recommended-product" style="display: none;">
+                <div style="font-size: 0.75rem; text-transform: uppercase; font-weight: 700; color: var(--text-muted); margin-bottom: 0.4rem;">
+                  Official In-Stock Match
+                </div>
+                <div class="calc-hardware-match">
+                  <img src="https://images.unsplash.com/photo-1544652478-6653e09f18a2?auto=format&fit=crop&w=800&q=80" alt="Corsair RM850x" class="calc-hardware-img">
+                  <div>
+                    <div style="font-weight: 700; font-size: 0.85rem; color: var(--text-primary); line-height: 1.3;">
+                      Corsair RM850x Shift 80+ Gold Modular
+                    </div>
+                    <div style="font-size: 0.75rem; color: var(--primary-color); font-weight: 700;">
+                      PKR 41,500
+                    </div>
+                  </div>
+                  <button type="button" class="btn btn-primary btn-sm" id="btn-calc-add-psu" onclick="if(typeof addToCart==='function') addToCart(8);">
+                    Add to Cart
+                  </button>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Articles Section -->
+    <section class="section" style="padding-top: 1rem; padding-bottom: 5rem;">
+      <div class="container">
+        
+        <div class="articles-toolbar">
+          <div class="category-pills-row" id="articles-category-pills">
+            <button type="button" class="cat-pill-btn active" data-cat="all">All Articles</button>
+            <button type="button" class="cat-pill-btn" data-cat="power">Power & Cooling</button>
+            <button type="button" class="cat-pill-btn" data-cat="gpu">GPU & Displays</button>
+            <button type="button" class="cat-pill-btn" data-cat="cpu">Processors & Platforms</button>
+            <button type="button" class="cat-pill-btn" data-cat="storage">Storage & Speed</button>
+            <button type="button" class="cat-pill-btn" data-cat="saved" id="btn-saved-filter">🔖 Saved (<span id="saved-count">0</span>)</button>
+          </div>
+
+          <div class="articles-search-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" id="articles-search-input" class="articles-search-input" placeholder="Search guides, benchmarks, tips...">
+          </div>
+        </div>
+
+        <!-- Articles Grid -->
+        <div class="articles-grid" id="articles-grid">
+          <!-- Dynamically populated articles -->
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= ARTICLE READER MODAL ================= -->
+  <div class="reader-modal-overlay" id="reader-modal-overlay">
+    <div class="reader-modal" role="dialog" aria-modal="true" aria-labelledby="reader-modal-title">
+      <div class="reader-progress-track">
+        <div class="reader-progress-fill" id="reader-progress-bar"></div>
+      </div>
+      <div class="reader-modal-header">
+        <span class="badge badge-top" id="reader-modal-cat">Architecture Guide</span>
+        <button type="button" class="btn-icon" id="reader-modal-close" aria-label="Close article">✕</button>
+      </div>
+      <div class="reader-modal-body" id="reader-modal-body">
+        <!-- Injected full article content -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SHARED FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="../index.html" class="footer-brand-logo" aria-label="TechVault Home">
+            <img src="../assets/images/logo-light.png" alt="TechVault Logo" class="footer-logo-image" onerror="this.src='../assets/images/logo.png'; this.style.filter='brightness(0) invert(1)';">
+            <span class="brand-title footer-brand-fallback" style="color: #FFFFFF;"><span>Tech</span>Vault</span>
+          </a>
+          <p>Verified gaming hardware, custom rigs, and tournament peripherals with nationwide official warranty.</p>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Shop Hardware</h4>
+          <ul class="footer-links">
+            <li><a href="gpus.html" class="footer-link">Graphics Cards (GPUs)</a></li>
+            <li><a href="processors.html" class="footer-link">Processors (CPUs)</a></li>
+            <li><a href="peripherals.html" class="footer-link">Keyboards & Mice</a></li>
+            <li><a href="pc-builder.html" class="footer-link">Custom PC Builder</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Customer Support</h4>
+          <ul class="footer-links">
+            <li><a href="contact.html" class="footer-link">Warranty Lookup Tool</a></li>
+            <li><a href="contact.html" class="footer-link">Support & RMA Desk</a></li>
+            <li><a href="contact.html#faqs" class="footer-link">Hardware FAQs</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Academic Showcase</h4>
+          <p style="font-size: 0.85rem; color: #94A3B8;">Built by TechVault Team for University Web Development Coursework.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="container" style="padding: 0;">
+          <div class="footer-credit">© 2026 TechVault Pakistan. Academic Showcase.</div>
+          <div class="footer-disclosure">* Product visuals curated for university coursework purposes.</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toast-container"></div>
+  <script src="../js/data.js"></script>
+  <script src="../js/main.js"></script>
+
+  <!-- ================= PAGE-SPECIFIC INTERACTIVE SCRIPT ================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      // 1. ARTICLES DATASET
+      const ARTICLES = [
+        {
+          id: 'guide-psu',
+          title: 'How to Choose a PSU for Modern GPUs & Transient Spikes',
+          category: 'power',
+          categoryLabel: 'Power & Cooling',
+          readTime: '6 min read',
+          date: 'May 12, 2024',
+          author: 'Hamza Tariq (Lead Systems Architect)',
+          image: 'https://images.unsplash.com/photo-1544652478-6653e09f18a2?auto=format&fit=crop&w=800&q=80',
+          excerpt: 'Why high-end RTX 40-series cards trip budget power supplies, understanding ATX 3.0 12VHPWR connectors, and calculating true wattage headroom.',
+          tags: ['Power Supplies', 'ATX 3.0', '12VHPWR', 'Transients'],
+          content: `
+            <img src="https://images.unsplash.com/photo-1544652478-6653e09f18a2?auto=format&fit=crop&w=1200&q=80" alt="Power Supply" class="reader-hero-img">
+            <h3>The Hidden Danger: Microsecond Transient Power Spikes</h3>
+            <p>Modern graphics architectures like NVIDIA Ada Lovelace and AMD RDNA 3 operate with intelligent clock boost algorithms that poll voltages thousands of times per millisecond. When a demanding ray-traced workload suddenly hits the GPU—such as loading a dense 3D scene in Cyberpunk 2077 or booting Unreal Engine 5—the GPU can pull up to <strong>200% of its rated TDP for 10 to 20 milliseconds</strong>.</p>
+            <div class="reader-callout">
+              <strong>Key Rule:</strong> A 320W GPU like the RTX 4080 Super can momentarily spike past 550W. If your PSU's Over-Current Protection (OCP) threshold is tuned strictly to older ATX 2.4 specifications, your system will instantly trigger an emergency black-screen shutdown.
+            </div>
+            <h3>Why ATX 3.0 & PCIe 5.0 12VHPWR Matter</h3>
+            <p>ATX 3.0 certified power supplies (such as the Corsair RM850x Shift in our catalog) are specifically certified to withstand power excursions up to 200% of nominal wattage for 100 microseconds without tripping protection circuitry. Furthermore, the 16-pin 12VHPWR cable includes 4 sideband data pins that communicate power limits directly with the GPU BIOS, eliminating the clutter and resistance risks of multiple piggybacked 8-pin adapters.</p>
+            <h3>Headroom Sizing Formula</h3>
+            <table class="reader-spec-table">
+              <thead>
+                <tr>
+                  <th>GPU Tier</th>
+                  <th>Recommended Minimum</th>
+                  <th>Ideal Enthusiast Headroom</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>RTX 4060 Ti / RX 7600</td>
+                  <td>550W - 650W Bronze</td>
+                  <td>650W 80+ Gold</td>
+                </tr>
+                <tr>
+                  <td>RTX 4070 Ti Super / RX 7800 XT</td>
+                  <td>750W 80+ Gold</td>
+                  <td>850W ATX 3.0 Gold</td>
+                </tr>
+                <tr>
+                  <td>RTX 4080 Super / 4090 / RX 7900 XTX</td>
+                  <td>850W ATX 3.0 Gold</td>
+                  <td>1000W+ Platinum</td>
+                </tr>
+              </tbody>
+            </table>
+          `
+        },
+        {
+          id: 'guide-res',
+          title: '1440p vs. 4K Gaming in 2026: Refresh Rates vs. VRAM',
+          category: 'gpu',
+          categoryLabel: 'GPU & Displays',
+          readTime: '8 min read',
+          date: 'April 28, 2024',
+          author: 'Zubair Ahmed (Thermal Specialist)',
+          image: 'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=800&q=80',
+          excerpt: 'Comparing 2560x1440 QHD 240Hz OLED panels against 4K 144Hz monitors. Why 16GB VRAM has become the new benchmark for sustained frametimes.',
+          tags: ['OLED Displays', 'VRAM', 'DLSS 3.5', '1440p', '4K Gaming'],
+          content: `
+            <img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=1200&q=80" alt="Gaming Monitor" class="reader-hero-img">
+            <h3>Pixel Density vs. Motion Clarity: The Competitive Dilemma</h3>
+            <p>For years, 4K was considered the pinnacle of enthusiast visual fidelity. However, in 2026, competitive esports titles like Counter-Strike 2, Valorant, and Apex Legends demand instantaneous motion clarity that only 240Hz+ OLED displays can deliver. A 27-inch 1440p 240Hz QD-OLED (like the ASUS ROG Swift OLED in our store) offers a pixel density of ~109 PPI while maintaining sub-0.03ms pixel response times—virtually eliminating ghosting and blur.</p>
+            <div class="reader-callout">
+              <strong>The 16GB VRAM Mandate:</strong> Modern high-resolution texture packs, ray-tracing BVH tables, and frame generation framebuffers routinely consume 13GB+ in titles like Alan Wake 2 and The Last of Us Part I at 1440p Ultra. 8GB and 12GB cards suffer catastrophic 1% low frame stuttering when VRAM overflows to system RAM.
+            </div>
+            <h3>Comparative Performance Metrics</h3>
+            <table class="reader-spec-table">
+              <thead>
+                <tr>
+                  <th>Target Resolution</th>
+                  <th>Pixel Count</th>
+                  <th>Recommended GPU</th>
+                  <th>Target Framerate</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1440p (2560x1440)</td>
+                  <td>3.68 Million</td>
+                  <td>RTX 4070 Ti Super / 4080S</td>
+                  <td>165 - 240 FPS</td>
+                </tr>
+                <tr>
+                  <td>4K UHD (3840x2160)</td>
+                  <td>8.29 Million</td>
+                  <td>RTX 4080 Super / 4090</td>
+                  <td>90 - 144 FPS</td>
+                </tr>
+              </tbody>
+            </table>
+          `
+        },
+        {
+          id: 'guide-cpu',
+          title: 'AMD AM5 vs. Intel LGA1700: Which Platform in 2026?',
+          category: 'cpu',
+          categoryLabel: 'Processors & Platforms',
+          readTime: '7 min read',
+          date: 'March 18, 2024',
+          author: 'Hamza Tariq (Lead Systems Architect)',
+          image: 'https://images.unsplash.com/photo-1555680202-c86f0e12f086?auto=format&fit=crop&w=800&q=80',
+          excerpt: 'Socket longevity, DDR5 memory scaling, and why the Ryzen 7 7800X3D with 96MB 3D V-Cache remains the world undisputed pure gaming processor.',
+          tags: ['Processors', 'AM5', 'LGA1700', '3D V-Cache'],
+          content: `
+            <img src="https://images.unsplash.com/photo-1555680202-c86f0e12f086?auto=format&fit=crop&w=1200&q=80" alt="Processor" class="reader-hero-img">
+            <h3>Socket Longevity: Upgradability vs Dead-End Platforms</h3>
+            <p>When selecting your platform, the motherboard socket determines your upgrade path for the next 4 to 5 years. Intel LGA1700 (Z790/B760) is now a finalized socket supporting 12th, 13th, and 14th Gen processors. If you build on LGA1700 today, future architectural upgrades will necessitate a full motherboard and cooler bracket replacement.</p>
+            <p>Conversely, <strong>AMD AM5</strong> is committed through 2027+, supporting Ryzen 7000, 8000, 9000, and upcoming Zen generations without replacing your X670E or B650 motherboard.</p>
+            <div class="reader-callout">
+              <strong>Gaming Crown:</strong> The Ryzen 7 7800X3D stacks an extra 64MB of SRAM directly on top of the compute die. This massive 96MB L3 cache prevents the CPU from having to query system RAM across the memory bus, resulting in 20-30% smoother 1% low frametimes in simulation-heavy games like Microsoft Flight Simulator and Rust.
+            </div>
+          `
+        },
+        {
+          id: 'guide-nvme',
+          title: 'PCIe Gen 4 vs Gen 5 NVMe SSDs: Does 12,000 MB/s Matter?',
+          category: 'storage',
+          categoryLabel: 'Storage & Speed',
+          readTime: '5 min read',
+          date: 'February 24, 2024',
+          author: 'Bilal Farooq (Hardware Diagnostics Engineer)',
+          image: 'https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=800&q=80',
+          excerpt: 'DirectStorage load time comparisons, thermal heatsink requirements, and whether PCIe 5.0 storage speeds are perceptible in everyday gaming.',
+          tags: ['Storage', 'NVMe Gen4', 'PCIe 5.0', 'DirectStorage'],
+          content: `
+            <img src="https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=1200&q=80" alt="SSD" class="reader-hero-img">
+            <h3>Synthetic Sequential Benchmarks vs Real-World Random Reads</h3>
+            <p>PCIe Gen 5 SSDs proudly boast sequential read numbers of 12,400 MB/s compared to 7,450 MB/s on top-tier Gen 4 drives like the Samsung 990 PRO. However, Windows operating system responsiveness and gaming asset streaming depend primarily on <strong>4K Random Q1T1 reads</strong>, where both generations score remarkably close (~85-95 MB/s).</p>
+            <h3>Thermal Challenges in Pakistani Summers</h3>
+            <p>PCIe 5.0 controllers draw upwards of 14W under load and generate intense heat. Without massive multi-finned heatsinks or active fan cooling, Gen 5 drives can thermal throttle within 45 seconds of continuous load, dropping write speeds down to SATA levels. For 95% of gaming battlestations, a high-quality Gen 4 NVMe offers identical real-world load times with significantly cooler operation.</p>
+          `
+        },
+        {
+          id: 'guide-airflow',
+          title: 'Positive vs. Negative Case Airflow & Dust Prevention',
+          category: 'power',
+          categoryLabel: 'Power & Cooling',
+          readTime: '5 min read',
+          date: 'January 15, 2024',
+          author: 'Zubair Ahmed (Thermal Specialist)',
+          image: 'https://images.unsplash.com/photo-1587202372634-32705e3bf49c?auto=format&fit=crop&w=800&q=80',
+          excerpt: 'Combating ambient dust in Pakistani cities, setting custom BIOS fan curves, and balancing radiator intake vs. exhaust for sub-70°C thermals.',
+          tags: ['Cooling', 'Airflow', 'Dust Filter', 'Thermal Management'],
+          content: `
+            <img src="https://images.unsplash.com/photo-1587202372634-32705e3bf49c?auto=format&fit=crop&w=1200&q=80" alt="Case Airflow" class="reader-hero-img">
+            <h3>The Science of Static Pressure in High-Dust Environments</h3>
+            <p>In Pakistan, ambient dust is the silent killer of GPU vapor chambers and CPU fin stacks. Dust insulates copper heatpipes, resulting in thermal throttling and fans screaming at 100% RPM.</p>
+            <div class="reader-callout">
+              <strong>Always Maintain Positive Pressure:</strong> Configure more intake fan CFM through filtered panels than exhaust fan CFM pushing air out. This forces clean air outward through unsealed seams and ports, preventing unfiltered ambient dust from being sucked in through cracks.
+            </div>
+            <h3>Recommended Fan Curve Tuning</h3>
+            <p>Set a gentle baseline of 40% fan speed below 50°C to eliminate acoustic hum during web browsing. Ramp up smoothly to 65% between 55°C and 70°C, reserving 100% full-throttle acoustic curves only if silicon temps exceed 80°C.</p>
+          `
+        }
+      ];
+
+      // 2. SAVED BOOKMARKS STATE
+      const SAVED_STORAGE_KEY = 'techvault_saved_guides_v1';
+      let savedArticleIds = [];
+
+      function initBookmarks() {
+        try {
+          const stored = localStorage.getItem(SAVED_STORAGE_KEY);
+          savedArticleIds = stored ? JSON.parse(stored) : [];
+        } catch (e) {
+          console.warn('LocalStorage unavailable for bookmarks', e);
+          savedArticleIds = [];
+        }
+        updateSavedCount();
+      }
+
+      function toggleBookmark(articleId) {
+        const idx = savedArticleIds.indexOf(articleId);
+        if (idx > -1) {
+          savedArticleIds.splice(idx, 1);
+          showToast('Removed guide from saved bookmarks.', 'info');
+        } else {
+          savedArticleIds.push(articleId);
+          showToast('Guide saved to bookmarks! 🔖', 'success');
+        }
+
+        try {
+          localStorage.setItem(SAVED_STORAGE_KEY, JSON.stringify(savedArticleIds));
+        } catch (e) {
+          console.warn('Could not save bookmarks to localStorage', e);
+        }
+
+        updateSavedCount();
+        renderArticles();
+      }
+
+      function updateSavedCount() {
+        const el = document.getElementById('saved-count');
+        if (el) el.textContent = savedArticleIds.length;
+      }
+
+      // 3. INTERACTIVE PSU CALCULATOR LOGIC
+      function initPsuCalculator() {
+        const form = document.getElementById('calc-form');
+        const cpuSelect = document.getElementById('calc-cpu');
+        const gpuSelect = document.getElementById('calc-gpu');
+        const ramSelect = document.getElementById('calc-ram');
+        const storageSelect = document.getElementById('calc-storage');
+        const coolingSelect = document.getElementById('calc-cooling');
+        const fansSelect = document.getElementById('calc-fans');
+        const ocCheckbox = document.getElementById('calc-oc');
+        const resetBtn = document.getElementById('btn-reset-calc');
+
+        const loadVal = document.getElementById('calc-load-val');
+        const recVal = document.getElementById('calc-rec-val');
+        const explanation = document.getElementById('calc-explanation');
+        const electricityBox = document.getElementById('calc-electricity-box');
+        const kwhDisplay = document.getElementById('calc-kwh-display');
+        const productBox = document.getElementById('calc-recommended-product');
+
+        function calculateWattage() {
+          const cpuVal = cpuSelect?.value ? Number(cpuSelect.value) : 0;
+          const gpuVal = gpuSelect?.value ? Number(gpuSelect.value) : 0;
+          const ramVal = Number(ramSelect?.value || 15);
+          const storageVal = Number(storageSelect?.value || 10);
+          const coolingVal = Number(coolingSelect?.value || 25);
+          const fansVal = Number(fansSelect?.value || 20);
+          const isOc = ocCheckbox?.checked || false;
+
+          // Require at least CPU & GPU to calculate
+          if (!cpuSelect?.value || !gpuSelect?.value) {
+            if (loadVal) loadVal.textContent = '--- W';
+            if (recVal) recVal.textContent = 'Select Parts';
+            if (explanation) explanation.textContent = 'Please select both your CPU and GPU above to run our automated sizing algorithm.';
+            if (electricityBox) electricityBox.style.display = 'none';
+            if (productBox) productBox.style.display = 'none';
+            return;
+          }
+
+          // Base motherboard + chipset draw: 50W
+          let rawLoad = 50 + cpuVal + gpuVal + ramVal + storageVal + coolingVal + fansVal;
+          if (isOc) {
+            rawLoad = Math.round(rawLoad * 1.15);
+          }
+
+          // Recommended PSU: Add 30% safety headroom for transient spikes
+          let recommendedWattage = Math.round(rawLoad * 1.30);
+
+          // Standardize to commercially available ratings
+          let psuTier = '650W 80+ Bronze';
+          if (recommendedWattage > 1000) {
+            psuTier = '1200W Platinum (High-End ATX 3.0)';
+          } else if (recommendedWattage > 850) {
+            psuTier = '1000W 80+ Gold (ATX 3.0 PCIe 5.0)';
+          } else if (recommendedWattage > 750) {
+            psuTier = '850W 80+ Gold (ATX 3.0 Ready)';
+          } else if (recommendedWattage > 650) {
+            psuTier = '750W 80+ Gold Modular';
+          }
+
+          if (loadVal) loadVal.textContent = `${rawLoad} W`;
+          if (recVal) recVal.textContent = psuTier;
+          if (explanation) {
+            explanation.innerHTML = `
+              <strong>Hardware Analysis:</strong> Your system baseline load is ~${rawLoad}W. To account for GPU microsecond transient power spikes and ensure peak 50% power efficiency curve, a <strong>${psuTier}</strong> is recommended.
+            `;
+          }
+
+          // Pakistan Electricity Cost Calculation (4 hours/day * 30 days = 120 hrs/mo)
+          // Monthly kWh = (rawLoad watts * 120 hours) / 1000
+          // Average Pakistani tariff = PKR 65/kWh
+          const monthlyKwh = (rawLoad * 120) / 1000;
+          const monthlyCostPkr = Math.round(monthlyKwh * 65);
+
+          if (electricityBox && kwhDisplay) {
+            electricityBox.style.display = 'flex';
+            kwhDisplay.innerHTML = `
+              Estimated Monthly Power: <strong>~PKR ${monthlyCostPkr.toLocaleString()}</strong> (~${monthlyKwh.toFixed(1)} kWh/mo @ 4 hrs/day gaming under PKR 65/kWh average tariff)
+            `;
+          }
+
+          if (productBox) {
+            productBox.style.display = 'block';
+          }
+        }
+
+        // Attach change listeners to all form controls
+        [cpuSelect, gpuSelect, ramSelect, storageSelect, coolingSelect, fansSelect, ocCheckbox].forEach(el => {
+          if (el) {
+            el.addEventListener('change', calculateWattage);
+          }
+        });
+
+        if (resetBtn) {
+          resetBtn.addEventListener('click', () => {
+            if (form) form.reset();
+            calculateWattage();
+            showToast('PSU Calculator inputs reset.', 'info');
+          });
+        }
+      }
+
+      // 4. ARTICLES SEARCH & FILTERING
+      const articleState = {
+        category: 'all',
+        query: ''
+      };
+
+      function initArticles() {
+        const searchInput = document.getElementById('articles-search-input');
+        const catButtons = document.querySelectorAll('.cat-pill-btn');
+
+        if (searchInput) {
+          searchInput.addEventListener('input', (e) => {
+            articleState.query = e.target.value.trim().toLowerCase();
+            renderArticles();
+          });
+        }
+
+        catButtons.forEach(btn => {
+          btn.addEventListener('click', () => {
+            catButtons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            articleState.category = btn.getAttribute('data-cat');
+            renderArticles();
+          });
+        });
+
+        renderArticles();
+      }
+
+      function renderArticles() {
+        const grid = document.getElementById('articles-grid');
+        if (!grid) return;
+
+        let filtered = ARTICLES.filter(art => {
+          // Category / Saved
+          if (articleState.category === 'saved') {
+            if (!savedArticleIds.includes(art.id)) return false;
+          } else if (articleState.category !== 'all' && art.category !== articleState.category) {
+            return false;
+          }
+
+          // Search query
+          if (articleState.query) {
+            const q = articleState.query;
+            const matchTitle = art.title.toLowerCase().includes(q);
+            const matchExcerpt = art.excerpt.toLowerCase().includes(q);
+            const matchAuthor = art.author.toLowerCase().includes(q);
+            const matchTags = art.tags.some(t => t.toLowerCase().includes(q));
+            if (!matchTitle && !matchExcerpt && !matchAuthor && !matchTags) {
+              return false;
+            }
+          }
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          grid.innerHTML = `
+            <div class="empty-articles">
+              <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.5rem;">No technical articles found</h3>
+              <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">
+                ${articleState.category === 'saved' ? 'You have not saved any guides yet. Click the bookmark icon on any guide card to save it.' : 'Try searching for broader keywords like "PSU", "1440p", "VRAM", or resetting your topic filter.'}
+              </p>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-reset-art-filters">
+                ↺ Reset Guide Filters
+              </button>
+            </div>
+          `;
+          document.getElementById('btn-reset-art-filters')?.addEventListener('click', () => {
+            articleState.category = 'all';
+            articleState.query = '';
+            const searchInput = document.getElementById('articles-search-input');
+            if (searchInput) searchInput.value = '';
+            document.querySelectorAll('.cat-pill-btn').forEach(b => {
+              b.classList.toggle('active', b.getAttribute('data-cat') === 'all');
+            });
+            renderArticles();
+          });
+          return;
+        }
+
+        grid.innerHTML = filtered.map(art => {
+          const isSaved = savedArticleIds.includes(art.id);
+
+          return `
+            <article class="article-card" data-article-id="${art.id}">
+              <div class="article-thumb-wrapper">
+                <img src="${art.image}" alt="${escapeHtml(art.title)}" class="article-img" loading="lazy">
+                <span class="article-cat-tag">${art.categoryLabel}</span>
+                <button type="button" class="article-bookmark-btn ${isSaved ? 'is-bookmarked' : ''}" data-article-id="${art.id}" title="Save guide to bookmarks">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                </button>
+              </div>
+              <div class="article-body">
+                <div class="article-meta-row">
+                  <span>${art.date}</span>
+                  <span>•</span>
+                  <span>${art.readTime}</span>
+                </div>
+                <h3 class="article-title">${escapeHtml(art.title)}</h3>
+                <p class="article-excerpt">${escapeHtml(art.excerpt)}</p>
+                <div class="article-tags-row">
+                  ${art.tags.map(t => `<span class="article-tag-chip">#${escapeHtml(t)}</span>`).join('')}
+                </div>
+                <div class="article-card-footer">
+                  <span class="article-author-tag">${escapeHtml(art.author)}</span>
+                  <button type="button" class="btn btn-outline btn-sm btn-read-article" data-article-id="${art.id}">
+                    Read Guide →
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('.btn-read-article').forEach(btn => {
+          btn.addEventListener('click', () => {
+            openArticleReader(btn.getAttribute('data-article-id'));
+          });
+        });
+
+        grid.querySelectorAll('.article-bookmark-btn').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleBookmark(btn.getAttribute('data-article-id'));
+          });
+        });
+      }
+
+      // 5. ARTICLE READER MODAL
+      function openArticleReader(articleId) {
+        const article = ARTICLES.find(a => a.id === articleId);
+        if (!article) return;
+
+        const modal = document.getElementById('reader-modal-overlay');
+        const catBadge = document.getElementById('reader-modal-cat');
+        const bodyEl = document.getElementById('reader-modal-body');
+        const progressBar = document.getElementById('reader-progress-bar');
+
+        if (catBadge) catBadge.textContent = article.categoryLabel;
+        if (progressBar) progressBar.style.width = '0%';
+
+        if (bodyEl) {
+          bodyEl.innerHTML = `
+            <div style="border-bottom: 1px solid var(--border-light); padding-bottom: 1rem;">
+              <h2 style="font-size: 1.85rem; font-weight: 800; color: var(--text-primary); line-height: 1.25; margin-bottom: 0.75rem;">
+                ${escapeHtml(article.title)}
+              </h2>
+              <div style="display: flex; gap: 1rem; align-items: center; font-size: 0.85rem; color: var(--text-muted); flex-wrap: wrap;">
+                <span>By <strong>${escapeHtml(article.author)}</strong></span>
+                <span>•</span>
+                <span>Published ${article.date}</span>
+                <span>•</span>
+                <span>${article.readTime}</span>
+              </div>
+            </div>
+
+            <div class="reader-article-html">
+              ${article.content}
+            </div>
+
+            <!-- Feedback survey -->
+            <div class="reader-feedback-box">
+              <div>
+                <strong>Was this technical guide helpful?</strong>
+                <div style="font-size: 0.75rem; color: var(--text-muted);">Curated by TechVault Systems Architecture Team</div>
+              </div>
+              <div style="display: flex; gap: 0.5rem;">
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-feedback-yes">
+                  👍 Helpful
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-feedback-no">
+                  👎 Needs More Info
+                </button>
+              </div>
+            </div>
+
+            <div style="margin-top: 1rem; padding-top: 1.25rem; border-top: 1px solid var(--border-light); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+              <div style="font-size: 0.85rem; color: var(--text-muted);">
+                Ready to configure your hardware?
+              </div>
+              <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                <a href="pc-builder.html" class="btn btn-primary btn-sm">Launch Custom PC Builder</a>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-reader-close-action">Close Guide</button>
+              </div>
+            </div>
+          `;
+
+          document.getElementById('btn-reader-close-action')?.addEventListener('click', closeArticleReader);
+          document.getElementById('btn-feedback-yes')?.addEventListener('click', () => {
+            showToast('Thank you for your feedback! 👍', 'success');
+          });
+          document.getElementById('btn-feedback-no')?.addEventListener('click', () => {
+            showToast('Feedback noted! We will expand this guide.', 'info');
+          });
+
+          // Scroll listener for reading progress bar
+          bodyEl.onscroll = () => {
+            const scrollTotal = bodyEl.scrollHeight - bodyEl.clientHeight;
+            if (scrollTotal > 0 && progressBar) {
+              const pct = (bodyEl.scrollTop / scrollTotal) * 100;
+              progressBar.style.width = `${pct}%`;
+            }
+          };
+        }
+
+        if (modal) {
+          modal.classList.add('is-open');
+          document.body.style.overflow = 'hidden';
+        }
+      }
+
+      function closeArticleReader() {
+        const modal = document.getElementById('reader-modal-overlay');
+        if (modal) {
+          modal.classList.remove('is-open');
+          document.body.style.overflow = '';
+        }
+      }
+
+      function initReaderEvents() {
+        const modal = document.getElementById('reader-modal-overlay');
+        const closeBtn = document.getElementById('reader-modal-close');
+
+        if (closeBtn) closeBtn.addEventListener('click', closeArticleReader);
+
+        if (modal) {
+          modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeArticleReader();
+          });
+        }
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && modal?.classList.contains('is-open')) {
+            closeArticleReader();
+          }
+        });
+      }
+
+      // DOM Ready Initializer
+      document.addEventListener('DOMContentLoaded', () => {
+        initBookmarks();
+        initPsuCalculator();
+        initArticles();
+        initReaderEvents();
+      });
+
+    })();
+  </script>
+</body>
+</html>
