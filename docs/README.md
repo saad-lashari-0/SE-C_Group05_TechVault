@@ -8,9 +8,9 @@ TechVault is a multi-page gaming hardware, PC components, and custom workstation
 ---
 
 ## Links
-- **Live Website:** `[[https://saad-lashari-0.github.io/SE-C_Group05_TechVault/](https://github.com/saad-lashari-0/SE-C_Group05_TechVault)](https://saad-lashari-0.github.io/SE-C_Group05_TechVault/)` 
-- **GitHub Repository:** `[https://github.com/saad-lashari-0/SE-C_Group05_TechVault](https://github.com/saad-lashari-0/SE-C_Group05_TechVault)`
-- **Google Form (User Feedback):** `[https://forms.gle/<your-google-form-id>](https://docs.google.com/spreadsheets/d/1iIPq58HQcQAMx8IhM3dOt4MypaWJJCHvGijOGkb5Mrg/edit?usp=sharing)`
+- **Live Website:** https://saad-lashari-0.github.io/SE-C_Group05_TechVault/
+- **GitHub Repository:** https://github.com/saad-lashari-0/SE-C_Group05_TechVault
+- **Google Form (User Feedback):** https://docs.google.com/forms/d/e/1FAIpQLSdkPt9fMlSv8cSnQ_-ONkFuiWR5sFN_Fh9UONzlx9GtSBPNjA/formResponse
 
 ---
 
