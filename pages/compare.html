@@ -3,37 +3,33 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hardware Comparison Tool | TechVault — Compare Up to 3 PC Components</title>
-  <meta name="description" content="Compare up to three PC components side by side at TechVault. Analyze prices, ratings, availability, and category-specific technical specifications with difference highlighting.">
-  
+  <title>Hardware Comparison Tool | TechVault — Gaming Gear &amp; PC Parts</title>
+  <meta name="description" content="Compare up to three PC components side by side on TechVault. Inspect PKR pricing, ratings, availability, and category-specific hardware specifications.">
+
   <link rel="icon" type="image/png" href="../assets/images/logo.png">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/pages.css">
+
   <style>
     /* Page-specific styles for Hardware Comparison Tool */
     .compare-hero {
       background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
       border-bottom: 1px solid var(--border-light);
-      padding: 2.25rem 0 2rem 0;
+      padding: 2.5rem 0 2rem 0;
     }
 
-    .breadcrumb-nav {
+    .compare-breadcrumb {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
       gap: 0.45rem;
-      font-size: 0.825rem;
+      font-size: 0.85rem;
       color: var(--text-muted);
-      margin-bottom: 1rem;
+      margin-bottom: 0.85rem;
     }
 
-    .breadcrumb-nav a:hover {
+    .compare-breadcrumb a:hover {
       color: var(--primary-color);
-    }
-
-    .breadcrumb-current {
-      color: var(--text-primary);
-      font-weight: 600;
     }
 
     .compare-hero-row {
@@ -45,28 +41,22 @@
     }
 
     .compare-hero-title {
-      font-size: 2.15rem;
-      margin-bottom: 0.4rem;
+      font-size: 2.2rem;
+      margin-bottom: 0.45rem;
     }
 
     .compare-hero-sub {
       color: var(--text-muted);
-      max-width: 660px;
-      font-size: 0.975rem;
+      max-width: 680px;
+      font-size: 1rem;
     }
 
     .compare-section {
-      padding: 2.5rem 0 3.5rem 0;
-      background-color: var(--bg-secondary);
-    }
-
-    .compare-picker-section {
-      padding: 3rem 0 4.5rem 0;
+      padding: 2.25rem 0 4.5rem 0;
       background-color: var(--bg-primary);
-      border-top: 1px solid var(--border-light);
     }
 
-    /* Method A: 3 Searchable Dropdown Slots */
+    /* Method A: Searchable Dropdown Slots */
     .slots-panel {
       background-color: var(--bg-surface);
       border: 1px solid var(--border-light);
@@ -82,151 +72,128 @@
       justify-content: space-between;
       gap: 1rem;
       flex-wrap: wrap;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.15rem;
     }
 
-    .slots-panel-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      flex-wrap: wrap;
+    .slots-panel-header h2 {
+      font-size: 1.2rem;
     }
 
-    .compare-slots-grid {
+    .slots-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1.15rem;
+      gap: 1rem;
     }
 
-    .compare-slot-card {
+    .slot-box {
+      position: relative;
       background-color: var(--bg-secondary);
-      border: 1.5px dashed var(--border-medium);
+      border: 1px solid var(--border-light);
       border-radius: var(--radius-lg);
       padding: 1rem;
-      position: relative;
-      transition: border-color var(--transition-fast), background-color var(--transition-fast);
-    }
-
-    .compare-slot-card.is-filled {
-      border-style: solid;
-      border-color: var(--primary-border);
-      background-color: var(--bg-surface);
-      box-shadow: var(--shadow-xs);
     }
 
     .slot-label-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 0.65rem;
+      margin-bottom: 0.5rem;
     }
 
-    .slot-badge {
-      font-size: 0.725rem;
+    .slot-title {
+      font-size: 0.78rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--primary-color);
     }
 
-    .slot-remove-btn {
-      font-size: 0.775rem;
+    .slot-clear-btn {
+      font-size: 0.75rem;
       font-weight: 600;
       color: var(--color-danger);
       padding: 0.15rem 0.45rem;
       border-radius: var(--radius-xs);
     }
 
-    .slot-remove-btn:hover {
+    .slot-clear-btn:hover {
       background-color: var(--color-danger-bg);
     }
 
-    /* Searchable Dropdown Combobox */
-    .searchable-select {
+    .slot-input-wrap {
       position: relative;
     }
 
-    .searchable-input-box {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-
-    .searchable-input {
+    .slot-search-input {
       width: 100%;
-      padding: 0.6rem 2rem 0.6rem 2.15rem;
-      font-size: 0.85rem;
-      border: 1px solid var(--border-light);
+      padding: 0.65rem 2.2rem 0.65rem 0.85rem;
+      font-size: 0.875rem;
+      border: 1px solid var(--border-medium);
       border-radius: var(--radius-md);
-      background-color: var(--bg-primary);
+      background-color: var(--bg-surface);
       color: var(--text-primary);
       transition: border-color var(--transition-fast);
     }
 
-    .searchable-input:focus {
+    .slot-search-input:focus {
       border-color: var(--primary-color);
-      box-shadow: 0 0 0 3px var(--primary-subtle);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
     }
 
-    .searchable-icon {
+    .slot-dropdown-chevron {
       position: absolute;
-      left: 0.65rem;
+      right: 0.65rem;
+      top: 50%;
+      transform: translateY(-50%);
       color: var(--text-muted);
       pointer-events: none;
     }
 
-    .searchable-chevron {
+    .slot-dropdown-menu {
       position: absolute;
-      right: 0.6rem;
-      color: var(--text-muted);
-      pointer-events: none;
-    }
-
-    .searchable-dropdown-list {
-      position: absolute;
-      top: calc(100% + 4px);
+      top: calc(100% + 6px);
       left: 0;
       right: 0;
-      max-height: 260px;
+      max-height: 270px;
       overflow-y: auto;
       background-color: var(--bg-surface);
       border: 1px solid var(--border-medium);
       border-radius: var(--radius-md);
-      box-shadow: var(--shadow-lg);
-      z-index: 60;
+      box-shadow: var(--shadow-xl);
+      z-index: 80;
       display: none;
+      padding: 0.35rem;
     }
 
-    .searchable-dropdown-list.is-open {
+    .slot-dropdown-menu.is-open {
       display: block;
     }
 
-    .dropdown-option-btn {
+    .slot-option-btn {
       width: 100%;
       display: flex;
       align-items: center;
       gap: 0.65rem;
-      padding: 0.6rem 0.75rem;
+      padding: 0.55rem 0.65rem;
+      border-radius: var(--radius-sm);
       text-align: left;
-      border-bottom: 1px solid var(--border-light);
       transition: background-color var(--transition-fast);
     }
 
-    .dropdown-option-btn:last-child {
-      border-bottom: none;
+    .slot-option-btn:hover:not(:disabled) {
+      background-color: var(--bg-secondary);
     }
 
-    .dropdown-option-btn:hover:not(:disabled) {
+    .slot-option-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .slot-option-btn.is-current {
       background-color: var(--primary-subtle);
     }
 
-    .dropdown-option-btn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-      background-color: var(--bg-tertiary);
-    }
-
-    .dropdown-option-img {
+    .slot-option-thumb {
       width: 36px;
       height: 36px;
       border-radius: var(--radius-xs);
@@ -235,13 +202,13 @@
       flex-shrink: 0;
     }
 
-    .dropdown-option-info {
-      min-width: 0;
+    .slot-option-meta {
       flex: 1;
+      min-width: 0;
     }
 
-    .dropdown-option-name {
-      font-size: 0.8rem;
+    .slot-option-name {
+      font-size: 0.825rem;
       font-weight: 600;
       color: var(--text-primary);
       white-space: nowrap;
@@ -249,149 +216,130 @@
       text-overflow: ellipsis;
     }
 
-    .dropdown-option-meta {
-      font-size: 0.72rem;
+    .slot-option-sub {
+      font-size: 0.725rem;
       color: var(--text-muted);
     }
 
-    .slot-selected-preview {
+    .slot-selected-chip {
+      margin-top: 0.6rem;
       display: flex;
       align-items: center;
-      gap: 0.75rem;
-      margin-top: 0.75rem;
-      padding-top: 0.75rem;
-      border-top: 1px solid var(--border-light);
+      gap: 0.55rem;
+      padding: 0.5rem 0.65rem;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius-md);
+      font-size: 0.8rem;
     }
 
-    .slot-preview-img {
-      width: 52px;
-      height: 52px;
-      border-radius: var(--radius-sm);
+    .slot-selected-chip img {
+      width: 30px;
+      height: 30px;
+      border-radius: var(--radius-xs);
       object-fit: cover;
-      border: 1px solid var(--border-light);
-      background-color: var(--bg-secondary);
       flex-shrink: 0;
     }
 
-    .slot-preview-meta {
-      min-width: 0;
-      flex: 1;
+    /* Comparison Workspace */
+    .compare-workspace {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-xl);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-xs);
+      margin-bottom: 2.5rem;
     }
 
-    .slot-preview-name {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      line-height: 1.3;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .slot-preview-price {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--primary-color);
-      margin-top: 0.2rem;
-    }
-
-    /* Notices & Legend */
-    .compare-notice-banner {
-      background-color: var(--color-warning-bg);
-      border: 1px solid var(--border-medium);
-      border-left: 4px solid var(--color-warning);
-      border-radius: var(--radius-md);
-      padding: 0.95rem 1.2rem;
-      font-size: 0.875rem;
-      color: var(--text-primary);
-      margin-bottom: 1.25rem;
-      display: flex;
-      align-items: flex-start;
-      gap: 0.7rem;
-    }
-
-    .compare-legend-bar {
+    .compare-toolbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
       flex-wrap: wrap;
-      margin-bottom: 1rem;
+      padding-bottom: 1.15rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border-light);
     }
 
-    .legend-items {
+    .compare-toolbar-actions {
       display: flex;
       align-items: center;
+      gap: 0.65rem;
       flex-wrap: wrap;
+    }
+
+    .compare-legend {
+      display: flex;
+      align-items: center;
       gap: 0.75rem;
-      font-size: 0.8rem;
-      color: var(--text-secondary);
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+      font-size: 0.78rem;
     }
 
     .legend-pill {
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
+      gap: 0.3rem;
       padding: 0.2rem 0.6rem;
       border-radius: var(--radius-full);
       font-weight: 600;
-      font-size: 0.75rem;
     }
 
-    .legend-pill.diff {
-      background-color: var(--primary-subtle);
-      color: var(--primary-color);
-      border: 1px solid var(--primary-border);
-    }
-
-    .legend-pill.same {
-      background-color: var(--bg-tertiary);
-      color: var(--text-muted);
-      border: 1px solid var(--border-light);
-    }
-
-    .legend-pill.better {
+    .pill-better {
       background-color: var(--color-success-bg);
       color: var(--color-success);
       border: 1px solid var(--color-success-border);
     }
 
-    /* Comparison Table */
-    .compare-table-card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-xl);
-      overflow: hidden;
-      box-shadow: var(--shadow-sm);
+    .pill-differs {
+      background-color: var(--color-warning-bg);
+      color: var(--text-primary);
+      border: 1px solid var(--border-medium);
     }
 
+    .pill-same {
+      background-color: var(--bg-tertiary);
+      color: var(--text-muted);
+      border: 1px solid var(--border-light);
+    }
+
+    .mixed-category-notice {
+      background-color: var(--primary-subtle);
+      border: 1px solid var(--primary-border);
+      border-left: 4px solid var(--primary-color);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1.1rem;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.25rem;
+    }
+
+    /* Comparison Table */
     .compare-table-scroll {
       width: 100%;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
     }
 
     .compare-table {
       width: 100%;
-      min-width: 680px;
+      min-width: 660px;
       border-collapse: collapse;
-      table-layout: fixed;
+      background-color: var(--bg-surface);
     }
 
     .compare-table th,
     .compare-table td {
-      padding: 1rem 1.15rem;
+      padding: 1rem;
       border-bottom: 1px solid var(--border-light);
       border-right: 1px solid var(--border-light);
-      text-align: left;
       vertical-align: top;
-      font-size: 0.9rem;
-    }
-
-    .compare-table th:last-child,
-    .compare-table td:last-child {
-      border-right: none;
+      text-align: left;
+      font-size: 0.88rem;
     }
 
     .compare-table tr:last-child th,
@@ -399,80 +347,58 @@
       border-bottom: none;
     }
 
+    .compare-table th:last-child,
+    .compare-table td:last-child {
+      border-right: none;
+    }
+
     .compare-attr-col {
       width: 210px;
-      background-color: var(--bg-subtle);
-      color: var(--text-primary);
-      font-weight: 600;
-    }
-
-    .compare-section-row th {
-      background-color: var(--bg-tertiary);
-      color: var(--text-primary);
-      font-family: var(--font-heading);
-      font-size: 0.825rem;
+      min-width: 170px;
+      background-color: var(--bg-secondary);
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 0.7rem 1.15rem;
+      color: var(--text-primary);
     }
 
-    .compare-row-diff td {
-      background-color: var(--primary-subtle);
+    .compare-row-differs .compare-attr-col {
+      border-left: 3px solid var(--color-warning);
     }
 
-    .compare-row-diff th.compare-attr-col {
-      background-color: var(--primary-subtle);
-      border-left: 3px solid var(--primary-color);
+    .compare-row-same .compare-attr-col {
+      border-left: 3px solid var(--border-medium);
     }
 
-    .compare-row-same td {
-      background-color: var(--bg-surface);
-    }
-
-    .attr-status-tag {
+    .compare-row-status {
       display: inline-block;
       margin-top: 0.35rem;
-      font-size: 0.68rem;
+      font-size: 0.7rem;
       font-weight: 700;
-      text-transform: uppercase;
-      padding: 0.12rem 0.45rem;
+      padding: 0.12rem 0.48rem;
       border-radius: var(--radius-full);
     }
 
-    .attr-status-tag.is-diff {
-      background-color: var(--primary-color);
-      color: var(--text-white);
-    }
-
-    .attr-status-tag.is-same {
-      background-color: var(--bg-tertiary);
-      color: var(--text-muted);
-    }
-
-    /* Product Column Header Cell */
-    .compare-prod-header {
+    .compare-product-head {
       display: flex;
       flex-direction: column;
-      gap: 0.6rem;
+      gap: 0.65rem;
     }
 
-    .compare-prod-img-box {
-      position: relative;
-      aspect-ratio: 4 / 3;
+    .compare-head-img-wrap {
+      width: 100%;
+      height: 150px;
       background-color: var(--bg-secondary);
-      border: 1px solid var(--border-light);
       border-radius: var(--radius-md);
       overflow: hidden;
+      border: 1px solid var(--border-light);
     }
 
-    .compare-prod-img-box img {
+    .compare-head-img {
       width: 100%;
       height: 100%;
       object-fit: cover;
     }
 
-    .compare-prod-title {
+    .compare-head-title {
       font-family: var(--font-heading);
       font-size: 0.975rem;
       font-weight: 700;
@@ -480,204 +406,130 @@
       line-height: 1.3;
     }
 
-    .compare-prod-title a:hover {
+    .compare-head-title:hover {
       color: var(--primary-color);
     }
 
-    .compare-prod-actions {
+    .compare-head-btns {
       display: flex;
+      align-items: center;
       gap: 0.45rem;
       flex-wrap: wrap;
-      margin-top: 0.25rem;
+      margin-top: auto;
     }
 
-    .cell-better {
-      font-weight: 700;
+    .compare-cell-best {
+      background-color: var(--color-success-bg);
+    }
+
+    .compare-cell-diff {
+      background-color: var(--color-warning-bg);
+    }
+
+    .compare-val-main {
+      font-weight: 600;
       color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
     }
 
-    .better-indicator {
+    .compare-indicator {
       display: inline-flex;
       align-items: center;
       gap: 0.25rem;
       margin-top: 0.35rem;
-      font-size: 0.725rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      background-color: var(--color-success-bg);
-      color: var(--color-success);
-      border: 1px solid var(--color-success-border);
       padding: 0.15rem 0.5rem;
       border-radius: var(--radius-full);
     }
 
-    .cell-na {
-      color: var(--text-muted);
-      font-style: italic;
-      font-size: 0.85rem;
-    }
-
-    .compare-specs-ul {
+    .native-specs-list {
       display: flex;
       flex-direction: column;
-      gap: 0.25rem;
-      font-size: 0.825rem;
-      color: var(--text-secondary);
+      gap: 0.4rem;
     }
 
-    .compare-specs-ul li::before {
-      content: '• ';
-      color: var(--primary-color);
-      font-weight: 700;
+    .native-spec-chip {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 0.35rem 0.55rem;
+      font-size: 0.8rem;
+      color: var(--text-primary);
     }
 
-    /* Empty Comparison State */
-    .compare-empty-card {
-      background-color: var(--bg-surface);
-      border: 1px dashed var(--border-medium);
-      border-radius: var(--radius-xl);
-      padding: 3.5rem 1.5rem;
+    /* Empty State */
+    .compare-empty-state {
       text-align: center;
+      padding: 3.5rem 1.25rem;
+      background-color: var(--bg-secondary);
+      border: 1px dashed var(--border-medium);
+      border-radius: var(--radius-lg);
     }
 
-    .compare-empty-card h2 {
-      font-size: 1.4rem;
+    .compare-empty-state h3 {
       margin-bottom: 0.5rem;
     }
 
-    .compare-empty-card p {
+    .compare-empty-state p {
       color: var(--text-muted);
-      max-width: 500px;
-      margin: 0 auto 1.5rem auto;
+      max-width: 540px;
+      margin: 0 auto 1.35rem auto;
+    }
+
+    .compare-empty-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
     }
 
     /* Method B: Selectable Product Cards */
-    .picker-toolbar {
+    .picker-header {
       display: flex;
-      align-items: center;
+      align-items: flex-end;
       justify-content: space-between;
       gap: 1rem;
       flex-wrap: wrap;
-      margin-bottom: 1.75rem;
+      margin-bottom: 1.25rem;
     }
 
-    .picker-grid {
+    .picker-cards-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 1.25rem;
     }
 
-    .picker-card {
-      background-color: var(--bg-surface);
-      border: 1.5px solid var(--border-light);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: all var(--transition-fast);
-    }
-
     .picker-card.is-selected {
       border-color: var(--primary-color);
-      box-shadow: 0 0 0 3px var(--primary-subtle);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.16);
     }
 
-    .picker-card .product-thumb-wrapper {
-      aspect-ratio: 4 / 3;
-    }
-
-    .picker-card .product-body {
-      padding: 1rem;
-    }
-
-    .picker-card .product-title {
-      font-size: 0.925rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .picker-card-footer {
-      margin-top: auto;
-      padding-top: 0.75rem;
-      border-top: 1px solid var(--border-light);
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-    }
-
-    /* Responsive Breakpoints */
-    @media (max-width: 1100px) {
-      .picker-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 900px) {
-      .compare-slots-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .picker-grid {
+    @media (max-width: 1150px) {
+      .picker-cards-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
-    @media (max-width: 560px) {
+    @media (max-width: 900px) {
+      .slots-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
       .compare-hero-title {
         font-size: 1.7rem;
       }
 
-      .picker-grid {
+      .slots-panel,
+      .compare-workspace {
+        padding: 1rem;
+      }
+
+      .picker-cards-grid {
         grid-template-columns: 1fr;
-      }
-
-      .compare-attr-col {
-        width: 150px;
-      }
-    }
-
-    /* ---- Sub-375px safety (below stated spec but prevents hard overflow) ---- */
-    @media (max-width: 374px) {
-      .container {
-        padding-left: 0.75rem;
-        padding-right: 0.75rem;
-      }
-
-      .compare-hero-title {
-        font-size: 1.4rem;
-      }
-
-      .compare-slots-grid {
-        grid-template-columns: 1fr;
-        gap: 1rem;
-      }
-
-      .slots-panel-actions {
-        flex-direction: column;
-        gap: 0.5rem;
-      }
-
-      .slots-panel-actions .btn {
-        width: 100%;
-        justify-content: center;
-      }
-
-      .compare-attr-col {
-        width: 110px;
-        min-width: 110px;
-        font-size: 0.75rem;
-      }
-
-      .picker-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .compare-table-scroll {
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-      }
-
-      .slot-dropdown-search {
-        min-width: 0;
-        width: 100%;
       }
     }
   </style>
@@ -703,12 +555,12 @@
   <header class="site-header">
     <div class="container">
       <nav class="navbar" aria-label="Main Navigation">
-        
+
         <a href="../index.html" class="brand-logo-link" aria-label="TechVault Home">
           <img src="../assets/images/logo.png" alt="TechVault Logo" class="brand-logo-image" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';">
           <div class="brand-text-fallback">
             <span class="brand-title"><span>Tech</span>Vault</span>
-            <span class="brand-sub">Gaming Gear & PC Parts</span>
+            <span class="brand-sub">Gaming Gear &amp; PC Parts</span>
           </div>
         </a>
 
@@ -724,7 +576,7 @@
             <div class="dropdown-menu">
               <a href="gpus.html" class="dropdown-item">Graphics Cards (GPUs)</a>
               <a href="processors.html" class="dropdown-item">Processors (CPUs)</a>
-              <a href="peripherals.html" class="dropdown-item">Keyboards & Mice</a>
+              <a href="peripherals.html" class="dropdown-item">Keyboards &amp; Mice</a>
               <a href="monitors.html" class="dropdown-item">Gaming Monitors</a>
               <a href="pc-builder.html" class="dropdown-item" style="color: var(--primary-color); font-weight: 600;">Custom PC Builder</a>
             </div>
@@ -733,7 +585,7 @@
             <a href="about.html" class="nav-link">About Us</a>
           </li>
           <li class="nav-item">
-            <a href="contact.html" class="nav-link">Contact & Support</a>
+            <a href="contact.html" class="nav-link">Contact &amp; Support</a>
           </li>
         </ul>
 
@@ -804,7 +656,7 @@
         <a href="monitors.html" class="mobile-nav-link">Monitors</a>
         <a href="pc-builder.html" class="mobile-nav-link" style="color: var(--primary-color);">PC Builder</a>
         <a href="about.html" class="mobile-nav-link">About Us</a>
-        <a href="contact.html" class="mobile-nav-link">Contact & Support</a>
+        <a href="contact.html" class="mobile-nav-link">Contact &amp; Support</a>
       </div>
     </div>
   </div>
@@ -824,70 +676,76 @@
   <main id="page-content">
     <section class="compare-hero">
       <div class="container">
-        <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <nav class="compare-breadcrumb" aria-label="Breadcrumb">
           <a href="../index.html">Home</a>
-          <span aria-hidden="true">/</span>
-          <a href="components.html">PC Components</a>
-          <span aria-hidden="true">/</span>
-          <span class="breadcrumb-current">Hardware Comparison</span>
+          <span>/</span>
+          <a href="components.html">Components</a>
+          <span>/</span>
+          <span aria-current="page">Hardware Comparison Tool</span>
         </nav>
 
         <div class="compare-hero-row">
           <div>
-            <span class="section-tag">Side-by-Side Spec Analyzer</span>
+            <span class="section-tag">Side-by-Side Spec Matrix</span>
             <h1 class="compare-hero-title">Hardware Comparison Tool</h1>
             <p class="compare-hero-sub">
-              Compare up to three products from the TechVault catalog side by side. Highlight spec differences, compare pricing, and evaluate hardware honestly.
+              Compare up to three PC components or gaming products side by side. Evaluate PKR pricing, customer ratings, availability, and highlighted specification differences.
             </p>
           </div>
-          <div>
-            <a href="components.html" class="btn btn-outline btn-sm">← Back to Components</a>
-          </div>
+          <a href="components.html" class="btn btn-outline btn-sm">
+            ← Browse Components Catalog
+          </a>
         </div>
       </div>
     </section>
 
     <section class="compare-section">
       <div class="container">
-        <!-- Method A: Searchable Dropdown Slots -->
-        <div class="slots-panel">
+        <!-- Method A: Three Searchable Dropdown Slots -->
+        <section class="slots-panel" aria-label="Searchable product comparison slots">
           <div class="slots-panel-header">
             <div>
-              <h2 style="font-size: 1.2rem; margin-bottom: 0.15rem;">Select Up to 3 Products to Compare</h2>
-              <p style="font-size: 0.85rem; color: var(--text-muted);" id="compare-status-text">0 of 3 slots filled</p>
+              <h2>Method A — Search &amp; Select Comparison Slots (Max 3)</h2>
+              <p class="text-muted" style="font-size:0.85rem;">Search by product name or brand in any slot, or replace/remove items anytime.</p>
             </div>
-            <div class="slots-panel-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="slots-clear-all-btn">Clear All</button>
+          </div>
+          <div class="slots-grid" id="compare-slots-grid"></div>
+        </section>
+
+        <!-- Side-by-Side Comparison Workspace -->
+        <section class="compare-workspace" aria-label="Comparison Table">
+          <div class="compare-toolbar">
+            <div>
+              <h2 style="font-size:1.3rem;" id="compare-count-heading">Selected for Comparison (0/3)</h2>
+              <p class="text-muted" style="font-size:0.825rem;">Specifications and prices load directly from the TechVault catalog.</p>
+            </div>
+            <div class="compare-toolbar-actions">
               <button type="button" class="btn btn-outline btn-sm" id="add-another-btn">+ Add Another Product</button>
-              <button type="button" class="btn btn-secondary btn-sm" id="clear-compare-btn" style="display: none;">Clear All</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="workspace-clear-all-btn">Clear All</button>
             </div>
           </div>
 
-          <div class="compare-slots-grid" id="compare-slots-grid"></div>
-        </div>
-
-        <!-- Dynamic Comparison Table / Empty State -->
-        <div id="compare-output-area"></div>
-      </div>
-    </section>
-
-    <!-- Method B: Selectable Product Cards -->
-    <section class="compare-picker-section" id="compare-picker-section">
-      <div class="container">
-        <div class="picker-toolbar">
-          <div>
-            <span class="section-tag" style="margin-bottom: 0.35rem;">Quick Catalog Picker</span>
-            <h2 style="font-size: 1.55rem;">Or Choose Directly from Catalog Cards</h2>
+          <div class="compare-legend">
+            <span class="legend-pill pill-better">↑ / ↓ Clear Advantage</span>
+            <span class="legend-pill pill-differs">Differs (Non-ranked / Context-dependent)</span>
+            <span class="legend-pill pill-same">Identical Across Selection</span>
           </div>
 
-          <div class="category-pills" id="picker-category-pills">
-            <button type="button" class="filter-pill active" data-cat="all">All Products</button>
-            <button type="button" class="filter-pill" data-cat="components">PC Components</button>
-            <button type="button" class="filter-pill" data-cat="peripherals">Peripherals</button>
-            <button type="button" class="filter-pill" data-cat="displays">Monitors</button>
-          </div>
-        </div>
+          <div id="compare-table-area"></div>
+        </section>
 
-        <div class="picker-grid" id="compare-picker-grid"></div>
+        <!-- Method B: Selectable Product Cards -->
+        <section aria-labelledby="picker-cards-heading">
+          <div class="picker-header">
+            <div>
+              <span class="section-tag" style="margin-bottom:0.35rem;">Method B — Quick Card Selection</span>
+              <h2 id="picker-cards-heading" style="font-size:1.45rem;">Select Hardware from Catalog Cards</h2>
+            </div>
+            <div class="category-pills" id="picker-category-pills"></div>
+          </div>
+          <div class="picker-cards-grid" id="picker-cards-grid"></div>
+        </section>
       </div>
     </section>
   </main>
@@ -908,7 +766,7 @@
           <ul class="footer-links">
             <li><a href="gpus.html" class="footer-link">Graphics Cards (GPUs)</a></li>
             <li><a href="processors.html" class="footer-link">Processors (CPUs)</a></li>
-            <li><a href="peripherals.html" class="footer-link">Keyboards & Mice</a></li>
+            <li><a href="peripherals.html" class="footer-link">Keyboards &amp; Mice</a></li>
             <li><a href="pc-builder.html" class="footer-link">Custom PC Builder</a></li>
           </ul>
         </div>
@@ -916,7 +774,7 @@
           <h4 class="footer-col-title">Customer Support</h4>
           <ul class="footer-links">
             <li><a href="contact.html" class="footer-link">Warranty Lookup Tool</a></li>
-            <li><a href="contact.html" class="footer-link">Support & RMA Desk</a></li>
+            <li><a href="contact.html" class="footer-link">Support &amp; RMA Desk</a></li>
             <li><a href="contact.html#faqs" class="footer-link">Hardware FAQs</a></li>
           </ul>
         </div>
@@ -937,648 +795,671 @@
   <div class="toast-container" id="toast-container"></div>
   <script src="../js/data.js"></script>
   <script src="../js/main.js"></script>
+
   <script>
     (function () {
       'use strict';
 
+      const COMPARE_KEY = 'techvault_compare_ids_v1';
+      const SELECTED_PRODUCT_KEY = 'techvault_selected_product_id';
       const MAX_COMPARE = 3;
-      const COMPARE_KEY = 'techvault_compare_v1';
-      const FALLBACK_IMG = "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22 viewBox=%220 0 400 300%22%3E%3Crect width=%22400%22 height=%22300%22 fill=%22%23F1F5F9%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 font-size=%2216%22 fill=%22%2364748B%22%3EImage Unavailable%3C/text%3E%3C/svg%3E";
 
-      const catalog = typeof PRODUCTS !== 'undefined' && Array.isArray(PRODUCTS) ? PRODUCTS : [];
-      let selectedSlots = [null, null, null]; // Holds up to 3 product IDs or null
+      const FALLBACK_IMG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23F1F5F9'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%2364748B' font-family='sans-serif' font-size='16'%3EImage Unavailable%3C/text%3E%3C/svg%3E";
+
+      const catalog = Array.isArray(window.PRODUCTS) ? window.PRODUCTS : (typeof PRODUCTS !== 'undefined' ? PRODUCTS : []);
+      const esc = typeof window.escapeHtml === 'function' ? window.escapeHtml : function (s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+      };
+
+      function fmtPKR(val) {
+        return 'PKR ' + Number(val || 0).toLocaleString('en-US');
+      }
+
+      // Slot array of length 3, each entry is productId (number) or null
+      let slots = [null, null, null];
       let pickerCategory = 'all';
 
-      const slotsGridEl = document.getElementById('compare-slots-grid');
-      const outputAreaEl = document.getElementById('compare-output-area');
-      const pickerGridEl = document.getElementById('compare-picker-grid');
-      const statusTextEl = document.getElementById('compare-status-text');
-      const clearAllBtn = document.getElementById('clear-compare-btn');
-      const addAnotherBtn = document.getElementById('add-another-btn');
-
-      function safeText(str) {
-        return typeof window.escapeHtml === 'function' ? window.escapeHtml(str) : String(str || '');
+      function getProduct(id) {
+        return catalog.find(function (p) { return p.id === Number(id); }) || null;
       }
 
-      function formatPKR(amount) {
-        return 'PKR ' + Number(amount || 0).toLocaleString('en-US');
+      function getSelectedIds() {
+        return slots.filter(function (id) { return id !== null; });
       }
 
-      function notify(msg, type) {
-        if (typeof window.showToast === 'function') {
-          window.showToast(msg, type || 'info');
+      function saveSlots() {
+        try {
+          localStorage.setItem(COMPARE_KEY, JSON.stringify(getSelectedIds()));
+        } catch (e) {
+          /* ignore storage errors */
         }
       }
 
-      function getProductById(id) {
-        if (id === null || id === undefined) return null;
-        return catalog.find(p => p.id === Number(id)) || null;
-      }
-
-      function getActiveIds() {
-        return selectedSlots.filter(id => id !== null);
-      }
-
-      function persistSelection() {
+      function loadInitialSlots() {
+        let initialIds = [];
         try {
-          localStorage.setItem(COMPARE_KEY, JSON.stringify(getActiveIds()));
-        } catch (e) { /* ignore */ }
-      }
+          const raw = JSON.parse(localStorage.getItem(COMPARE_KEY) || '[]');
+          if (Array.isArray(raw)) {
+            raw.forEach(function (item) {
+              const num = Number(item);
+              if (getProduct(num) && initialIds.indexOf(num) === -1 && initialIds.length < MAX_COMPARE) {
+                initialIds.push(num);
+              }
+            });
+          }
+        } catch (e) {
+          initialIds = [];
+        }
 
-      function loadInitialSelection() {
         const params = new URLSearchParams(window.location.search);
         const idsParam = params.get('ids');
-        let initialIds = [];
-
         if (idsParam) {
-          initialIds = idsParam.split(',').map(Number).filter(id => getProductById(id));
-        } else {
-          try {
-            const raw = localStorage.getItem(COMPARE_KEY);
-            const parsed = raw ? JSON.parse(raw) : [];
-            if (Array.isArray(parsed)) {
-              initialIds = parsed.map(Number).filter(id => getProductById(id));
-            }
-          } catch (e) {
+          const parsed = idsParam.split(',').map(Number).filter(function (n) { return Boolean(getProduct(n)); });
+          if (parsed.length) {
             initialIds = [];
+            parsed.forEach(function (n) {
+              if (initialIds.indexOf(n) === -1 && initialIds.length < MAX_COMPARE) {
+                initialIds.push(n);
+              }
+            });
           }
         }
 
-        // Enforce uniqueness and max 3
-        const unique = [];
-        initialIds.forEach(id => {
-          if (!unique.includes(id) && unique.length < MAX_COMPARE) {
-            unique.push(id);
+        const addParam = params.get('add');
+        if (addParam) {
+          const addId = Number(addParam);
+          if (getProduct(addId) && initialIds.indexOf(addId) === -1) {
+            if (initialIds.length < MAX_COMPARE) {
+              initialIds.push(addId);
+            } else {
+              if (typeof window.showToast === 'function') {
+                window.showToast('Compare list already has 3 items. Remove one to add another.', 'warning');
+              }
+            }
           }
-        });
+        }
 
-        selectedSlots = [
-          unique[0] !== undefined ? unique[0] : null,
-          unique[1] !== undefined ? unique[1] : null,
-          unique[2] !== undefined ? unique[2] : null
+        slots = [
+          initialIds[0] || null,
+          initialIds[1] || null,
+          initialIds[2] || null
         ];
+        saveSlots();
       }
 
-      function setSlotProduct(slotIdx, productId) {
-        const id = Number(productId);
-        if (!getProductById(id)) return;
-
-        // Prevent duplicate selection across other slots
-        const existingIdx = selectedSlots.indexOf(id);
-        if (existingIdx !== -1 && existingIdx !== slotIdx) {
-          notify('This product is already selected in Slot ' + (existingIdx + 1) + '.', 'warning');
-          return;
+      function setSlotProduct(slotIndex, productId) {
+        const id = productId === null ? null : Number(productId);
+        if (id !== null) {
+          const existingSlot = slots.indexOf(id);
+          if (existingSlot !== -1 && existingSlot !== slotIndex) {
+            if (typeof window.showToast === 'function') {
+              window.showToast('This product is already selected in Slot ' + (existingSlot + 1) + '.', 'warning');
+            }
+            return false;
+          }
         }
-
-        selectedSlots[slotIdx] = id;
-        persistSelection();
+        slots[slotIndex] = id;
+        saveSlots();
         renderAll();
+        return true;
       }
 
-      function removeSlot(slotIdx) {
-        const removed = getProductById(selectedSlots[slotIdx]);
-        selectedSlots[slotIdx] = null;
-        persistSelection();
-        if (removed) {
-          notify(`Removed "${removed.name}" from comparison.`, 'info');
-        }
-        renderAll();
-      }
-
-      function toggleProductInCompare(productId) {
+      function addProductToFirstOpenSlot(productId) {
         const id = Number(productId);
-        const existingIdx = selectedSlots.indexOf(id);
-        const prod = getProductById(id);
+        const prod = getProduct(id);
         if (!prod) return;
 
+        const existingIdx = slots.indexOf(id);
         if (existingIdx !== -1) {
-          selectedSlots[existingIdx] = null;
-          persistSelection();
-          notify(`Removed "${prod.name}" from comparison.`, 'info');
-          renderAll();
+          if (typeof window.showToast === 'function') {
+            window.showToast('"' + prod.name + '" is already in your comparison.', 'warning');
+          }
           return;
         }
 
-        const emptyIdx = selectedSlots.indexOf(null);
+        const emptyIdx = slots.indexOf(null);
         if (emptyIdx === -1) {
-          notify('Maximum 3 products can be compared at once. Remove a product first.', 'warning');
+          if (typeof window.showToast === 'function') {
+            window.showToast('Maximum 3 products can be compared. Remove one first.', 'warning');
+          }
           return;
         }
 
-        selectedSlots[emptyIdx] = id;
-        persistSelection();
-        notify(`Added "${prod.name}" to Slot ${emptyIdx + 1}.`, 'success');
+        slots[emptyIdx] = id;
+        saveSlots();
+        if (typeof window.showToast === 'function') {
+          window.showToast('Added "' + prod.name + '" to Slot ' + (emptyIdx + 1) + '.', 'success');
+        }
         renderAll();
+      }
+
+      function removeProductById(productId) {
+        const id = Number(productId);
+        const idx = slots.indexOf(id);
+        if (idx !== -1) {
+          const prod = getProduct(id);
+          slots[idx] = null;
+          saveSlots();
+          if (prod && typeof window.showToast === 'function') {
+            window.showToast('Removed "' + prod.name + '" from comparison.', 'info');
+          }
+          renderAll();
+        }
       }
 
       function clearAll() {
-        selectedSlots = [null, null, null];
-        persistSelection();
-        notify('Comparison selection cleared.', 'info');
+        if (getSelectedIds().length === 0) return;
+        slots = [null, null, null];
+        saveSlots();
+        if (typeof window.showToast === 'function') {
+          window.showToast('Cleared all products from comparison.', 'info');
+        }
         renderAll();
       }
 
+      function renderStars(rating) {
+        const full = Math.round(Number(rating) || 0);
+        let out = '';
+        for (let i = 1; i <= 5; i++) out += i <= full ? '★' : '☆';
+        return out;
+      }
+
+      /* ---------------- METHOD A: SEARCHABLE DROPDOWNS ---------------- */
       function renderSlots() {
-        const activeCount = getActiveIds().length;
-        statusTextEl.textContent = `${activeCount} of ${MAX_COMPARE} slots filled`;
-        clearAllBtn.style.display = activeCount > 0 ? 'inline-flex' : 'none';
-        addAnotherBtn.style.display = activeCount < MAX_COMPARE ? 'inline-flex' : 'none';
+        const grid = document.getElementById('compare-slots-grid');
+        if (!grid) return;
 
-        slotsGridEl.innerHTML = selectedSlots.map((slotId, idx) => {
-          const prod = getProductById(slotId);
-          return `
-            <div class="compare-slot-card ${prod ? 'is-filled' : ''}" data-slot-idx="${idx}">
-              <div class="slot-label-row">
-                <span class="slot-badge">Product Slot ${idx + 1}</span>
-                ${prod ? `<button type="button" class="slot-remove-btn" data-remove-slot="${idx}" aria-label="Remove product from slot ${idx + 1}">✕ Remove</button>` : ''}
-              </div>
-
-              <div class="searchable-select" data-slot-idx="${idx}">
-                <div class="searchable-input-box">
-                  <svg class="searchable-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                  <input
-                    type="text"
-                    class="searchable-input"
-                    id="slot-search-${idx}"
-                    placeholder="${prod ? 'Search to replace product...' : 'Search by name or brand...'}"
-                    aria-label="Search products for slot ${idx + 1}"
-                    autocomplete="off"
-                  >
-                  <svg class="searchable-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-                </div>
-                <div class="searchable-dropdown-list" id="slot-dropdown-${idx}" role="listbox"></div>
-              </div>
-
-              ${prod ? `
-                <div class="slot-selected-preview">
-                  <img src="${safeText(prod.image)}" alt="${safeText(prod.name)}" class="slot-preview-img" onerror="this.onerror=null;this.src='${FALLBACK_IMG}';">
-                  <div class="slot-preview-meta">
-                    <div class="slot-preview-name">${safeText(prod.name)}</div>
-                    <div class="slot-preview-price">${formatPKR(prod.price)} • ${safeText(prod.brand)}</div>
-                  </div>
-                </div>
-              ` : `
-                <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.65rem;">
-                  Select from dropdown or click "Add to Compare" below.
-                </p>
-              `}
-            </div>
-          `;
+        grid.innerHTML = slots.map(function (selectedId, idx) {
+          const selectedProd = selectedId ? getProduct(selectedId) : null;
+          return '<div class="slot-box" data-slot-idx="' + idx + '">' +
+            '<div class="slot-label-row">' +
+              '<span class="slot-title">Product Slot ' + (idx + 1) + '</span>' +
+              (selectedProd ? '<button type="button" class="slot-clear-btn" data-slot-remove="' + idx + '">Remove</button>' : '') +
+            '</div>' +
+            '<div class="slot-input-wrap">' +
+              '<input type="text" class="slot-search-input" id="slot-input-' + idx + '" data-slot-input="' + idx + '" placeholder="Search name or brand..." autocomplete="off" value="' + (selectedProd ? esc(selectedProd.name) : '') + '" aria-label="Search product for slot ' + (idx + 1) + '">' +
+              '<span class="slot-dropdown-chevron">▾</span>' +
+              '<div class="slot-dropdown-menu" id="slot-menu-' + idx + '" role="listbox"></div>' +
+            '</div>' +
+            (selectedProd
+              ? '<div class="slot-selected-chip">' +
+                  '<img src="' + esc(selectedProd.image) + '" alt="' + esc(selectedProd.name) + '" onerror="this.onerror=null;this.src=\'' + FALLBACK_IMG + '\';">' +
+                  '<div style="min-width:0;flex:1;">' +
+                    '<div style="font-weight:600;color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(selectedProd.brand) + ' • ' + esc(selectedProd.categoryLabel) + '</div>' +
+                    '<div style="color:var(--primary-color);font-weight:700;">' + fmtPKR(selectedProd.price) + '</div>' +
+                  '</div>' +
+                '</div>'
+              : '<div style="margin-top:0.6rem;font-size:0.78rem;color:var(--text-muted);">No product selected in this slot.</div>') +
+          '</div>';
         }).join('');
 
-        // Bind slot search dropdowns & remove buttons
-        slotsGridEl.querySelectorAll('.slot-remove-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            removeSlot(Number(btn.getAttribute('data-remove-slot')));
+        function populateMenu(slotIdx, query) {
+          const menu = document.getElementById('slot-menu-' + slotIdx);
+          if (!menu) return;
+          const q = (query || '').trim().toLowerCase();
+          const currentId = slots[slotIdx];
+
+          const matches = catalog.filter(function (p) {
+            if (!q) return true;
+            return (p.name || '').toLowerCase().indexOf(q) !== -1 ||
+              (p.brand || '').toLowerCase().indexOf(q) !== -1 ||
+              (p.categoryLabel || '').toLowerCase().indexOf(q) !== -1;
           });
-        });
 
-        slotsGridEl.querySelectorAll('.searchable-select').forEach(wrapper => {
-          const idx = Number(wrapper.getAttribute('data-slot-idx'));
-          const input = wrapper.querySelector('.searchable-input');
-          const listEl = wrapper.querySelector('.searchable-dropdown-list');
-
-          function populateDropdown(query) {
-            const q = (query || '').trim().toLowerCase();
-            const matches = catalog.filter(p =>
-              !q ||
-              p.name.toLowerCase().includes(q) ||
-              p.brand.toLowerCase().includes(q) ||
-              (p.categoryLabel && p.categoryLabel.toLowerCase().includes(q))
-            );
-
-            if (!matches.length) {
-              listEl.innerHTML = `<div style="padding:0.85rem;text-align:center;font-size:0.8rem;color:var(--text-muted);">No matching hardware found.</div>`;
-              return;
-            }
-
-            listEl.innerHTML = matches.map(p => {
-              const takenIdx = selectedSlots.indexOf(p.id);
-              const isTakenElsewhere = takenIdx !== -1 && takenIdx !== idx;
-              const isCurrent = takenIdx === idx;
-              return `
-                <button type="button" class="dropdown-option-btn" data-prod-id="${p.id}" ${isTakenElsewhere ? 'disabled' : ''}>
-                  <img src="${safeText(p.image)}" alt="" class="dropdown-option-img" onerror="this.onerror=null;this.src='${FALLBACK_IMG}';">
-                  <div class="dropdown-option-info">
-                    <div class="dropdown-option-name">${safeText(p.name)}</div>
-                    <div class="dropdown-option-meta">
-                      ${safeText(p.brand)} • ${safeText(p.categoryLabel || p.category)} • ${formatPKR(p.price)}
-                      ${isTakenElsewhere ? ` (In Slot ${takenIdx + 1})` : isCurrent ? ' (Selected)' : ''}
-                    </div>
-                  </div>
-                </button>
-              `;
-            }).join('');
-
-            listEl.querySelectorAll('.dropdown-option-btn:not(:disabled)').forEach(optBtn => {
-              optBtn.addEventListener('mousedown', (e) => {
-                e.preventDefault(); // Prevent blur before click registers
-                const pid = Number(optBtn.getAttribute('data-prod-id'));
-                listEl.classList.remove('is-open');
-                setSlotProduct(idx, pid);
-              });
-            });
+          if (!matches.length) {
+            menu.innerHTML = '<div style="padding:0.75rem;text-align:center;font-size:0.8rem;color:var(--text-muted);">No matching hardware in catalog.</div>';
+            return;
           }
 
-          input.addEventListener('focus', () => {
-            document.querySelectorAll('.searchable-dropdown-list.is-open').forEach(el => {
-              if (el !== listEl) el.classList.remove('is-open');
+          menu.innerHTML = matches.map(function (p) {
+            const usedInOtherSlot = slots.some(function (sId, sIdx) { return sId === p.id && sIdx !== slotIdx; });
+            const isCurrent = currentId === p.id;
+            return '<button type="button" class="slot-option-btn ' + (isCurrent ? 'is-current' : '') + '" data-opt-slot="' + slotIdx + '" data-opt-id="' + p.id + '" ' + (usedInOtherSlot ? 'disabled' : '') + '>' +
+              '<img src="' + esc(p.image) + '" alt="" class="slot-option-thumb" onerror="this.onerror=null;this.src=\'' + FALLBACK_IMG + '\';">' +
+              '<div class="slot-option-meta">' +
+                '<div class="slot-option-name">' + esc(p.name) + '</div>' +
+                '<div class="slot-option-sub">' + esc(p.brand) + ' • ' + esc(p.categoryLabel) + ' • ' + fmtPKR(p.price) + (usedInOtherSlot ? ' (Already selected)' : '') + '</div>' +
+              '</div>' +
+            '</button>';
+          }).join('');
+
+          menu.querySelectorAll('.slot-option-btn').forEach(function (optBtn) {
+            optBtn.addEventListener('click', function () {
+              const sIdx = Number(optBtn.getAttribute('data-opt-slot'));
+              const pid = Number(optBtn.getAttribute('data-opt-id'));
+              setSlotProduct(sIdx, pid);
             });
-            populateDropdown(input.value);
-            listEl.classList.add('is-open');
+          });
+        }
+
+        function closeAllMenus() {
+          document.querySelectorAll('.slot-dropdown-menu').forEach(function (m) {
+            m.classList.remove('is-open');
+          });
+        }
+
+        grid.querySelectorAll('[data-slot-input]').forEach(function (input) {
+          const slotIdx = Number(input.getAttribute('data-slot-input'));
+          input.addEventListener('focus', function () {
+            closeAllMenus();
+            const menu = document.getElementById('slot-menu-' + slotIdx);
+            // When focusing an already-filled slot, show full list so user can switch or type to filter
+            populateMenu(slotIdx, '');
+            if (menu) menu.classList.add('is-open');
           });
 
-          input.addEventListener('input', () => {
-            populateDropdown(input.value);
-            listEl.classList.add('is-open');
+          input.addEventListener('input', function () {
+            const menu = document.getElementById('slot-menu-' + slotIdx);
+            populateMenu(slotIdx, input.value);
+            if (menu) menu.classList.add('is-open');
           });
+        });
 
-          input.addEventListener('blur', () => {
-            setTimeout(() => listEl.classList.remove('is-open'), 150);
+        grid.querySelectorAll('[data-slot-remove]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const slotIdx = Number(btn.getAttribute('data-slot-remove'));
+            setSlotProduct(slotIdx, null);
           });
         });
       }
 
-      // Extract numeric value from spec string when meaningful
-      function findSpec(specsList, regex) {
-        if (!Array.isArray(specsList)) return null;
-        for (let i = 0; i < specsList.length; i++) {
-          const m = String(specsList[i]).match(regex);
-          if (m) return m[0];
+      /* ---------------- CATEGORY-SPECIFIC SPEC PARSER ---------------- */
+      function getCategorySpecSchema(categoryLabel, products) {
+        function extract(prod, regex) {
+          const joined = (Array.isArray(prod.specs) ? prod.specs : []).join(' | ');
+          const m = joined.match(regex);
+          return m ? (m[1] || m[0]) : null;
         }
-        return null;
+
+        function parseNum(str) {
+          if (!str) return null;
+          const m = String(str).replace(/,/g, '').match(/([0-9]+(?:\.[0-9]+)?)/);
+          return m ? parseFloat(m[1]) : null;
+        }
+
+        if (categoryLabel === 'Graphics Cards') {
+          return [
+            { key: 'arch', label: 'GPU Architecture', dir: 'none', get: function (p) { return extract(p, /([A-Za-z0-9 ]+Architecture)/i); } },
+            { key: 'vram', label: 'VRAM', dir: 'higher', get: function (p) { return extract(p, /(\d+\s*GB)\s*(?:GDDR|HBM|VRAM)/i); }, num: parseNum },
+            { key: 'memType', label: 'Memory Type', dir: 'none', get: function (p) { return extract(p, /(GDDR\dX?|HBM\d)/i); } },
+            { key: 'bus', label: 'Memory Bus', dir: 'higher', get: function (p) { return extract(p, /(\d+-Bit)/i); }, num: parseNum },
+            { key: 'boost', label: 'Boost Clock', dir: 'higher', get: function (p) { return extract(p, /Boost[:\s]+([0-9.]+\s*[MG]Hz)/i); }, num: parseNum },
+            { key: 'tdp', label: 'TDP (Lower is More Efficient)', dir: 'lower', get: function (p) { return extract(p, /(\d+\s*W)\s*TDP/i); }, num: parseNum },
+            { key: 'iface', label: 'Interface', dir: 'none', get: function (p) { return extract(p, /(PCIe\s*[0-9.]+\s*x\d+)/i); } }
+          ];
+        }
+
+        if (categoryLabel === 'Processors') {
+          return [
+            { key: 'socket', label: 'Socket', dir: 'none', get: function (p) { return extract(p, /(AM\d|LGA\s*\d+)\s*Socket/i); } },
+            { key: 'cores', label: 'Cores', dir: 'higher', get: function (p) { return extract(p, /(\d+\s*Cores?)/i); }, num: parseNum },
+            { key: 'threads', label: 'Threads', dir: 'higher', get: function (p) { return extract(p, /(\d+\s*Threads?)/i); }, num: parseNum },
+            { key: 'base', label: 'Base Clock', dir: 'higher', get: function (p) { return extract(p, /Base[:\s]+([0-9.]+\s*GHz)/i); }, num: parseNum },
+            { key: 'boost', label: 'Max Boost Clock', dir: 'higher', get: function (p) { return extract(p, /([0-9.]+\s*GHz)\s*(?:Max\s*)?Boost/i); }, num: parseNum },
+            { key: 'cache', label: 'Cache', dir: 'higher', get: function (p) { return extract(p, /(\d+\s*MB[^|]*Cache)/i); }, num: parseNum },
+            { key: 'tdp', label: 'TDP (Lower Power Draw)', dir: 'lower', get: function (p) { return extract(p, /(\d+\s*W)\s*TDP/i); }, num: parseNum }
+          ];
+        }
+
+        if (categoryLabel === 'Motherboards') {
+          return [
+            { key: 'socket', label: 'Socket', dir: 'none', get: function (p) { return extract(p, /(AM\d|LGA\s*\d+)/i); } },
+            { key: 'chipset', label: 'Chipset', dir: 'none', get: function (p) { return extract(p, /([A-Z]\d{3}[A-Z]?)\s*Chipset/i); } },
+            { key: 'form', label: 'Form Factor', dir: 'none', get: function (p) { return extract(p, /(E-ATX|ATX|Micro-ATX|Mini-ITX)/i); } },
+            { key: 'ramType', label: 'RAM Type', dir: 'none', get: function (p) { return extract(p, /(DDR\d)/i); } },
+            { key: 'ramSlots', label: 'RAM Slots', dir: 'higher', get: function (p) { return extract(p, /(\d+\s*(?:x\s*)?DIMM)/i); }, num: parseNum }
+          ];
+        }
+
+        if (categoryLabel === 'RAM') {
+          return [
+            { key: 'type', label: 'Memory Type', dir: 'none', get: function (p) { return extract(p, /(DDR\d)/i); } },
+            { key: 'cap', label: 'Capacity', dir: 'higher', get: function (p) { return extract(p, /(\d+\s*GB)/i); }, num: parseNum },
+            { key: 'speed', label: 'Speed', dir: 'higher', get: function (p) { return extract(p, /(\d{4,5}\s*MT\/s|\d{4,5}\s*MHz)/i); }, num: parseNum },
+            { key: 'lat', label: 'CAS Latency (Lower is Faster)', dir: 'lower', get: function (p) { return extract(p, /(CL\d+)/i); }, num: parseNum }
+          ];
+        }
+
+        // Generic fallback for identical non-core categories (e.g. Storage, Cooling, PSU)
+        const maxSpecs = Math.max.apply(null, products.map(function (p) { return (p.specs || []).length; }));
+        const rows = [];
+        for (let i = 0; i < maxSpecs; i++) {
+          (function (specIndex) {
+            rows.push({
+              key: 'spec-' + specIndex,
+              label: 'Specification ' + (specIndex + 1),
+              dir: 'none',
+              get: function (p) { return (p.specs && p.specs[specIndex]) ? p.specs[specIndex] : null; }
+            });
+          })(i);
+        }
+        return rows;
       }
 
-      function parseFirstNumber(str) {
-        if (str === null || str === undefined) return null;
-        const m = String(str).replace(/,/g, '').match(/[\d.]+/);
-        return m ? parseFloat(m[0]) : null;
-      }
+      /* ---------------- DIFFERENCE & BETTER EVALUATOR ---------------- */
+      function evaluateRow(values, dir, numericValues) {
+        const nonNull = values.filter(function (v) { return v !== null && v !== undefined && v !== ''; });
+        if (nonNull.length <= 1) {
+          return { allSame: false, differs: false, bestIndices: [] };
+        }
+        const normalized = values.map(function (v) { return v === null || v === undefined ? '' : String(v).trim().toLowerCase(); });
+        const unique = Array.from(new Set(normalized.filter(Boolean)));
+        const allSame = unique.length <= 1 && nonNull.length === values.length;
+        const differs = !allSame;
 
-      function getCategorySpecDefinitions(categoryLabel) {
-        const cat = (categoryLabel || '').toLowerCase();
-        if (cat.includes('graphic') || cat.includes('gpu')) {
-          return [
-            { label: 'GPU Architecture', extract: p => findSpec(p.specs, /Ada Lovelace|Ampere|RDNA\s*\d|Blackwell/i), direction: 'neutral' },
-            { label: 'VRAM Capacity', extract: p => findSpec(p.specs, /\d+\s*GB/i), parse: parseFirstNumber, direction: 'higher', betterLabel: 'Higher VRAM' },
-            { label: 'Memory Type', extract: p => findSpec(p.specs, /GDDR\w+/i), direction: 'neutral' },
-            { label: 'Memory Bus', extract: p => findSpec(p.specs, /\d+-bit/i), parse: parseFirstNumber, direction: 'higher', betterLabel: 'Wider Bus' },
-            { label: 'Boost Clock', extract: p => findSpec(p.specs, /[\d.]+\s*GHz/i), parse: parseFirstNumber, direction: 'higher', betterLabel: 'Higher Clock' },
-            { label: 'TDP (Power Draw)', extract: p => findSpec(p.specs, /\d+\s*W/i), parse: parseFirstNumber, direction: 'lower', betterLabel: 'Lower Power Draw' },
-            { label: 'Interface', extract: p => findSpec(p.specs, /PCIe\s*[\d.]+\s*x\d+/i), direction: 'neutral' }
-          ];
-        }
-        if (cat.includes('processor') || cat.includes('cpu')) {
-          return [
-            { label: 'Socket', extract: p => findSpec(p.specs, /AM\d+|LGA\s*\d+/i), direction: 'neutral' },
-            { label: 'Cores', extract: p => findSpec(p.specs, /\d+\s*Cores?/i), parse: parseFirstNumber, direction: 'higher', betterLabel: 'More Cores' },
-            { label: 'Threads', extract: p => findSpec(p.specs, /\d+\s*Threads?/i), parse: parseFirstNumber, direction: 'higher', betterLabel: 'More Threads' },
-            { label: 'Max Boost Clock', extract: p => findSpec(p.specs, /[\d.]+\s*GHz/i), parse: parseFirstNumber, direction: 'higher', betterLabel: 'Higher Clock' },
-            { label: 'Cache', extract: p => findSpec(p.specs, /\d+\s*MB[^,]*/i), parse: parseFirstNumber, direction: 'higher', betterLabel: 'Larger Cache' },
-            { label: 'TDP (Power Draw)', extract: p => findSpec(p.specs, /\d+\s*W/i), parse: parseFirstNumber, direction: 'lower', betterLabel: 'Lower TDP' }
-          ];
-        }
-        if (cat.includes('motherboard')) {
-          return [
-            { label: 'Socket', extract: p => findSpec(p.specs, /AM\d+|LGA\s*\d+/i), direction: 'neutral' },
-            { label: 'Chipset', extract: p => findSpec(p.specs, /[BXZH]\d{3}\w*/i), direction: 'neutral' },
-            { label: 'Form Factor', extract: p => findSpec(p.specs, /E-ATX|Micro-ATX|mATX|Mini-ITX|ATX/i), direction: 'neutral' },
-            { label: 'RAM Type', extract: p => findSpec(p.specs, /DDR\d/i), direction: 'neutral' },
-            { label: 'Max RAM Capacity', extract: p => findSpec(p.specs, /\d+\s*GB/i), parse: parseFirstNumber, direction: 'higher', betterLabel: 'Higher Max RAM' }
-          ];
-        }
-        if (cat.includes('ram') || cat.includes('memory')) {
-          return [
-            { label: 'Memory Type', extract: p => findSpec(p.specs, /DDR\d/i), direction: 'neutral' },
-            { label: 'Capacity', extract: p => findSpec(p.specs, /\d+\s*GB/i), parse: parseFirstNumber, direction: 'higher', betterLabel: 'Higher Capacity' },
-            { label: 'Speed', extract: p => findSpec(p.specs, /\d{4,5}\s*(?:MT\/s|MHz)/i), parse: parseFirstNumber, direction: 'higher', betterLabel: 'Higher Speed' },
-            { label: 'CAS Latency', extract: p => findSpec(p.specs, /CL\d+/i), parse: parseFirstNumber, direction: 'lower', betterLabel: 'Lower Latency' },
-            { label: 'Voltage', extract: p => findSpec(p.specs, /[\d.]+\s*V\b/i), parse: parseFirstNumber, direction: 'lower', betterLabel: 'Lower Voltage' }
-          ];
-        }
-        if (cat.includes('storage')) {
-          return [
-            { label: 'Read Speed', extract: p => findSpec(p.specs, /[\d,]+\s*MB\/s\s*Read/i), parse: parseFirstNumber, direction: 'higher', betterLabel: 'Faster Read' },
-            { label: 'Write Speed', extract: p => findSpec(p.specs, /[\d,]+\s*MB\/s\s*Write/i), parse: parseFirstNumber, direction: 'higher', betterLabel: 'Faster Write' }
-          ];
-        }
-        if (cat.includes('power')) {
-          return [
-            { label: 'Wattage', extract: p => findSpec(p.specs, /\d+\s*W/i), parse: parseFirstNumber, direction: 'higher', betterLabel: 'Higher Capacity' },
-            { label: 'Warranty', extract: p => findSpec(p.specs, /\d+-Year/i), parse: parseFirstNumber, direction: 'higher', betterLabel: 'Longer Warranty' }
-          ];
-        }
-        return [];
-      }
-
-      function evaluateRow(values, numericValues, direction, betterLabel) {
-        const nonEmpty = values.filter(v => v !== null && v !== undefined && v !== '');
-        const normalized = nonEmpty.map(v => String(v).trim().toLowerCase());
-        const allSame = nonEmpty.length > 1 && new Set(normalized).size === 1;
-        const hasDiff = nonEmpty.length > 1 && new Set(normalized).size > 1;
-
-        const bestIndices = new Set();
-        if (hasDiff && (direction === 'higher' || direction === 'lower')) {
-          const validNums = numericValues.map((n, i) => ({ n, i })).filter(item => item.n !== null && !Number.isNaN(item.n));
+        let bestIndices = [];
+        if (differs && (dir === 'higher' || dir === 'lower') && Array.isArray(numericValues)) {
+          const validNums = numericValues.filter(function (n) { return typeof n === 'number' && !isNaN(n); });
           if (validNums.length >= 2) {
-            const target = direction === 'higher'
-              ? Math.max(...validNums.map(x => x.n))
-              : Math.min(...validNums.map(x => x.n));
-            const allEqualNums = validNums.every(x => x.n === target);
-            if (!allEqualNums) {
-              validNums.forEach(x => {
-                if (x.n === target) bestIndices.add(x.i);
+            const target = dir === 'higher' ? Math.max.apply(null, validNums) : Math.min.apply(null, validNums);
+            const allEqualNum = validNums.every(function (n) { return n === target; });
+            if (!allEqualNum) {
+              numericValues.forEach(function (n, i) {
+                if (n === target) bestIndices.push(i);
               });
             }
           }
         }
-
-        return { allSame, hasDiff, bestIndices, betterLabel, direction };
+        return { allSame: allSame, differs: differs, bestIndices: bestIndices };
       }
 
-      function buildComparisonRowHtml(attrName, displayValues, evalResult) {
-        const rowClass = evalResult.hasDiff ? 'compare-row-diff' : (evalResult.allSame ? 'compare-row-same' : '');
-        const tagHtml = evalResult.hasDiff
-          ? '<span class="attr-status-tag is-diff">Differs</span>'
-          : (evalResult.allSame ? '<span class="attr-status-tag is-same">Identical</span>' : '');
-
-        const cellsHtml = displayValues.map((val, idx) => {
-          const isBest = evalResult.bestIndices.has(idx);
-          const arrow = evalResult.direction === 'lower' ? '▼' : '▲';
-          const badgeHtml = isBest
-            ? `<div><span class="better-indicator">${arrow} ${safeText(evalResult.betterLabel || 'Better')}</span></div>`
-            : '';
-          const content = val === null || val === undefined || val === ''
-            ? '<span class="cell-na">Not specified in catalog</span>'
-            : val;
-
-          return `
-            <td class="${isBest ? 'cell-better' : ''}">
-              ${content}
-              ${badgeHtml}
-            </td>
-          `;
-        }).join('');
-
-        return `
-          <tr class="${rowClass}">
-            <th scope="row" class="compare-attr-col">
-              <div>${safeText(attrName)}</div>
-              ${tagHtml}
-            </th>
-            ${cellsHtml}
-          </tr>
-        `;
-      }
-
+      /* ---------------- COMPARISON TABLE RENDERER ---------------- */
       function renderComparisonTable() {
-        const products = selectedSlots.map(id => getProductById(id)).filter(Boolean);
+        const area = document.getElementById('compare-table-area');
+        const heading = document.getElementById('compare-count-heading');
+        const addAnotherBtn = document.getElementById('add-another-btn');
 
-        if (products.length === 0) {
-          outputAreaEl.innerHTML = `
-            <div class="compare-empty-card">
-              <div class="empty-state-icon">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/></svg>
-              </div>
-              <h2>No Products Selected for Comparison</h2>
-              <p>Use the three searchable dropdown slots above or click "Add to Compare" on any catalog card below to compare up to three products side by side.</p>
-              <a href="components.html" class="btn btn-primary btn-sm">Browse PC Components</a>
-            </div>
-          `;
+        const selectedProducts = getSelectedIds().map(getProduct).filter(Boolean);
+
+        if (heading) {
+          heading.textContent = 'Selected for Comparison (' + selectedProducts.length + '/' + MAX_COMPARE + ')';
+        }
+        if (addAnotherBtn) {
+          addAnotherBtn.style.display = selectedProducts.length < MAX_COMPARE ? 'inline-flex' : 'none';
+        }
+
+        if (!area) return;
+
+        if (selectedProducts.length === 0) {
+          area.innerHTML =
+            '<div class="compare-empty-state">' +
+              '<h3>No Hardware Selected for Comparison</h3>' +
+              '<p>Choose up to three products using the searchable dropdowns above or the product cards below to compare PKR prices, ratings, availability, and specifications side by side.</p>' +
+              '<div class="compare-empty-actions">' +
+                '<button type="button" class="btn btn-primary btn-sm" id="empty-quick-pair-btn">Quick Compare: RTX 4080 Super vs Ryzen 7 7800X3D</button>' +
+                '<a href="components.html" class="btn btn-outline btn-sm">Browse Components Catalog</a>' +
+              '</div>' +
+            '</div>';
+
+          const quickBtn = document.getElementById('empty-quick-pair-btn');
+          if (quickBtn) {
+            quickBtn.addEventListener('click', function () {
+              const p1 = getProduct(1);
+              const p2 = getProduct(2);
+              if (p1 && p2) {
+                slots = [1, 2, null];
+                saveSlots();
+                renderAll();
+              }
+            });
+          }
           return;
         }
 
-        const uniqueCategories = Array.from(new Set(products.map(p => p.categoryLabel || p.category)));
-        const isMixedCategory = products.length > 1 && uniqueCategories.length > 1;
+        const categories = Array.from(new Set(selectedProducts.map(function (p) { return p.categoryLabel || p.category; })));
+        const isSameCategory = categories.length === 1;
 
-        // Shared Rows
-        const brandVals = products.map(p => safeText(p.brand));
-        const brandEval = evaluateRow(products.map(p => p.brand), [], 'neutral');
+        const mixedNoticeHtml = (!isSameCategory && selectedProducts.length > 1)
+          ? '<div class="mixed-category-notice">' +
+              '<strong>Cross-Category Selection Detected (' + categories.map(esc).join(' vs. ') + '):</strong> ' +
+              'Because these items belong to different hardware categories, unrelated technical specifications are not ranked against each other. Shared attributes (PKR price, rating, availability) are directly compared, while each component\'s native specifications are listed cleanly per column.' +
+            '</div>'
+          : '';
 
-        const catVals = products.map(p => safeText(p.categoryLabel || p.category));
-        const catEval = evaluateRow(products.map(p => p.categoryLabel || p.category), [], 'neutral');
+        const headerColsHtml = selectedProducts.map(function (p) {
+          const detailUrl = 'product-detail.html?id=' + p.id;
+          return '<th>' +
+            '<div class="compare-product-head">' +
+              '<a href="' + detailUrl + '" class="compare-head-img-wrap compare-detail-link" data-pid="' + p.id + '">' +
+                '<img src="' + esc(p.image) + '" alt="' + esc(p.name) + '" class="compare-head-img" onerror="this.onerror=null;this.src=\'' + FALLBACK_IMG + '\';">' +
+              '</a>' +
+              '<div>' +
+                '<span class="catalog-category-pill" style="display:inline-block;font-size:0.7rem;font-weight:700;padding:0.15rem 0.5rem;border-radius:var(--radius-full);background:var(--bg-tertiary);color:var(--text-secondary);margin-bottom:0.35rem;">' + esc(p.categoryLabel) + '</span>' +
+                '<div><a href="' + detailUrl + '" class="compare-head-title compare-detail-link" data-pid="' + p.id + '">' + esc(p.name) + '</a></div>' +
+              '</div>' +
+              '<div class="compare-head-btns">' +
+                '<button type="button" class="btn btn-primary btn-sm" data-cmp-add-cart="' + p.id + '">Add to Cart</button>' +
+                '<button type="button" class="btn btn-outline btn-sm" data-cmp-remove="' + p.id + '">Remove</button>' +
+              '</div>' +
+            '</div>' +
+          '</th>';
+        }).join('');
 
-        const priceDisplays = products.map(p => {
-          const orig = p.originalPrice && p.originalPrice > p.price
-            ? `<div style="font-size:0.75rem;color:var(--text-light);text-decoration:line-through;">${formatPKR(p.originalPrice)}</div>`
+        function buildComparisonRow(rowLabel, displayValues, evalResult, betterText) {
+          const rowClass = evalResult.allSame
+            ? 'compare-row-same'
+            : (evalResult.differs ? 'compare-row-differs' : '');
+          const statusBadge = selectedProducts.length > 1
+            ? (evalResult.allSame
+                ? '<span class="compare-row-status pill-same">Identical</span>'
+                : '<span class="compare-row-status pill-differs">Differs</span>')
             : '';
-          return `<strong>${formatPKR(p.price)}</strong>${orig}`;
-        });
-        const priceEval = evaluateRow(
-          products.map(p => p.price),
-          products.map(p => Number(p.price)),
-          'lower',
-          'Lowest Price'
-        );
 
-        const ratingDisplays = products.map(p => `★ ${Number(p.rating || 0).toFixed(1)} / 5.0 <span style="color:var(--text-muted);font-size:0.8rem;">(${Number(p.reviewsCount || 0).toLocaleString('en-US')})</span>`);
-        const ratingEval = evaluateRow(
-          products.map(p => p.rating),
-          products.map(p => Number(p.rating)),
-          'higher',
-          'Highest Rated'
-        );
+          const cellsHtml = displayValues.map(function (valHtml, idx) {
+            const isBest = evalResult.bestIndices.indexOf(idx) !== -1;
+            const cellClass = isBest
+              ? 'compare-cell-best'
+              : (evalResult.differs && evalResult.bestIndices.length === 0 ? 'compare-cell-diff' : '');
+            const indicatorHtml = isBest
+              ? '<div class="compare-indicator pill-better">' + esc(betterText || '★ Better') + '</div>'
+              : '';
+            return '<td class="' + cellClass + '">' +
+              '<div class="compare-val-main">' + valHtml + '</div>' +
+              indicatorHtml +
+            '</td>';
+          }).join('');
 
-        const stockDisplays = products.map(p => {
-          const inStock = p.inStock !== false;
-          return inStock
-            ? `<span class="badge badge-stock">In Stock${p.stockCount ? ` (${p.stockCount})` : ''}</span>`
-            : `<span class="badge" style="background:var(--color-danger-bg);color:var(--color-danger);">Out of Stock</span>`;
-        });
-        const stockEval = evaluateRow(
-          products.map(p => (p.inStock !== false ? (p.stockCount || 1) : 0)),
-          products.map(p => (p.inStock !== false ? (p.stockCount || 1) : 0)),
-          'higher',
-          'More Units Ready'
-        );
-
-        const skuDisplays = products.map(p => p.sku ? `<code>${safeText(p.sku)}</code>` : null);
-        const skuEval = evaluateRow(products.map(p => p.sku), [], 'neutral');
-
-        // Technical Specifications Section
-        let techSpecRowsHtml = '';
-
-        if (!isMixedCategory) {
-          const singleCat = uniqueCategories[0];
-          const defs = getCategorySpecDefinitions(singleCat);
-
-          if (defs.length > 0) {
-            techSpecRowsHtml += `<tr class="compare-section-row"><th colspan="${products.length + 1}">${safeText(singleCat)} Technical Specifications</th></tr>`;
-            defs.forEach(def => {
-              const rawVals = products.map(p => def.extract(p));
-              const numVals = def.parse ? rawVals.map(v => def.parse(v)) : [];
-              const ev = evaluateRow(rawVals, numVals, def.direction, def.betterLabel);
-              techSpecRowsHtml += buildComparisonRowHtml(
-                def.label,
-                rawVals.map(v => (v ? safeText(v) : null)),
-                ev
-              );
-            });
-          }
-        } else {
-          // Mixed-category: separate category-specific specifications honestly
-          uniqueCategories.forEach(catLabel => {
-            const defs = getCategorySpecDefinitions(catLabel);
-            if (!defs.length) return;
-            techSpecRowsHtml += `<tr class="compare-section-row"><th colspan="${products.length + 1}">${safeText(catLabel)} Specifications (Category-Specific)</th></tr>`;
-            defs.forEach(def => {
-              const vals = products.map(p => {
-                if ((p.categoryLabel || p.category) !== catLabel) {
-                  return `<span class="cell-na">N/A (${safeText(p.categoryLabel || p.category)})</span>`;
-                }
-                const extracted = def.extract(p);
-                return extracted ? safeText(extracted) : null;
-              });
-              // Do not mark cross-category differences as "better"
-              techSpecRowsHtml += buildComparisonRowHtml(def.label, vals, { allSame: false, hasDiff: false, bestIndices: new Set(), direction: 'neutral' });
-            });
-          });
+          return '<tr class="' + rowClass + '">' +
+            '<th scope="row" class="compare-attr-col">' +
+              '<div>' + esc(rowLabel) + '</div>' +
+              statusBadge +
+            '</th>' +
+            cellsHtml +
+          '</tr>';
         }
 
-        // Raw catalog specs list from data.js
-        const rawSpecsDisplays = products.map(p => {
-          if (!Array.isArray(p.specs) || !p.specs.length) return null;
-          return `<ul class="compare-specs-ul">${p.specs.map(s => `<li>${safeText(s)}</li>`).join('')}</ul>`;
+        // Standard Shared Attribute Rows
+        const brandVals = selectedProducts.map(function (p) { return p.brand; });
+        const brandEval = evaluateRow(brandVals, 'none');
+
+        const catVals = selectedProducts.map(function (p) { return p.categoryLabel || p.category; });
+        const catEval = evaluateRow(catVals, 'none');
+
+        const priceNums = selectedProducts.map(function (p) { return Number(p.price); });
+        const priceDisplays = selectedProducts.map(function (p) { return esc(fmtPKR(p.price)); });
+        const priceEval = evaluateRow(priceNums, 'lower', priceNums);
+
+        const savingsNums = selectedProducts.map(function (p) {
+          return (p.originalPrice && p.originalPrice > p.price) ? (p.originalPrice - p.price) : 0;
         });
-        const rawSpecsEval = evaluateRow(products.map(p => (p.specs || []).join('|')), [], 'neutral');
+        const savingsDisplays = selectedProducts.map(function (p, i) {
+          return savingsNums[i] > 0
+            ? esc(fmtPKR(savingsNums[i])) + ' <span class="text-muted" style="font-size:0.78rem;font-weight:400;">(Orig: ' + esc(fmtPKR(p.originalPrice)) + ')</span>'
+            : '<span class="text-muted">No discount listed</span>';
+        });
+        const savingsEval = evaluateRow(savingsNums, 'higher', savingsNums);
 
-        const noticeBannerHtml = isMixedCategory ? `
-          <div class="compare-notice-banner" role="note">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--color-warning); flex-shrink: 0; margin-top: 2px;" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-            <div>
-              <strong>Mixed-Category Selection Detected (${uniqueCategories.map(c => safeText(c)).join(' vs ')}):</strong>
-              Shared attributes (Price, Rating, Availability) are compared directly. Category-specific specifications are separated by component type so unrelated metrics are never misleadingly compared.
-            </div>
-          </div>
-        ` : '';
+        const ratingNums = selectedProducts.map(function (p) { return Number(p.rating); });
+        const ratingDisplays = selectedProducts.map(function (p) {
+          return '<span style="color:#F59E0B;">' + renderStars(p.rating) + '</span> ' +
+            Number(p.rating).toFixed(1) + ' / 5.0 ' +
+            '<span class="text-muted" style="font-size:0.78rem;font-weight:400;">(' + (p.reviewsCount || 0) + ' reviews)</span>';
+        });
+        const ratingEval = evaluateRow(ratingNums, 'higher', ratingNums);
 
-        outputAreaEl.innerHTML = `
-          ${noticeBannerHtml}
+        const stockNums = selectedProducts.map(function (p) { return p.inStock ? 1 : 0; });
+        const stockDisplays = selectedProducts.map(function (p) {
+          const badgeCls = p.inStock ? 'badge-stock' : 'badge-sale';
+          const unitsTxt = p.inStock && p.stockCount ? ' (' + p.stockCount + ' units)' : '';
+          return '<span class="badge ' + badgeCls + '">' + (p.inStock ? 'In Stock' : 'Out of Stock') + '</span>' +
+            '<span class="text-muted" style="font-size:0.8rem;font-weight:500;">' + esc(unitsTxt) + '</span>';
+        });
+        const stockEval = evaluateRow(selectedProducts.map(function (p) { return (p.inStock ? 'In' : 'Out') + '-' + (p.stockCount || 0); }), 'higher', stockNums);
 
-          <div class="compare-legend-bar">
-            <div class="legend-items">
-              <span style="font-weight: 600; color: var(--text-primary);">Comparison Indicators:</span>
-              <span class="legend-pill diff">Differs</span>
-              <span class="legend-pill same">Identical</span>
-              <span class="legend-pill better">▲/▼ Advantageous Spec (Where Meaningful)</span>
-            </div>
-            <span style="font-size: 0.8rem; color: var(--text-muted);">Scroll horizontally on mobile screens if needed →</span>
-          </div>
+        const skuVals = selectedProducts.map(function (p) { return p.sku || 'Not specified'; });
+        const skuEval = evaluateRow(skuVals, 'none');
 
-          <div class="compare-table-card">
-            <div class="compare-table-scroll">
-              <table class="compare-table" aria-label="Hardware side-by-side comparison">
-                <thead>
-                  <tr>
-                    <th scope="col" class="compare-attr-col" style="vertical-align: middle;">
-                      <div style="font-family: var(--font-heading); font-size: 1rem;">Component Overview</div>
-                      <p style="font-size: 0.775rem; font-weight: 400; color: var(--text-muted); margin-top: 0.25rem;">Comparing ${products.length} item${products.length === 1 ? '' : 's'}</p>
-                    </th>
-                    ${products.map(prod => {
-                      const slotIndex = selectedSlots.indexOf(prod.id);
-                      const detailUrl = `product-detail.html?id=${encodeURIComponent(prod.id)}`;
-                      return `
-                        <th scope="col">
-                          <div class="compare-prod-header">
-                            <div class="compare-prod-img-box">
-                              <a href="${detailUrl}">
-                                <img src="${safeText(prod.image)}" alt="${safeText(prod.name)}" onerror="this.onerror=null;this.src='${FALLBACK_IMG}';">
-                              </a>
-                            </div>
-                            <div class="compare-prod-title">
-                              <a href="${detailUrl}">${safeText(prod.name)}</a>
-                            </div>
-                            <div class="compare-prod-actions">
-                              <button type="button" class="btn btn-primary btn-sm btn-compare-cart" data-prod-id="${prod.id}">Add to Cart</button>
-                              <button type="button" class="btn btn-outline btn-sm btn-compare-remove" data-slot-idx="${slotIndex}">Remove</button>
-                            </div>
-                          </div>
-                        </th>
-                      `;
-                    }).join('')}
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr class="compare-section-row">
-                    <th colspan="${products.length + 1}">Core Catalog Attributes</th>
-                  </tr>
-                  ${buildComparisonRowHtml('Brand', brandVals, brandEval)}
-                  ${buildComparisonRowHtml('Category', catVals, catEval)}
-                  ${buildComparisonRowHtml('Price (PKR)', priceDisplays, priceEval)}
-                  ${buildComparisonRowHtml('Customer Rating', ratingDisplays, ratingEval)}
-                  ${buildComparisonRowHtml('Availability', stockDisplays, stockEval)}
-                  ${buildComparisonRowHtml('Catalog SKU', skuDisplays, skuEval)}
-                  ${techSpecRowsHtml}
-                  <tr class="compare-section-row">
-                    <th colspan="${products.length + 1}">Listed Specification Highlights (data.js)</th>
-                  </tr>
-                  ${buildComparisonRowHtml('Key Specs', rawSpecsDisplays, rawSpecsEval)}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        `;
+        let techSpecRowsHtml = '';
+        if (isSameCategory) {
+          const schema = getCategorySpecSchema(categories[0], selectedProducts);
+          techSpecRowsHtml = schema.map(function (specDef) {
+            const rawVals = selectedProducts.map(function (p) { return specDef.get(p); });
+            const numVals = specDef.num ? rawVals.map(specDef.num) : null;
+            const evalRes = evaluateRow(rawVals, specDef.dir, numVals);
+            const dispVals = rawVals.map(function (v) {
+              return v ? esc(v) : '<span class="text-muted" style="font-weight:400;">Not specified in catalog</span>';
+            });
+            const betterLabel = specDef.dir === 'lower' ? '↓ Lower / More Efficient' : '↑ Higher Spec';
+            return buildComparisonRow(specDef.label, dispVals, evalRes, betterLabel);
+          }).join('');
+        } else {
+          const nativeCells = selectedProducts.map(function (p) {
+            const specs = Array.isArray(p.specs) ? p.specs : [];
+            if (!specs.length) {
+              return '<td><span class="text-muted">No specifications listed</span></td>';
+            }
+            return '<td><div class="native-specs-list">' +
+              specs.map(function (s) { return '<div class="native-spec-chip">' + esc(s) + '</div>'; }).join('') +
+            '</div></td>';
+          }).join('');
 
-        outputAreaEl.querySelectorAll('.btn-compare-cart').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const pid = btn.getAttribute('data-prod-id');
-            if (typeof window.addToCart === 'function') {
-              window.addToCart(pid, 1);
+          techSpecRowsHtml = '<tr class="compare-row-differs">' +
+            '<th scope="row" class="compare-attr-col">' +
+              '<div>Native Technical Specifications</div>' +
+              '<span class="compare-row-status pill-differs">Category-Specific</span>' +
+            '</th>' +
+            nativeCells +
+          '</tr>';
+        }
+
+        area.innerHTML =
+          mixedNoticeHtml +
+          '<div class="compare-table-scroll">' +
+            '<table class="compare-table">' +
+              '<thead>' +
+                '<tr>' +
+                  '<th class="compare-attr-col">Attribute</th>' +
+                  headerColsHtml +
+                '</tr>' +
+              '</thead>' +
+              '<tbody>' +
+                buildComparisonRow('Brand', brandVals.map(esc), brandEval) +
+                buildComparisonRow('Category', catVals.map(esc), catEval) +
+                buildComparisonRow('Price (PKR)', priceDisplays, priceEval, '↓ Lowest Price') +
+                buildComparisonRow('Discount Savings', savingsDisplays, savingsEval, '↑ Biggest Savings') +
+                buildComparisonRow('Customer Rating', ratingDisplays, ratingEval, '↑ Highest Rated') +
+                buildComparisonRow('Availability', stockDisplays, stockEval, '✓ In Stock') +
+                buildComparisonRow('Catalog SKU', skuVals.map(esc), skuEval) +
+                techSpecRowsHtml +
+              '</tbody>' +
+            '</table>' +
+          '</div>';
+
+        area.querySelectorAll('[data-cmp-add-cart]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const pid = Number(btn.getAttribute('data-cmp-add-cart'));
+            if (typeof window.addToCart === 'function') window.addToCart(pid, 1);
+          });
+        });
+
+        area.querySelectorAll('[data-cmp-remove]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            removeProductById(Number(btn.getAttribute('data-cmp-remove')));
+          });
+        });
+
+        area.querySelectorAll('.compare-detail-link').forEach(function (link) {
+          link.addEventListener('click', function () {
+            try {
+              localStorage.setItem(SELECTED_PRODUCT_KEY, String(link.getAttribute('data-pid')));
+            } catch (e) {
+              /* ignore storage errors */
             }
           });
         });
+      }
 
-        outputAreaEl.querySelectorAll('.btn-compare-remove').forEach(btn => {
-          btn.addEventListener('click', () => {
-            removeSlot(Number(btn.getAttribute('data-slot-idx')));
+      /* ---------------- METHOD B: SELECTABLE PRODUCT CARDS ---------------- */
+      function renderPickerPills() {
+        const pillsEl = document.getElementById('picker-category-pills');
+        if (!pillsEl) return;
+
+        const defs = [
+          { id: 'all', label: 'All Products' },
+          { id: 'components', label: 'PC Components' },
+          { id: 'peripherals', label: 'Peripherals' },
+          { id: 'displays', label: 'Displays' }
+        ];
+
+        pillsEl.innerHTML = defs.map(function (d) {
+          return '<button type="button" class="filter-pill ' + (pickerCategory === d.id ? 'active' : '') + '" data-picker-cat="' + d.id + '">' + esc(d.label) + '</button>';
+        }).join('');
+
+        pillsEl.querySelectorAll('[data-picker-cat]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            pickerCategory = btn.getAttribute('data-picker-cat');
+            renderPickerPills();
+            renderPickerCards();
           });
         });
       }
 
       function renderPickerCards() {
+        const grid = document.getElementById('picker-cards-grid');
+        if (!grid) return;
+
         const items = pickerCategory === 'all'
           ? catalog
-          : catalog.filter(p => p.category === pickerCategory);
-        const activeIds = getActiveIds();
-        const isFull = activeIds.length >= MAX_COMPARE;
+          : catalog.filter(function (p) { return p.category === pickerCategory; });
 
-        pickerGridEl.innerHTML = items.map(prod => {
-          const isSelected = activeIds.includes(prod.id);
-          const detailUrl = `product-detail.html?id=${encodeURIComponent(prod.id)}`;
-          return `
-            <article class="picker-card ${isSelected ? 'is-selected' : ''}">
-              <div class="product-thumb-wrapper">
-                ${prod.badge ? `<span class="badge badge-${safeText(prod.badgeType || 'new')} product-badge-tag">${safeText(prod.badge)}</span>` : ''}
-                <a href="${detailUrl}" style="width:100%;height:100%;display:block;">
-                  <img src="${safeText(prod.image)}" alt="${safeText(prod.name)}" class="product-img" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMG}';">
-                </a>
-              </div>
-              <div class="product-body">
-                <span class="product-brand">${safeText(prod.brand)} • ${safeText(prod.categoryLabel || prod.category)}</span>
-                <h3 class="product-title">
-                  <a href="${detailUrl}">${safeText(prod.name)}</a>
-                </h3>
-                <div class="picker-card-footer">
-                  <div class="product-price-box">
-                    <span class="product-price-current">${formatPKR(prod.price)}</span>
-                  </div>
-                  <button
-                    type="button"
-                    class="btn ${isSelected ? 'btn-outline' : 'btn-primary'} btn-sm btn-block btn-picker-toggle"
-                    data-prod-id="${prod.id}"
-                    ${!isSelected && isFull ? 'disabled title="Maximum 3 products selected"' : ''}
-                  >
-                    ${isSelected ? '✓ Selected (Remove)' : (isFull ? 'Max 3 Selected' : '+ Add to Compare')}
-                  </button>
-                </div>
-              </div>
-            </article>
-          `;
+        const selectedIds = getSelectedIds();
+
+        grid.innerHTML = items.map(function (p) {
+          const slotIdx = slots.indexOf(p.id);
+          const isSelected = slotIdx !== -1;
+          const isFull = selectedIds.length >= MAX_COMPARE && !isSelected;
+
+          return '<article class="product-card picker-card card-hover ' + (isSelected ? 'is-selected' : '') + '">' +
+            '<div class="product-thumb-wrapper">' +
+              (p.badge ? '<span class="badge badge-' + esc(p.badgeType || 'sale') + ' product-badge-tag">' + esc(p.badge) + '</span>' : '') +
+              '<img src="' + esc(p.image) + '" alt="' + esc(p.name) + '" class="product-img" loading="lazy" onerror="this.onerror=null;this.src=\'' + FALLBACK_IMG + '\';">' +
+            '</div>' +
+            '<div class="product-body">' +
+              '<div style="display:flex;justify-content:space-between;align-items:center;gap:0.4rem;margin-bottom:0.3rem;">' +
+                '<span class="product-brand" style="margin-bottom:0;">' + esc(p.brand) + '</span>' +
+                '<span class="badge" style="background:var(--bg-tertiary);color:var(--text-secondary);font-size:0.68rem;">' + esc(p.categoryLabel) + '</span>' +
+              '</div>' +
+              '<h3 class="product-title" title="' + esc(p.name) + '">' + esc(p.name) + '</h3>' +
+              '<div class="product-card-footer" style="flex-direction:column;align-items:stretch;gap:0.6rem;">' +
+                '<div class="product-price-box">' +
+                  '<span class="product-price-current">' + fmtPKR(p.price) + '</span>' +
+                '</div>' +
+                '<button type="button" class="btn ' + (isSelected ? 'btn-outline' : 'btn-primary') + ' btn-sm btn-block" data-card-compare-id="' + p.id + '" ' + (isFull ? 'title="Maximum 3 products reached"' : '') + '>' +
+                  (isSelected ? '✓ In Slot ' + (slotIdx + 1) + ' (Remove)' : '+ Add to Compare') +
+                '</button>' +
+              '</div>' +
+            '</div>' +
+          '</article>';
         }).join('');
 
-        pickerGridEl.querySelectorAll('.btn-picker-toggle').forEach(btn => {
-          btn.addEventListener('click', () => {
-            toggleProductInCompare(Number(btn.getAttribute('data-prod-id')));
+        grid.querySelectorAll('[data-card-compare-id]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const pid = Number(btn.getAttribute('data-card-compare-id'));
+            if (slots.indexOf(pid) !== -1) {
+              removeProductById(pid);
+            } else {
+              addProductToFirstOpenSlot(pid);
+            }
           });
         });
       }
@@ -1589,34 +1470,46 @@
         renderPickerCards();
       }
 
-      // Bind top controls & category pills
-      clearAllBtn.addEventListener('click', clearAll);
+      document.addEventListener('DOMContentLoaded', function () {
+        loadInitialSlots();
+        renderPickerPills();
+        renderAll();
 
-      addAnotherBtn.addEventListener('click', () => {
-        const emptyIdx = selectedSlots.indexOf(null);
-        if (emptyIdx === -1) {
-          notify('All 3 comparison slots are currently full.', 'warning');
-          return;
-        }
-        const targetInput = document.getElementById(`slot-search-${emptyIdx}`);
-        if (targetInput) {
-          targetInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          setTimeout(() => targetInput.focus(), 200);
-        }
-      });
+        const slotsClearBtn = document.getElementById('slots-clear-all-btn');
+        const wsClearBtn = document.getElementById('workspace-clear-all-btn');
+        if (slotsClearBtn) slotsClearBtn.addEventListener('click', clearAll);
+        if (wsClearBtn) wsClearBtn.addEventListener('click', clearAll);
 
-      document.querySelectorAll('#picker-category-pills .filter-pill').forEach(pill => {
-        pill.addEventListener('click', () => {
-          document.querySelectorAll('#picker-category-pills .filter-pill').forEach(p => p.classList.remove('active'));
-          pill.classList.add('active');
-          pickerCategory = pill.getAttribute('data-cat');
-          renderPickerCards();
+        const addAnotherBtn = document.getElementById('add-another-btn');
+        if (addAnotherBtn) {
+          addAnotherBtn.addEventListener('click', function () {
+            const emptyIdx = slots.indexOf(null);
+            if (emptyIdx === -1) return;
+            const inputEl = document.getElementById('slot-input-' + emptyIdx);
+            if (inputEl) {
+              inputEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              setTimeout(function () { inputEl.focus(); }, 250);
+            }
+          });
+        }
+
+        // Close slot dropdowns when clicking outside or pressing Escape
+        document.addEventListener('click', function (e) {
+          if (!e.target.closest('.slot-input-wrap')) {
+            document.querySelectorAll('.slot-dropdown-menu').forEach(function (m) {
+              m.classList.remove('is-open');
+            });
+          }
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            document.querySelectorAll('.slot-dropdown-menu').forEach(function (m) {
+              m.classList.remove('is-open');
+            });
+          }
         });
       });
-
-      // Initialize
-      loadInitialSelection();
-      renderAll();
     })();
   </script>
 </body>
