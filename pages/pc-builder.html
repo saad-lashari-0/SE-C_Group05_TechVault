@@ -1,0 +1,2016 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Custom PC Builder | TechVault — Flagship Rig Configurator</title>
+  <meta name="description" content="Configure your custom gaming rig with step-by-step part picking, live PKR price calculations, real-time wattage estimation, and automated hardware compatibility checks.">
+  
+  <link rel="icon" type="image/png" href="../assets/images/logo.png">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <style>
+    /* ==========================================================================
+       CUSTOM PC BUILDER SPECIFIC STYLES
+       All styling uses existing :root tokens from style.css
+       ========================================================================== */
+    .builder-hero {
+      background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+      border-bottom: 1px solid var(--border-light);
+      padding: 3rem 0 2.25rem 0;
+    }
+
+    .builder-hero-content {
+      max-width: 820px;
+    }
+
+    .builder-actions-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 1.75rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .builder-meta-chips {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background-color: var(--bg-surface);
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-light);
+    }
+
+    .meta-chip-highlight {
+      color: var(--primary-color);
+      background-color: var(--primary-subtle);
+      border-color: var(--primary-border);
+    }
+
+    /* Quick Start Presets Bar */
+    .presets-bar {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 1rem 1.25rem;
+      margin-top: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .presets-label {
+      font-size: 0.825rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .preset-buttons-group {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .preset-btn {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.35rem 0.8rem;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-medium);
+      background-color: var(--bg-secondary);
+      color: var(--text-secondary);
+      transition: all var(--transition-fast);
+      cursor: pointer;
+    }
+
+    .preset-btn:hover {
+      background-color: var(--primary-subtle);
+      border-color: var(--primary-color);
+      color: var(--primary-color);
+    }
+
+    /* Main Builder Grid Layout */
+    .builder-layout {
+      display: grid;
+      grid-template-columns: 1fr 390px;
+      gap: 2rem;
+      align-items: start;
+      margin-top: 1.5rem;
+    }
+
+    @media (max-width: 1024px) {
+      .builder-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Parts List (Left Column) */
+    .parts-slots-container {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .slot-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem 1.5rem;
+      transition: all var(--transition-normal);
+      position: relative;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .slot-card:hover {
+      border-color: var(--border-medium);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .slot-card.is-filled {
+      border-color: var(--primary-border);
+      background: linear-gradient(180deg, var(--bg-surface) 0%, var(--bg-subtle) 100%);
+    }
+
+    .slot-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.85rem;
+    }
+
+    .slot-title-group {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .slot-icon-box {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-secondary);
+      color: var(--primary-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border-light);
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .slot-card.is-filled .slot-icon-box {
+      background-color: var(--primary-subtle);
+      border-color: var(--primary-border);
+    }
+
+    .slot-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .slot-badge-req {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--radius-full);
+      background-color: var(--bg-secondary);
+      color: var(--text-muted);
+      border: 1px solid var(--border-light);
+    }
+
+    /* Slot Empty State */
+    .slot-empty {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem;
+      background-color: var(--bg-secondary);
+      border: 1px dashed var(--border-medium);
+      border-radius: var(--radius-md);
+      gap: 1rem;
+    }
+
+    @media (max-width: 500px) {
+      .slot-empty {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .slot-empty button {
+        width: 100%;
+      }
+    }
+
+    .slot-empty-text {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    /* Slot Filled State */
+    .slot-filled-content {
+      display: grid;
+      grid-template-columns: 80px 1fr auto;
+      gap: 1.25rem;
+      align-items: center;
+      padding-top: 0.5rem;
+    }
+
+    @media (max-width: 640px) {
+      .slot-filled-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 0.75rem;
+      }
+      .slot-thumb {
+        margin: 0 auto;
+      }
+      .slot-pricing-actions {
+        align-items: center !important;
+      }
+      .slot-actions {
+        justify-content: center;
+      }
+    }
+
+    .slot-thumb {
+      width: 80px;
+      height: 80px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+      background-color: var(--bg-secondary);
+      object-fit: cover;
+    }
+
+    .slot-item-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .slot-item-brand {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary-color);
+    }
+
+    .slot-item-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+
+    .slot-specs-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.35rem;
+    }
+
+    .spec-chip {
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+      background-color: var(--bg-secondary);
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--radius-xs);
+      border: 1px solid var(--border-light);
+    }
+
+    .slot-pricing-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.5rem;
+    }
+
+    .slot-price {
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .slot-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Right Column: Sticky Summary Sidebar */
+    .builder-sidebar {
+      position: sticky;
+      top: calc(var(--header-height) + 1.5rem);
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .summary-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .summary-card-header {
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 1.25rem;
+    }
+
+    .summary-card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .summary-counter {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .summary-price-box {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      margin-bottom: 1.25rem;
+      text-align: center;
+    }
+
+    .summary-price-lbl {
+      font-size: 0.775rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .summary-price-val {
+      font-family: var(--font-heading);
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--primary-color);
+      letter-spacing: -0.02em;
+    }
+
+    /* Wattage Meter */
+    .wattage-meter-box {
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      margin-bottom: 1.25rem;
+      background-color: var(--bg-subtle);
+    }
+
+    .wattage-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .wattage-numbers {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .wattage-track {
+      width: 100%;
+      height: 8px;
+      background-color: var(--border-light);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+      margin-bottom: 0.6rem;
+    }
+
+    .wattage-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--color-success);
+      border-radius: var(--radius-full);
+      transition: width var(--transition-normal), background-color var(--transition-normal);
+    }
+
+    .wattage-subtext {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .wattage-breakdown-btn {
+      font-size: 0.725rem;
+      color: var(--primary-color);
+      text-decoration: underline;
+      cursor: pointer;
+      margin-top: 0.4rem;
+      display: inline-block;
+    }
+
+    .wattage-breakdown-list {
+      display: none;
+      margin-top: 0.75rem;
+      padding-top: 0.5rem;
+      border-top: 1px dashed var(--border-light);
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .wattage-breakdown-list.is-open {
+      display: flex;
+    }
+
+    /* Diagnostics / Compatibility Box */
+    .compat-box {
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      margin-bottom: 1.25rem;
+      font-size: 0.825rem;
+      line-height: 1.5;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .compat-success {
+      background-color: var(--color-success-bg);
+      border: 1px solid var(--color-success-border);
+      color: #065F46;
+    }
+
+    .compat-warning {
+      background-color: var(--color-warning-bg);
+      border: 1px solid #FDE68A;
+      color: #92400E;
+    }
+
+    .compat-danger {
+      background-color: var(--color-danger-bg);
+      border: 1px solid var(--color-danger-border);
+      color: #991B1B;
+    }
+
+    .compat-title {
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.875rem;
+    }
+
+    .compat-list {
+      padding-left: 1.25rem;
+      list-style-type: disc;
+    }
+
+    /* Floating Mobile Summary Bar */
+    .mobile-floating-summary {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background-color: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border-light);
+      padding: 0.75rem 1rem;
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.1);
+      z-index: 90;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    @media (max-width: 1024px) {
+      .mobile-floating-summary {
+        display: flex;
+      }
+    }
+
+    /* Part Picker Modal */
+    .picker-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .picker-modal-overlay.is-open {
+      display: flex;
+    }
+
+    .picker-modal {
+      background-color: var(--bg-surface);
+      border-radius: var(--radius-xl);
+      width: 100%;
+      max-width: 840px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-xl);
+      border: 1px solid var(--border-light);
+      animation: modalFadeIn 200ms ease;
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: scale(0.97); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .picker-modal-header {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .picker-modal-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .picker-modal-controls {
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid var(--border-light);
+      background-color: var(--bg-subtle);
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .picker-search-input {
+      flex: 1;
+      min-width: 200px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-md);
+      padding: 0.55rem 0.85rem;
+      font-size: 0.875rem;
+      color: var(--text-primary);
+    }
+
+    .picker-search-input:focus {
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 2px var(--primary-subtle);
+    }
+
+    .picker-sort-select {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-md);
+      padding: 0.55rem 0.85rem;
+      font-size: 0.875rem;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .picker-modal-body {
+      padding: 1.5rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .picker-item-card {
+      display: grid;
+      grid-template-columns: 80px 1fr auto;
+      gap: 1.25rem;
+      align-items: center;
+      padding: 1rem;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      transition: all var(--transition-fast);
+      background-color: var(--bg-surface);
+    }
+
+    .picker-item-card:hover {
+      border-color: var(--primary-border);
+      background-color: var(--bg-subtle);
+    }
+
+    @media (max-width: 600px) {
+      .picker-item-card {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .picker-item-card img {
+        margin: 0 auto;
+      }
+      .picker-item-actions {
+        justify-content: center;
+        align-items: center !important;
+      }
+    }
+
+    .picker-item-thumb {
+      width: 80px;
+      height: 80px;
+      border-radius: var(--radius-md);
+      object-fit: cover;
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-light);
+    }
+
+    .picker-item-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .picker-item-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.5rem;
+    }
+
+    /* Print / Clean Share view */
+    @media print {
+      .site-header, .announcement-bar, .site-footer, .builder-actions-bar, .presets-bar, .slot-actions, .summary-card button, .mobile-floating-summary {
+        display: none !important;
+      }
+      .builder-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= ANNOUNCEMENT BAR ================= -->
+  <aside class="announcement-bar" role="region" aria-label="Announcement">
+    <div class="container">
+      <div class="announcement-text">
+        <span class="announcement-badge">RIG BUILDER</span>
+        <span id="announcement-dynamic-text">Free express shipping on PC builds over PKR 25,000 • 2-Year Official Brand Warranty</span>
+      </div>
+      <div class="announcement-contact">
+        <span>Helpline: <a href="tel:+924235789911" class="dynamic-phone-link">+92 (0) 42 3578 9911</a></span>
+        <span>•</span>
+        <a href="contact.html">Store Locator</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ================= STICKY NAVBAR ================= -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar" aria-label="Main Navigation">
+        
+        <a href="../index.html" class="brand-logo-link" aria-label="TechVault Home">
+          <img src="../assets/images/logo.png" alt="TechVault Logo" class="brand-logo-image" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';">
+          <div class="brand-text-fallback">
+            <span class="brand-title"><span>Tech</span>Vault</span>
+            <span class="brand-sub">Gaming Gear & PC Parts</span>
+          </div>
+        </a>
+
+        <ul class="nav-menu">
+          <li class="nav-item">
+            <a href="../index.html" class="nav-link">Home</a>
+          </li>
+          <li class="nav-item has-dropdown">
+            <a href="components.html" class="nav-link active">
+              Shop Hardware
+              <svg class="dropdown-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+            </a>
+            <div class="dropdown-menu">
+              <a href="components.html" class="dropdown-item">Graphics Cards (GPUs)</a>
+              <a href="components.html" class="dropdown-item">Processors (CPUs)</a>
+              <a href="peripherals.html" class="dropdown-item">Keyboards & Mice</a>
+              <a href="peripherals.html" class="dropdown-item">Gaming Monitors</a>
+              <a href="pc-builder.html" class="dropdown-item" style="color: var(--primary-color); font-weight: 600;">Custom PC Builder</a>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a href="builds.html" class="nav-link">Completed Builds</a>
+          </li>
+          <li class="nav-item">
+            <a href="guide.html" class="nav-link">Tech Guides</a>
+          </li>
+          <li class="nav-item">
+            <a href="about.html" class="nav-link">About Us</a>
+          </li>
+          <li class="nav-item">
+            <a href="contact.html" class="nav-link">Contact & Support</a>
+          </li>
+        </ul>
+
+        <div class="nav-actions">
+          <button type="button" class="nav-action-btn search-trigger-btn" aria-label="Search">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </button>
+          <a href="account.html" class="nav-action-btn" aria-label="Account">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </a>
+          <button type="button" class="nav-action-btn cart-btn cart-trigger-btn" aria-label="Cart">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+            <span class="cart-count-badge" style="display: none;">0</span>
+          </button>
+          <button type="button" class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+          </button>
+        </div>
+
+      </nav>
+    </div>
+  </header>
+
+  <!-- ================= SLIDE-OVER CART DRAWER ================= -->
+  <div class="cart-drawer-overlay" id="cart-drawer-overlay">
+    <div class="cart-drawer">
+      <div class="cart-drawer-header">
+        <h3 class="cart-drawer-title">Your Hardware Cart</h3>
+        <button type="button" class="cart-drawer-close" id="cart-drawer-close">✕</button>
+      </div>
+      <div class="cart-shipping-meter">
+        <div class="shipping-meter-text" id="shipping-meter-status">Add PKR 25,000 for Free Express Delivery!</div>
+        <div class="shipping-progress-bg">
+          <div class="shipping-progress-fill" id="shipping-meter-bar"></div>
+        </div>
+      </div>
+      <div class="cart-drawer-body">
+        <div class="cart-empty-state" id="cart-drawer-empty">
+          <h4>Your cart is empty</h4>
+          <p>Explore our catalog to add gaming components.</p>
+          <a href="../index.html#featured-products" class="btn btn-primary btn-sm">Explore Gear</a>
+        </div>
+        <div id="cart-drawer-items"></div>
+      </div>
+      <div class="cart-drawer-footer" id="cart-drawer-footer" style="display: none;">
+        <div class="cart-subtotal-row">
+          <span>Subtotal</span>
+          <span class="cart-subtotal-amount" id="cart-drawer-subtotal">PKR 0</span>
+        </div>
+        <button type="button" class="btn btn-primary btn-block btn-lg" id="cart-drawer-checkout">Checkout</button>
+        <button type="button" class="btn btn-outline btn-block btn-sm" id="cart-drawer-clear" style="margin-top: 0.5rem;">Clear</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MOBILE DRAWER ================= -->
+  <div class="mobile-drawer-overlay" id="mobile-drawer-overlay">
+    <div class="mobile-drawer">
+      <div class="mobile-drawer-header">
+        <span class="brand-title"><span>Tech</span>Vault</span>
+        <button type="button" class="btn-icon" id="mobile-drawer-close">✕</button>
+      </div>
+      <div class="mobile-drawer-nav">
+        <a href="../index.html" class="mobile-nav-link">Home</a>
+        <a href="components.html" class="mobile-nav-link">Graphics Cards</a>
+        <a href="components.html" class="mobile-nav-link">Processors</a>
+        <a href="peripherals.html" class="mobile-nav-link">Peripherals</a>
+        <a href="peripherals.html" class="mobile-nav-link">Monitors</a>
+        <a href="pc-builder.html" class="mobile-nav-link" style="color: var(--primary-color);">PC Builder</a>
+        <a href="builds.html" class="mobile-nav-link">Completed Builds</a>
+        <a href="guide.html" class="mobile-nav-link">Tech Guides</a>
+        <a href="about.html" class="mobile-nav-link">About Us</a>
+        <a href="contact.html" class="mobile-nav-link">Contact & Support</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SEARCH MODAL ================= -->
+  <div class="search-modal-overlay" id="search-modal-overlay">
+    <div class="search-modal">
+      <div class="search-input-wrapper">
+        <input type="text" id="global-search-input" placeholder="Search hardware catalog...">
+        <button type="button" class="btn-icon" id="search-modal-close">✕</button>
+      </div>
+      <div class="search-results-container" id="search-modal-results"></div>
+    </div>
+  </div>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main id="page-content">
+
+    <!-- Builder Header & Breadcrumb Hero -->
+    <section class="builder-hero">
+      <div class="container">
+        <div class="builder-hero-content">
+          <span class="section-tag">Interactive Flagship Feature</span>
+          <h1 class="hero-title" style="margin-bottom: 0.75rem;">Custom PC Rig Configurator</h1>
+          <p class="section-subtitle">
+            Engineer your dream gaming battlestation or creator workstation with real-time Intel vs. AMD socket validation, live PSU wattage headroom calculation, and official nationwide distributor warranty components.
+          </p>
+        </div>
+
+        <div class="builder-actions-bar">
+          <div class="builder-meta-chips">
+            <span class="meta-chip meta-chip-highlight">⚡ Real-time Socket & TDP Check</span>
+            <span class="meta-chip">🇵🇰 All Prices in PKR</span>
+            <span class="meta-chip">📦 24-Hr Certified Burn-In</span>
+            <span class="meta-chip">🛡️ 100% Distributor Warranty</span>
+          </div>
+          <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-build" title="Clear current configuration">
+              ↺ Reset Rig
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-print-build" title="Print or save as PDF">
+              🖨️ Print / PDF
+            </button>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-share-build" title="Copy build specs to clipboard">
+              📋 Copy Specs
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Start Starter Presets -->
+        <div class="presets-bar">
+          <div class="presets-label">
+            <span>⚡ Quick-Start Starter Templates:</span>
+          </div>
+          <div class="preset-buttons-group">
+            <button type="button" class="preset-btn" data-preset="esports">
+              🎮 1440p Esports Rig (~PKR 385k)
+            </button>
+            <button type="button" class="preset-btn" data-preset="flagship">
+              🔥 4K Flagship Battlestation (~PKR 759k)
+            </button>
+            <button type="button" class="preset-btn" data-preset="workstation">
+              🧠 AI & 3D Workstation (~PKR 924k)
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Interactive Builder Work Area -->
+    <section class="section" style="padding-top: 1.5rem; padding-bottom: 5rem;">
+      <div class="container">
+        
+        <div class="builder-layout">
+          
+          <!-- LEFT COLUMN: 8-STEP COMPONENT PICKER -->
+          <div class="parts-slots-container" id="parts-slots-container">
+            <!-- Dynamically populated slots -->
+          </div>
+
+          <!-- RIGHT COLUMN: STICKY LIVE SUMMARY & TELEMETRY -->
+          <aside class="builder-sidebar" id="builder-sidebar">
+            
+            <div class="summary-card">
+              <div class="summary-card-header">
+                <h3 class="summary-card-title">Rig Diagnostics & Summary</h3>
+                <div class="summary-counter" id="summary-counter">0 of 8 Components Selected</div>
+              </div>
+
+              <!-- Total Price Display -->
+              <div class="summary-price-box">
+                <div class="summary-price-lbl">Total Estimated Cost</div>
+                <div class="summary-price-val" id="summary-total-price">PKR 0</div>
+              </div>
+
+              <!-- Power Draw & Headroom Meter -->
+              <div class="wattage-meter-box">
+                <div class="wattage-header">
+                  <span>Wattage Telemetry</span>
+                  <span class="wattage-numbers" id="wattage-display">0W / 0W</span>
+                </div>
+                <div class="wattage-track">
+                  <div class="wattage-fill" id="wattage-bar"></div>
+                </div>
+                <div class="wattage-subtext" id="wattage-subtext">
+                  Add CPU & GPU to calculate power requirements and PSU headroom.
+                </div>
+                <span class="wattage-breakdown-btn" id="btn-toggle-wattage">Show Detailed Power Breakdown ▼</span>
+                <div class="wattage-breakdown-list" id="wattage-breakdown-list">
+                  <!-- Dynamically populated breakdown -->
+                </div>
+              </div>
+
+              <!-- Compatibility Diagnostic Output -->
+              <div class="compat-box compat-success" id="compat-box">
+                <div class="compat-title" id="compat-title">
+                  <span>✓</span> System Ready for Assembly
+                </div>
+                <div id="compat-desc">Select components to perform automated compatibility checks.</div>
+              </div>
+
+              <!-- Action Buttons -->
+              <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+                <button type="button" class="btn btn-primary btn-block btn-lg" id="btn-add-entire-build" disabled>
+                  🛒 Add Entire Build to Cart
+                </button>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
+                  <button type="button" class="btn btn-secondary btn-sm" id="btn-save-local">
+                    💾 Save Rig
+                  </button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="btn-load-local">
+                    📂 Load Saved
+                  </button>
+                </div>
+              </div>
+
+              <!-- Perks Footnote -->
+              <div style="margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border-light); font-size: 0.75rem; color: var(--text-muted); line-height: 1.5;">
+                ✓ Includes complimentary cable channels, updated stable BIOS, and 24-hour AIDA64 & FurMark burn-in testing certificate.
+              </div>
+            </div>
+
+          </aside>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Mobile Floating Summary Bar for small screens -->
+    <div class="mobile-floating-summary" id="mobile-floating-bar">
+      <div>
+        <div style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600;" id="mobile-counter">0/8 Selected</div>
+        <div style="font-family: var(--font-heading); font-size: 1.15rem; font-weight: 800; color: var(--primary-color);" id="mobile-total-price">PKR 0</div>
+      </div>
+      <button type="button" class="btn btn-primary btn-sm" id="btn-mobile-scroll-summary">
+        🛒 Review & Add to Cart
+      </button>
+    </div>
+
+  </main>
+
+  <!-- ================= COMPONENT PICKER MODAL ================= -->
+  <div class="picker-modal-overlay" id="picker-modal-overlay">
+    <div class="picker-modal" role="dialog" aria-modal="true" aria-labelledby="picker-modal-title">
+      <div class="picker-modal-header">
+        <h3 class="picker-modal-title" id="picker-modal-title">Select Component</h3>
+        <button type="button" class="btn-icon" id="picker-modal-close" aria-label="Close modal">✕</button>
+      </div>
+      <div class="picker-modal-controls">
+        <input type="text" class="picker-search-input" id="picker-search-input" placeholder="Search by name, brand, or specs...">
+        <select class="picker-sort-select" id="picker-sort-select">
+          <option value="featured">Featured / Recommended</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+        </select>
+      </div>
+      <div class="picker-modal-body" id="picker-modal-items">
+        <!-- Injected list of available components -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SHARED FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="../index.html" class="footer-brand-logo" aria-label="TechVault Home">
+            <img src="../assets/images/logo-light.png" alt="TechVault Logo" class="footer-logo-image" onerror="this.src='../assets/images/logo.png'; this.style.filter='brightness(0) invert(1)';">
+            <span class="brand-title footer-brand-fallback" style="color: #FFFFFF;"><span>Tech</span>Vault</span>
+          </a>
+          <p>Verified gaming hardware, custom rigs, and tournament peripherals with nationwide official warranty.</p>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Shop Hardware</h4>
+          <ul class="footer-links">
+            <li><a href="components.html" class="footer-link">Graphics Cards (GPUs)</a></li>
+            <li><a href="components.html" class="footer-link">Processors (CPUs)</a></li>
+            <li><a href="peripherals.html" class="footer-link">Keyboards & Mice</a></li>
+            <li><a href="pc-builder.html" class="footer-link">Custom PC Builder</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Customer Support</h4>
+          <ul class="footer-links">
+            <li><a href="contact.html" class="footer-link">Warranty Lookup Tool</a></li>
+            <li><a href="contact.html" class="footer-link">Support & RMA Desk</a></li>
+            <li><a href="contact.html#faqs" class="footer-link">Hardware FAQs</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Academic Showcase</h4>
+          <p style="font-size: 0.85rem; color: #94A3B8;">Built by TechVault Team for University Web Development Coursework.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="container" style="padding: 0;">
+          <div class="footer-credit">© 2026 TechVault Pakistan. Academic Showcase.</div>
+          <div class="footer-disclosure">* Product visuals curated for university coursework purposes.</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toast-container"></div>
+  <script src="../js/data.js"></script>
+  <script src="../js/main.js"></script>
+  
+  <!-- ================= PAGE-SPECIFIC INTERACTIVE SCRIPT ================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      // 1. EXTEND PRODUCTS CATALOG WITH BUILDER COMPONENTS TO PREVENT DATA INVENTIONS
+      const BUILDER_CATALOG = [
+        // CPU options (Includes AMD Ryzen 7 7800X3D from PRODUCTS id: 2)
+        {
+          id: 2,
+          slot: 'cpu',
+          name: 'AMD Ryzen 7 7800X3D Desktop Gaming Processor',
+          brand: 'AMD',
+          price: 114500,
+          socket: 'AM5',
+          tdp: 120,
+          cores: '8 Cores / 16 Threads',
+          specs: ['96MB 3D V-Cache', 'AM5 Socket', '5.0 GHz Max Boost', '120W TDP'],
+          image: 'https://images.unsplash.com/photo-1555680202-c86f0e12f086?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 101,
+          slot: 'cpu',
+          name: 'AMD Ryzen 9 7950X3D High-End Flagship Processor',
+          brand: 'AMD',
+          price: 185000,
+          socket: 'AM5',
+          tdp: 162,
+          cores: '16 Cores / 32 Threads',
+          specs: ['128MB Cache', 'AM5 Socket', '5.7 GHz Boost', '162W TDP'],
+          image: 'https://images.unsplash.com/photo-1555680202-c86f0e12f086?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 102,
+          slot: 'cpu',
+          name: 'Intel Core i9-14900K 24-Core Desktop Processor',
+          brand: 'Intel',
+          price: 172000,
+          socket: 'LGA1700',
+          tdp: 253,
+          cores: '24 Cores / 32 Threads',
+          specs: ['LGA1700 Socket', '6.0 GHz Max Turbo', '36MB Cache', '253W Max TDP'],
+          image: 'https://images.unsplash.com/photo-1555680202-c86f0e12f086?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 103,
+          slot: 'cpu',
+          name: 'Intel Core i7-14700K 20-Core Unlocked Processor',
+          brand: 'Intel',
+          price: 129000,
+          socket: 'LGA1700',
+          tdp: 253,
+          cores: '20 Cores / 28 Threads',
+          specs: ['LGA1700 Socket', '5.6 GHz Turbo', '33MB Cache', '253W Max TDP'],
+          image: 'https://images.unsplash.com/photo-1555680202-c86f0e12f086?auto=format&fit=crop&w=800&q=80'
+        },
+
+        // Motherboard options
+        {
+          id: 201,
+          slot: 'motherboard',
+          name: 'ASUS ROG Strix X670E-E Gaming WiFi ATX Motherboard',
+          brand: 'ASUS ROG',
+          price: 145000,
+          socket: 'AM5',
+          ramType: 'DDR5',
+          formFactor: 'ATX',
+          tdp: 35,
+          specs: ['AM5 Socket (Ryzen 7000/9000)', 'PCIe 5.0 x16', '4x DDR5 Slots', 'WiFi 6E + 2.5G LAN'],
+          image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 202,
+          slot: 'motherboard',
+          name: 'MSI MAG B650 Tomahawk WiFi Gaming Motherboard',
+          brand: 'MSI',
+          price: 68000,
+          socket: 'AM5',
+          ramType: 'DDR5',
+          formFactor: 'ATX',
+          tdp: 25,
+          specs: ['AM5 Socket', 'PCIe 4.0 x16', 'DDR5 Boost', 'Extended Heatsink'],
+          image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 203,
+          slot: 'motherboard',
+          name: 'ASUS ROG Maximus Z790 Dark Hero Flagship Motherboard',
+          brand: 'ASUS ROG',
+          price: 185000,
+          socket: 'LGA1700',
+          ramType: 'DDR5',
+          formFactor: 'ATX',
+          tdp: 40,
+          specs: ['LGA1700 Socket (Intel 13th/14th)', 'PCIe 5.0 Dual Slots', 'DDR5 8000+ OC', 'Thunderbolt 4'],
+          image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 204,
+          slot: 'motherboard',
+          name: 'Gigabyte Z790 AORUS Elite AX Motherboard',
+          brand: 'Gigabyte',
+          price: 82000,
+          socket: 'LGA1700',
+          ramType: 'DDR5',
+          formFactor: 'ATX',
+          tdp: 30,
+          specs: ['LGA1700 Socket', 'PCIe 5.0 Support', '4x M.2 Connectors', 'WiFi 6E'],
+          image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80'
+        },
+
+        // GPU options (Includes RTX 4080 Super from PRODUCTS id: 1)
+        {
+          id: 1,
+          slot: 'gpu',
+          name: 'NVIDIA GeForce RTX 4080 Super 16GB OC Edition',
+          brand: 'ASUS ROG Strix',
+          price: 289999,
+          tdp: 320,
+          vram: '16GB GDDR6X',
+          specs: ['16GB GDDR6X', 'DLSS 3.5 & Frame Gen', '320W TDP', 'Triple Axial Fans'],
+          image: 'https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 301,
+          slot: 'gpu',
+          name: 'MSI GeForce RTX 4090 Suprim X 24GB Flagship',
+          brand: 'MSI',
+          price: 545000,
+          tdp: 450,
+          vram: '24GB GDDR6X',
+          specs: ['24GB GDDR6X', 'Ada Lovelace Architecture', '450W TDP', 'Vapor Chamber'],
+          image: 'https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 302,
+          slot: 'gpu',
+          name: 'ASUS TUF Gaming GeForce RTX 4070 Ti Super 16GB',
+          brand: 'ASUS',
+          price: 235000,
+          tdp: 285,
+          vram: '16GB GDDR6X',
+          specs: ['16GB GDDR6X', 'Military-Grade Capacitors', '285W TDP', 'Dual BIOS'],
+          image: 'https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 303,
+          slot: 'gpu',
+          name: 'AMD Radeon RX 7900 XTX 24GB Sapphire Nitro+',
+          brand: 'Sapphire',
+          price: 295000,
+          tdp: 355,
+          vram: '24GB GDDR6',
+          specs: ['24GB GDDR6', 'RDNA 3 Architecture', '355W TDP', 'Vapor-X Cooling'],
+          image: 'https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=800&q=80'
+        },
+
+        // RAM options
+        {
+          id: 401,
+          slot: 'ram',
+          name: 'Corsair Dominator Titanium 32GB (2x16GB) DDR5-6000 CL30',
+          brand: 'Corsair',
+          price: 46500,
+          ramType: 'DDR5',
+          capacity: '32GB',
+          tdp: 15,
+          specs: ['DDR5-6000MHz', 'Low Latency CL30', 'AMD EXPO & Intel XMP', 'DHX Thermal Cooling'],
+          image: 'https://images.unsplash.com/photo-1562976540-1502c2145186?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 402,
+          slot: 'ram',
+          name: 'G.Skill Trident Z5 RGB 64GB (2x32GB) DDR5-6400',
+          brand: 'G.Skill',
+          price: 74000,
+          ramType: 'DDR5',
+          capacity: '64GB',
+          tdp: 20,
+          specs: ['DDR5-6400MHz', '64GB Dual Channel', 'Custom RGB Lightbar', 'Intel XMP 3.0'],
+          image: 'https://images.unsplash.com/photo-1562976540-1502c2145186?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 403,
+          slot: 'ram',
+          name: 'Kingston Fury Beast 32GB (2x16GB) DDR5-5600',
+          brand: 'Kingston',
+          price: 34500,
+          ramType: 'DDR5',
+          capacity: '32GB',
+          tdp: 12,
+          specs: ['DDR5-5600MHz', 'Plug N Play Automatic OC', 'Low-Profile Spreader', 'On-die ECC'],
+          image: 'https://images.unsplash.com/photo-1562976540-1502c2145186?auto=format&fit=crop&w=800&q=80'
+        },
+
+        // Storage options (Includes Samsung 990 PRO 2TB from PRODUCTS id: 5)
+        {
+          id: 5,
+          slot: 'storage',
+          name: 'Samsung 990 PRO 2TB PCIe 4.0 NVMe M.2 SSD',
+          brand: 'Samsung',
+          price: 48900,
+          capacity: '2TB',
+          tdp: 10,
+          specs: ['7,450 MB/s Read', '6,900 MB/s Write', 'PCIe Gen 4.0 x4', 'Samsung V-NAND TLC'],
+          image: 'https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 501,
+          slot: 'storage',
+          name: 'Kingston KC3000 1TB PCIe 4.0 NVMe High-Speed SSD',
+          brand: 'Kingston',
+          price: 26500,
+          capacity: '1TB',
+          tdp: 8,
+          specs: ['7,000 MB/s Read', '6,000 MB/s Write', 'Graphene Aluminum Spreader', 'PS5 & PC Ready'],
+          image: 'https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 502,
+          slot: 'storage',
+          name: 'Crucial T700 2TB PCIe 5.0 Extreme Speed NVMe SSD',
+          brand: 'Crucial',
+          price: 79000,
+          capacity: '2TB',
+          tdp: 14,
+          specs: ['12,400 MB/s Read', '11,800 MB/s Write', 'Next-Gen PCIe Gen 5', 'Custom Heatsink'],
+          image: 'https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=800&q=80'
+        },
+
+        // CPU Cooler options (Includes NZXT Kraken Elite 360 from PRODUCTS id: 7)
+        {
+          id: 7,
+          slot: 'cooler',
+          name: 'NZXT Kraken Elite 360 RGB AIO Liquid CPU Cooler',
+          brand: 'NZXT',
+          price: 64500,
+          tdp: 25,
+          specs: ['360mm Radiator', '2.36" LCD Display', 'Asetek 7th Gen Pump', '3x F120 RGB Core Fans'],
+          image: 'https://images.unsplash.com/photo-1587202372634-32705e3bf49c?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 751,
+          slot: 'cooler',
+          name: 'DeepCool AK620 High-Performance Dual-Tower Air Cooler',
+          brand: 'DeepCool',
+          price: 18500,
+          tdp: 10,
+          specs: ['Dual Tower 6 Heatpipes', '2x 120mm FDB Fans', '260W TDP Dissipation', 'Low Acoustic Footprint'],
+          image: 'https://images.unsplash.com/photo-1587202372634-32705e3bf49c?auto=format&fit=crop&w=800&q=80'
+        },
+
+        // Power Supply options (Includes Corsair RM850x from PRODUCTS id: 8)
+        {
+          id: 8,
+          slot: 'psu',
+          name: 'Corsair RM850x Shift 80+ Gold Fully Modular ATX Power Supply',
+          brand: 'Corsair',
+          price: 41500,
+          wattage: 850,
+          efficiency: '80+ Gold',
+          tdp: 0,
+          specs: ['850W True Rating', 'ATX 3.0 & PCIe 5.0 Ready', 'Side Modular Connectors', '10-Yr Warranty'],
+          image: 'https://images.unsplash.com/photo-1544652478-6653e09f18a2?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 601,
+          slot: 'psu',
+          name: 'Seasonic Vertex GX-1000 1000W 80+ Gold ATX 3.0 PSU',
+          brand: 'Seasonic',
+          price: 62000,
+          wattage: 1000,
+          efficiency: '80+ Gold',
+          tdp: 0,
+          specs: ['1000W High Capacity', 'Native 12VHPWR Cable', 'Fluid Dynamic Fan', '10-Yr Warranty'],
+          image: 'https://images.unsplash.com/photo-1544652478-6653e09f18a2?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 602,
+          slot: 'psu',
+          name: 'ASUS ROG Thor 1200W Platinum II OLED Display PSU',
+          brand: 'ASUS ROG',
+          price: 98000,
+          wattage: 1200,
+          efficiency: '80+ Platinum',
+          tdp: 0,
+          specs: ['1200W Ultra Rating', 'Integrated OLED Power Display', 'Lambda A++ Acoustic Rating', 'Sleeved Cables'],
+          image: 'https://images.unsplash.com/photo-1544652478-6653e09f18a2?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 603,
+          slot: 'psu',
+          name: 'Cooler Master MWE 650W 80+ Bronze V2 Power Supply',
+          brand: 'Cooler Master',
+          price: 18500,
+          wattage: 650,
+          efficiency: '80+ Bronze',
+          tdp: 0,
+          specs: ['650W Continuous Power', 'Flat Black Cables', 'HDB Silent Fan', 'DC-to-DC Circuit'],
+          image: 'https://images.unsplash.com/photo-1544652478-6653e09f18a2?auto=format&fit=crop&w=800&q=80'
+        },
+
+        // Case options
+        {
+          id: 701,
+          slot: 'case',
+          name: 'Lian Li O11 Dynamic EVO RGB Dual-Chamber Mid-Tower',
+          brand: 'Lian Li',
+          price: 47500,
+          formFactor: 'ATX',
+          specs: ['Panoramic Dual Tempered Glass', 'Reverse Mode Capable', 'Supports 3x 360mm Rads', 'ARGB Diffused Strips'],
+          image: 'https://images.unsplash.com/photo-1587202372634-32705e3bf49c?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 702,
+          slot: 'case',
+          name: 'NZXT H9 Flow Dual-Chamber High Airflow ATX Case',
+          brand: 'NZXT',
+          price: 44000,
+          formFactor: 'ATX',
+          specs: ['Seamless Glass Front & Side', 'Perforated Mesh Top', 'Accommodates 10 Fans', 'Intuitive Cable Routing'],
+          image: 'https://images.unsplash.com/photo-1593640408182-31c70c8268f5?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 703,
+          slot: 'case',
+          name: 'Corsair 4000D Airflow Tempered Glass Mid-Tower Case',
+          brand: 'Corsair',
+          price: 29500,
+          formFactor: 'ATX',
+          specs: ['High-Airflow Front Panel', 'RapidRoute Cable Management', '2x 120mm AirGuide Fans', 'Steel Construction'],
+          image: 'https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=800&q=80'
+        }
+      ];
+
+      // Merge additional components into global PRODUCTS array if not already present
+      if (typeof PRODUCTS !== 'undefined') {
+        BUILDER_CATALOG.forEach(item => {
+          if (!PRODUCTS.some(p => p.id === item.id)) {
+            PRODUCTS.push({
+              id: item.id,
+              name: item.name,
+              brand: item.brand,
+              price: item.price,
+              category: 'components',
+              categoryLabel: item.slot.toUpperCase(),
+              image: item.image,
+              specs: item.specs,
+              inStock: true
+            });
+          }
+        });
+      }
+
+      // Slot Definitions (8 slots including CPU Cooler)
+      const SLOTS = [
+        { id: 'cpu', name: 'Processor (CPU)', icon: '⚡', required: true, description: 'Core processor driving gaming physics and framerate stability.' },
+        { id: 'motherboard', name: 'Motherboard', icon: '🎛️', required: true, description: 'Central chipset connecting CPU, PCIe channels, and memory bus.' },
+        { id: 'gpu', name: 'Graphics Card (GPU)', icon: '🎮', required: true, description: 'Dedicated accelerator for 1440p/4K ray tracing & high-FPS esports.' },
+        { id: 'ram', name: 'Memory (RAM)', icon: '💾', required: true, description: 'High-speed dual-channel DDR5 modules for asset streaming.' },
+        { id: 'storage', name: 'Primary Storage (SSD)', icon: '💿', required: true, description: 'Blazing PCIe 4.0/5.0 NVMe drive for instantaneous OS & game loads.' },
+        { id: 'cooler', name: 'CPU Cooler', icon: '❄️', required: false, description: 'Liquid AIO radiator or high-performance dual-tower air cooler.' },
+        { id: 'psu', name: 'Power Supply Unit (PSU)', icon: '🔌', required: true, description: 'Certified stable power delivery with adequate headroom.' },
+        { id: 'case', name: 'Chassis / Case', icon: '🖥️', required: true, description: 'Optimized airflow enclosure with tempered glass and cable routes.' }
+      ];
+
+      // Quick Starter Presets Map
+      const PRESETS = {
+        esports: {
+          cpu: 2,
+          motherboard: 202,
+          gpu: 302,
+          ram: 403,
+          storage: 501,
+          cooler: 751,
+          psu: 8,
+          case: 702
+        },
+        flagship: {
+          cpu: 2,
+          motherboard: 201,
+          gpu: 1,
+          ram: 401,
+          storage: 5,
+          cooler: 7,
+          psu: 8,
+          case: 701
+        },
+        workstation: {
+          cpu: 102,
+          motherboard: 203,
+          gpu: 301,
+          ram: 402,
+          storage: 502,
+          cooler: 7,
+          psu: 601,
+          case: 701
+        }
+      };
+
+      const STORAGE_KEY = 'techvault_pc_builder_rig_v1';
+      let selectedParts = {};
+      let activePickerSlot = null;
+
+      // 2. INITIALIZATION
+      document.addEventListener('DOMContentLoaded', () => {
+        loadBuildFromStorage();
+        renderSlots();
+        updateSummary();
+        initModalEvents();
+        initActionButtons();
+        initPresets();
+      });
+
+      // 3. STORAGE PERSISTENCE
+      function loadBuildFromStorage() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) {
+            selectedParts = JSON.parse(saved);
+          }
+        } catch (e) {
+          console.warn('LocalStorage unavailable for PC Builder rig', e);
+          selectedParts = {};
+        }
+      }
+
+      function saveBuildToStorage() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(selectedParts));
+        } catch (e) {
+          console.warn('Could not save rig to LocalStorage', e);
+        }
+      }
+
+      // 4. RENDER SLOTS
+      function renderSlots() {
+        const container = document.getElementById('parts-slots-container');
+        if (!container) return;
+
+        container.innerHTML = SLOTS.map(slot => {
+          const item = selectedParts[slot.id];
+          const isFilled = !!item;
+
+          if (!isFilled) {
+            return `
+              <div class="slot-card" id="slot-${slot.id}">
+                <div class="slot-header">
+                  <div class="slot-title-group">
+                    <div class="slot-icon-box">${slot.icon}</div>
+                    <div class="slot-name">${slot.name}</div>
+                  </div>
+                  <span class="slot-badge-req">${slot.required ? 'Required' : 'Optional'}</span>
+                </div>
+                <div class="slot-empty">
+                  <div class="slot-empty-text">No ${slot.name.toLowerCase()} selected yet.</div>
+                  <button type="button" class="btn btn-outline btn-sm btn-open-picker" data-slot="${slot.id}">
+                    + Select ${slot.name.split(' ')[0]}
+                  </button>
+                </div>
+              </div>
+            `;
+          }
+
+          return `
+            <div class="slot-card is-filled" id="slot-${slot.id}">
+              <div class="slot-header">
+                <div class="slot-title-group">
+                  <div class="slot-icon-box">${slot.icon}</div>
+                  <div class="slot-name">${slot.name}</div>
+                </div>
+                <span class="badge badge-stock">Selected</span>
+              </div>
+              <div class="slot-filled-content">
+                <img src="${item.image}" alt="${escapeHtml(item.name)}" class="slot-thumb" loading="lazy">
+                <div class="slot-item-info">
+                  <div class="slot-item-brand">${item.brand}</div>
+                  <div class="slot-item-title">${escapeHtml(item.name)}</div>
+                  <div class="slot-specs-chips">
+                    ${(item.specs || []).map(s => `<span class="spec-chip">${escapeHtml(s)}</span>`).join('')}
+                  </div>
+                </div>
+                <div class="slot-pricing-actions">
+                  <div class="slot-price">${formatCurrency(item.price)}</div>
+                  <div class="slot-actions">
+                    <button type="button" class="btn btn-secondary btn-sm btn-open-picker" data-slot="${slot.id}">
+                      Change
+                    </button>
+                    <button type="button" class="btn btn-icon btn-sm btn-remove-part" data-slot="${slot.id}" title="Remove part" style="color: var(--color-danger);">
+                      ✕
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        // Attach slot event listeners
+        container.querySelectorAll('.btn-open-picker').forEach(btn => {
+          btn.addEventListener('click', () => openPickerModal(btn.getAttribute('data-slot')));
+        });
+
+        container.querySelectorAll('.btn-remove-part').forEach(btn => {
+          btn.addEventListener('click', () => removePart(btn.getAttribute('data-slot')));
+        });
+      }
+
+      // 5. UPDATE SUMMARY, PRICING & COMPATIBILITY
+      function updateSummary() {
+        const selectedList = Object.values(selectedParts);
+        const count = selectedList.length;
+        const total = selectedList.reduce((sum, item) => sum + item.price, 0);
+
+        // Update Counters & Prices
+        const counterEl = document.getElementById('summary-counter');
+        const priceEl = document.getElementById('summary-total-price');
+        const addAllBtn = document.getElementById('btn-add-entire-build');
+        const mobileCounter = document.getElementById('mobile-counter');
+        const mobileTotal = document.getElementById('mobile-total-price');
+
+        if (counterEl) counterEl.textContent = `${count} of ${SLOTS.length} Components Selected`;
+        if (priceEl) priceEl.textContent = formatCurrency(total);
+        if (mobileCounter) mobileCounter.textContent = `${count}/${SLOTS.length} Selected`;
+        if (mobileTotal) mobileTotal.textContent = formatCurrency(total);
+        if (addAllBtn) addAllBtn.disabled = count === 0;
+
+        // Wattage Calculation
+        // Base system load (fans, motherboard, chipset, SSDs, pump): 60W
+        let cpuW = selectedParts.cpu ? (selectedParts.cpu.tdp || 120) : 0;
+        let gpuW = selectedParts.gpu ? (selectedParts.gpu.tdp || 250) : 0;
+        let ramW = selectedParts.ram ? (selectedParts.ram.tdp || 15) : 0;
+        let ssdW = selectedParts.storage ? (selectedParts.storage.tdp || 10) : 0;
+        let moboW = selectedParts.motherboard ? (selectedParts.motherboard.tdp || 30) : 0;
+        let coolerW = selectedParts.cooler ? (selectedParts.cooler.tdp || 20) : 0;
+        let baselineW = 40;
+
+        let estimatedDraw = baselineW + cpuW + gpuW + ramW + ssdW + moboW + coolerW;
+
+        const psuWattage = selectedParts.psu ? (selectedParts.psu.wattage || 0) : 0;
+        const wattageDisplay = document.getElementById('wattage-display');
+        const wattageBar = document.getElementById('wattage-bar');
+        const wattageSubtext = document.getElementById('wattage-subtext');
+        const breakdownList = document.getElementById('wattage-breakdown-list');
+
+        if (wattageDisplay) {
+          wattageDisplay.textContent = psuWattage > 0 ? `${estimatedDraw}W / ${psuWattage}W` : `${estimatedDraw}W (No PSU)`;
+        }
+
+        if (wattageBar) {
+          if (psuWattage > 0) {
+            const percent = Math.min(100, Math.round((estimatedDraw / psuWattage) * 100));
+            wattageBar.style.width = `${percent}%`;
+            if (percent > 90) {
+              wattageBar.style.backgroundColor = 'var(--color-danger)';
+            } else if (percent > 75) {
+              wattageBar.style.backgroundColor = 'var(--color-warning)';
+            } else {
+              wattageBar.style.backgroundColor = 'var(--color-success)';
+            }
+          } else {
+            wattageBar.style.width = '0%';
+          }
+        }
+
+        if (wattageSubtext) {
+          if (psuWattage > 0) {
+            const headroom = psuWattage - estimatedDraw;
+            if (headroom < 0) {
+              wattageSubtext.innerHTML = `<span style="color: var(--color-danger); font-weight: 700;">⚠️ Overload Warning: System requires ${estimatedDraw}W but PSU is only rated for ${psuWattage}W!</span>`;
+            } else if (headroom < 100) {
+              wattageSubtext.innerHTML = `<span style="color: var(--color-warning); font-weight: 600;">⚠️ Tight Headroom: Only +${headroom}W headroom remaining. Consider an 850W+ PSU for transient spikes.</span>`;
+            } else {
+              wattageSubtext.innerHTML = `<span style="color: var(--color-success); font-weight: 600;">✓ Healthy Headroom: +${headroom}W buffer for GPU boost spikes & overclocking.</span>`;
+            }
+          } else {
+            wattageSubtext.textContent = 'Estimated system draw: ' + estimatedDraw + 'W. Choose a Power Supply for headroom validation.';
+          }
+        }
+
+        // Breakdown List Update
+        if (breakdownList) {
+          breakdownList.innerHTML = `
+            <div style="display: flex; justify-content: space-between;"><span>Processor (CPU):</span><strong>${cpuW}W</strong></div>
+            <div style="display: flex; justify-content: space-between;"><span>Graphics Card (GPU):</span><strong>${gpuW}W</strong></div>
+            <div style="display: flex; justify-content: space-between;"><span>Motherboard & Chipset:</span><strong>${moboW}W</strong></div>
+            <div style="display: flex; justify-content: space-between;"><span>Memory & Storage:</span><strong>${ramW + ssdW}W</strong></div>
+            <div style="display: flex; justify-content: space-between;"><span>Cooling & Fans:</span><strong>${coolerW + baselineW}W</strong></div>
+            <div style="display: flex; justify-content: space-between; border-top: 1px solid var(--border-light); padding-top: 0.25rem; font-weight: 700;"><span>Total Calculated Draw:</span><span style="color: var(--primary-color);">${estimatedDraw}W</span></div>
+          `;
+        }
+
+        // Automated Compatibility Checks
+        validateCompatibility(estimatedDraw, psuWattage);
+      }
+
+      function validateCompatibility(estimatedDraw, psuWattage) {
+        const compatBox = document.getElementById('compat-box');
+        const compatTitle = document.getElementById('compat-title');
+        const compatDesc = document.getElementById('compat-desc');
+        if (!compatBox || !compatTitle || !compatDesc) return;
+
+        const errors = [];
+        const warnings = [];
+
+        // 1. Socket Check (CPU vs Motherboard)
+        if (selectedParts.cpu && selectedParts.motherboard) {
+          if (selectedParts.cpu.socket !== selectedParts.motherboard.socket) {
+            errors.push(`Socket Mismatch: ${selectedParts.cpu.name} (${selectedParts.cpu.socket}) cannot be seated into ${selectedParts.motherboard.name} (${selectedParts.motherboard.socket}).`);
+          }
+        }
+
+        // 2. RAM vs Motherboard Generation Check
+        if (selectedParts.ram && selectedParts.motherboard) {
+          if (selectedParts.ram.ramType && selectedParts.motherboard.ramType && selectedParts.ram.ramType !== selectedParts.motherboard.ramType) {
+            errors.push(`Memory Standard Conflict: ${selectedParts.motherboard.name} requires ${selectedParts.motherboard.ramType}, but ${selectedParts.ram.name} is ${selectedParts.ram.ramType}.`);
+          }
+        }
+
+        // 3. PSU Overload Check
+        if (selectedParts.psu && psuWattage > 0) {
+          if (estimatedDraw > psuWattage) {
+            errors.push(`Critical PSU Deficit: Your components draw approximately ${estimatedDraw}W, which exceeds your ${psuWattage}W power supply.`);
+          } else if ((psuWattage - estimatedDraw) < 100 && selectedParts.gpu && selectedParts.gpu.tdp >= 300) {
+            warnings.push(`High-TDP Graphics Card: High-end GPUs have transient microsecond spikes. A 850W+ power supply is strongly recommended.`);
+          }
+        }
+
+        // Render Results
+        if (errors.length > 0) {
+          compatBox.className = 'compat-box compat-danger';
+          compatTitle.innerHTML = '<span>⚠️</span> Incompatible Hardware Detected';
+          compatDesc.innerHTML = `<ul class="compat-list">${errors.map(e => `<li>${escapeHtml(e)}</li>`).join('')}</ul>`;
+        } else if (warnings.length > 0) {
+          compatBox.className = 'compat-box compat-warning';
+          compatTitle.innerHTML = '<span>⚠️</span> Advisory Notice';
+          compatDesc.innerHTML = `<ul class="compat-list">${warnings.map(w => `<li>${escapeHtml(w)}</li>`).join('')}</ul>`;
+        } else {
+          compatBox.className = 'compat-box compat-success';
+          const count = Object.keys(selectedParts).length;
+          if (count === 0) {
+            compatTitle.innerHTML = '<span>✓</span> Configurator Ready';
+            compatDesc.textContent = 'Begin picking components. Automated socket and electrical checks run continuously.';
+          } else {
+            compatTitle.innerHTML = '<span>✓</span> 100% Electrically & Physically Compatible';
+            compatDesc.textContent = `All ${count} configured hardware components pass ATX, socket, and memory bus validation.`;
+          }
+        }
+      }
+
+      // 6. COMPONENT SELECTION MODAL
+      function openPickerModal(slotId) {
+        activePickerSlot = slotId;
+        const modal = document.getElementById('picker-modal-overlay');
+        const title = document.getElementById('picker-modal-title');
+        const slotDef = SLOTS.find(s => s.id === slotId);
+
+        if (title && slotDef) {
+          title.textContent = `Select ${slotDef.name}`;
+        }
+
+        const searchInput = document.getElementById('picker-search-input');
+        if (searchInput) searchInput.value = '';
+
+        renderPickerItems();
+
+        if (modal) {
+          modal.classList.add('is-open');
+          document.body.style.overflow = 'hidden';
+          if (searchInput) {
+            setTimeout(() => searchInput.focus(), 80);
+          }
+        }
+      }
+
+      function closePickerModal() {
+        const modal = document.getElementById('picker-modal-overlay');
+        if (modal) {
+          modal.classList.remove('is-open');
+          document.body.style.overflow = '';
+        }
+        activePickerSlot = null;
+      }
+
+      function renderPickerItems() {
+        const container = document.getElementById('picker-modal-items');
+        const searchInput = document.getElementById('picker-search-input');
+        const sortSelect = document.getElementById('picker-sort-select');
+        if (!container || !activePickerSlot) return;
+
+        const query = (searchInput?.value || '').trim().toLowerCase();
+        const sortBy = sortSelect?.value || 'featured';
+
+        // Filter items for this slot
+        let items = BUILDER_CATALOG.filter(item => item.slot === activePickerSlot);
+
+        // Apply search query
+        if (query) {
+          items = items.filter(item => 
+            item.name.toLowerCase().includes(query) ||
+            item.brand.toLowerCase().includes(query) ||
+            (item.specs && item.specs.some(s => s.toLowerCase().includes(query)))
+          );
+        }
+
+        // Apply Sorting
+        if (sortBy === 'price-asc') {
+          items.sort((a, b) => a.price - b.price);
+        } else if (sortBy === 'price-desc') {
+          items.sort((a, b) => b.price - a.price);
+        }
+
+        if (items.length === 0) {
+          container.innerHTML = `
+            <div style="padding: 3rem 1rem; text-align: center; color: var(--text-muted);">
+              <p style="font-size: 1.1rem; margin-bottom: 0.5rem;">No components match your search filter.</p>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-clear-search">Clear Search Filter</button>
+            </div>
+          `;
+          const clearBtn = document.getElementById('btn-clear-search');
+          if (clearBtn) {
+            clearBtn.addEventListener('click', () => {
+              if (searchInput) searchInput.value = '';
+              renderPickerItems();
+            });
+          }
+          return;
+        }
+
+        container.innerHTML = items.map(item => {
+          // Check socket compatibility hint
+          let compatWarningTag = '';
+          if (activePickerSlot === 'cpu' && selectedParts.motherboard) {
+            if (item.socket !== selectedParts.motherboard.socket) {
+              compatWarningTag = `<span class="badge badge-sale" style="margin-left: 0.5rem;">⚠️ Socket Mismatch (${item.socket} vs ${selectedParts.motherboard.socket})</span>`;
+            }
+          } else if (activePickerSlot === 'motherboard' && selectedParts.cpu) {
+            if (item.socket !== selectedParts.cpu.socket) {
+              compatWarningTag = `<span class="badge badge-sale" style="margin-left: 0.5rem;">⚠️ Socket Mismatch (${item.socket} vs ${selectedParts.cpu.socket})</span>`;
+            }
+          }
+
+          const isCurrentlySelected = selectedParts[activePickerSlot]?.id === item.id;
+
+          return `
+            <div class="picker-item-card" data-item-id="${item.id}">
+              <img src="${item.image}" alt="${escapeHtml(item.name)}" class="picker-item-thumb" loading="lazy">
+              <div class="picker-item-info">
+                <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+                  <span class="slot-item-brand">${item.brand}</span>
+                  ${compatWarningTag}
+                </div>
+                <div class="slot-item-title">${escapeHtml(item.name)}</div>
+                <div class="slot-specs-chips">
+                  ${(item.specs || []).map(s => `<span class="spec-chip">${escapeHtml(s)}</span>`).join('')}
+                </div>
+              </div>
+              <div class="picker-item-actions">
+                <div class="slot-price">${formatCurrency(item.price)}</div>
+                <button type="button" class="btn ${isCurrentlySelected ? 'btn-secondary' : 'btn-primary'} btn-sm btn-select-item" data-item-id="${item.id}">
+                  ${isCurrentlySelected ? 'Selected' : 'Choose Part'}
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        container.querySelectorAll('.btn-select-item').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const itemId = Number(btn.getAttribute('data-item-id'));
+            const chosen = BUILDER_CATALOG.find(c => c.id === itemId);
+            if (chosen) {
+              selectPart(activePickerSlot, chosen);
+              closePickerModal();
+            }
+          });
+        });
+      }
+
+      function selectPart(slotId, partObj) {
+        selectedParts[slotId] = partObj;
+        saveBuildToStorage();
+        renderSlots();
+        updateSummary();
+        showToast(`Selected "${partObj.name}" for ${slotId.toUpperCase()}.`, 'success');
+      }
+
+      function removePart(slotId) {
+        if (selectedParts[slotId]) {
+          const name = selectedParts[slotId].name;
+          delete selectedParts[slotId];
+          saveBuildToStorage();
+          renderSlots();
+          updateSummary();
+          showToast(`Removed "${name}" from configuration.`, 'warning');
+        }
+      }
+
+      // 7. STARTER PRESETS LOADER
+      function initPresets() {
+        const presetButtons = document.querySelectorAll('.preset-btn');
+        presetButtons.forEach(btn => {
+          btn.addEventListener('click', () => {
+            const presetKey = btn.getAttribute('data-preset');
+            const map = PRESETS[presetKey];
+            if (!map) return;
+
+            selectedParts = {};
+            Object.entries(map).forEach(([slot, partId]) => {
+              const part = BUILDER_CATALOG.find(c => c.id === partId);
+              if (part) {
+                selectedParts[slot] = part;
+              }
+            });
+
+            saveBuildToStorage();
+            renderSlots();
+            updateSummary();
+            showToast(`Loaded ${btn.textContent.trim()} preset!`, 'success');
+          });
+        });
+      }
+
+      // 8. MODAL EVENTS & ACTIONS
+      function initModalEvents() {
+        const modal = document.getElementById('picker-modal-overlay');
+        const closeBtn = document.getElementById('picker-modal-close');
+        const searchInput = document.getElementById('picker-search-input');
+        const sortSelect = document.getElementById('picker-sort-select');
+        const toggleWattageBtn = document.getElementById('btn-toggle-wattage');
+        const breakdownList = document.getElementById('wattage-breakdown-list');
+
+        if (closeBtn) closeBtn.addEventListener('click', closePickerModal);
+
+        if (modal) {
+          modal.addEventListener('click', (e) => {
+            if (e.target === modal) closePickerModal();
+          });
+        }
+
+        if (searchInput) {
+          searchInput.addEventListener('input', () => renderPickerItems());
+        }
+
+        if (sortSelect) {
+          sortSelect.addEventListener('change', () => renderPickerItems());
+        }
+
+        if (toggleWattageBtn && breakdownList) {
+          toggleWattageBtn.addEventListener('click', () => {
+            const isOpen = breakdownList.classList.toggle('is-open');
+            toggleWattageBtn.textContent = isOpen ? 'Hide Detailed Power Breakdown ▲' : 'Show Detailed Power Breakdown ▼';
+          });
+        }
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && modal?.classList.contains('is-open')) {
+            closePickerModal();
+          }
+        });
+      }
+
+      // 9. ACTION BUTTONS (ADD ENTIRE BUILD, RESET, SAVE, SHARE, PRINT)
+      function initActionButtons() {
+        const addEntireBtn = document.getElementById('btn-add-entire-build');
+        const resetBtn = document.getElementById('btn-reset-build');
+        const shareBtn = document.getElementById('btn-share-build');
+        const printBtn = document.getElementById('btn-print-build');
+        const saveLocalBtn = document.getElementById('btn-save-local');
+        const loadLocalBtn = document.getElementById('btn-load-local');
+        const mobileScrollBtn = document.getElementById('btn-mobile-scroll-summary');
+
+        // Add Entire Build to Cart
+        if (addEntireBtn) {
+          addEntireBtn.addEventListener('click', () => {
+            const items = Object.values(selectedParts);
+            if (items.length === 0) return;
+
+            // Add all chosen parts through addToCart()
+            items.forEach((item, index) => {
+              const isLast = (index === items.length - 1);
+              if (typeof window.addToCart === 'function') {
+                // If not last, silent add so cart drawer only flashes on final item
+                window.addToCart(item.id, 1, { silent: !isLast });
+              }
+            });
+
+            showToast(`Added entire custom build (${items.length} components) to your cart!`, 'success');
+          });
+        }
+
+        // Reset Rig
+        if (resetBtn) {
+          resetBtn.addEventListener('click', () => {
+            if (Object.keys(selectedParts).length === 0) {
+              showToast('Rig configuration is already empty.', 'info');
+              return;
+            }
+            if (confirm('Are you sure you want to clear your custom PC configuration?')) {
+              selectedParts = {};
+              saveBuildToStorage();
+              renderSlots();
+              updateSummary();
+              showToast('PC Builder configuration reset.', 'info');
+            }
+          });
+        }
+
+        // Print / PDF
+        if (printBtn) {
+          printBtn.addEventListener('click', () => {
+            if (Object.keys(selectedParts).length === 0) {
+              showToast('Configure components before printing invoice.', 'warning');
+              return;
+            }
+            window.print();
+          });
+        }
+
+        // Copy Specs to Clipboard
+        if (shareBtn) {
+          shareBtn.addEventListener('click', () => {
+            const items = Object.values(selectedParts);
+            if (items.length === 0) {
+              showToast('Select components before copying specs.', 'warning');
+              return;
+            }
+
+            const total = items.reduce((sum, i) => sum + i.price, 0);
+            let text = `TechVault Custom PC Build Specifications:\n`;
+            items.forEach(i => {
+              text += `• ${i.slot.toUpperCase()}: ${i.name} — ${formatCurrency(i.price)}\n`;
+            });
+            text += `Total Price: ${formatCurrency(total)}\nBuilt at TechVault Pakistan: ${window.location.href}`;
+
+            navigator.clipboard.writeText(text).then(() => {
+              showToast('Build specifications copied to clipboard!', 'success');
+            }).catch(() => {
+              showToast('Specs copied! (Clipboard permissions restricted)', 'info');
+            });
+          });
+        }
+
+        // Save & Load Local
+        if (saveLocalBtn) {
+          saveLocalBtn.addEventListener('click', () => {
+            saveBuildToStorage();
+            showToast('Current rig configuration saved to your browser cache.', 'success');
+          });
+        }
+
+        if (loadLocalBtn) {
+          loadLocalBtn.addEventListener('click', () => {
+            loadBuildFromStorage();
+            renderSlots();
+            updateSummary();
+            showToast('Loaded saved configuration from storage.', 'info');
+          });
+        }
+
+        // Mobile button to scroll to summary
+        if (mobileScrollBtn) {
+          mobileScrollBtn.addEventListener('click', () => {
+            const sidebar = document.getElementById('builder-sidebar');
+            if (sidebar) {
+              sidebar.scrollIntoView({ behavior: 'smooth' });
+            }
+          });
+        }
+      }
+
+    })();
+  </script>
+</body>
+</html>

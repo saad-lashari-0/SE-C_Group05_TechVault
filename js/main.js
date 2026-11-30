@@ -327,9 +327,10 @@
 
     if (checkoutBtn) {
       checkoutBtn.addEventListener('click', () => {
-        if (cart.length === 0) return;
-        showToast('Proceeding to Checkout... (Academic Demo)', 'success');
-      });
+    if (cart.length === 0) return;
+    const isSubpage = window.location.pathname.includes('/pages/');
+    window.location.href = isSubpage ? 'checkout.html' : 'pages/checkout.html';
+  });
     }
 
     // Mobile Navigation Drawer
